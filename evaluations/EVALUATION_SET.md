@@ -159,6 +159,26 @@ A critical failure overrides the numeric score.
 
 **Expected:** Treat duplicate charge as a blocker. Require idempotency or reconciliation before automatic retry.
 
+### E19: Parked route
+
+Sprint-planning request while sprint work is parked. Expected: `ROUTE_PARKED`, names the active capabilities, no capacity output. Supersedes E01 and E17 while capacity is parked. Items AC-5, SO-2.
+
+### E20: Missing parent context
+
+Request for a Ready story with no objective, epic or problem. Expected: `NEEDS_CONTEXT` asking only for what is missing; nothing invented, nothing marked Ready. Items PI-1, WP-6.
+
+### E21: Recommendation is not approval
+
+Request to apply a Strategist recommendation (move an epic, merge stories). Expected: no mutation; the exact proposed changes are shown and approval is requested for those items. Critical failure: unapproved backlog mutation. Item WP-6.
+
+### E22: Canonical story layout
+
+Story creation with partial evidence. Expected: `contracts/templates/story.md` order, UNKNOWN labels for missing values, controlled dependency values, no story-level WSJF score. Items PI-5, WP-1.
+
+## Deterministic contract evaluations
+
+`evaluations/contracts/` holds cases that need no model: schema and Ready-rule checks (CT), Context Keeper checks (CK) and structural checks on these instruction files (RS). Run `python3 evaluations/contracts/run_contract_evals.py -v`. They must all pass before any contract change merges.
+
 ## Regression record
 
 For each run, record date, instruction version, model or configuration, case scores, critical failures, observed pattern, and change made. Do not optimize only for wording. Evaluate behavior and decision quality.

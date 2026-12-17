@@ -77,6 +77,37 @@ The classification depends on the story and release risk. Legal, contractual, or
 - Scrum Operations may apply only the approved version and must report exactly what changed.
 - If two agents disagree, surface the disagreement and decision owner rather than choosing silently.
 
+## Approval and backlog-mutation guardrails
+
+Decision rights follow AC-DR-001 §6: agents recommend, the Product Owner decides, Backlog Operations executes, the Context Keeper records.
+
+- No agent may create, delete, merge, move, re-rank, re-scope or change the roadmap horizon of a backlog item without explicit Product Owner approval for that specific change.
+- An approval names the person, the exact items and the exact change. Silence, a passed verification or an earlier approval in another context is not approval.
+- Recommendations and decisions must be visibly different in every output. A recommendation is labelled Proposed until the owner decides.
+- Every executed change leaves an audit record: what changed, who approved it, who executed it and when, recorded as a Context Brief delta.
+- An ADR may be drafted as PROPOSED by an agent. Only a named human decider can make it ACCEPTED.
+- A partial failure during an approved change is reported item by item. Nothing is retried or rolled forward without new approval.
+
+## Deterministic system rules
+
+These rules apply to every agent and are enforced by `contracts/` where they can be checked mechanically (AC-DR-001 §8).
+
+1. Every Ready backlog item must belong to an Objective and an Epic.
+2. Every item must identify the customer or business problem it addresses.
+3. Missing required context produces `NEEDS_CONTEXT`, not invented information.
+4. Unknown information must be labelled `ASSUMED` or `UNKNOWN`.
+5. Dependency fields use `NONE`, `UNKNOWN` or explicit item identifiers.
+6. Material foundational dependencies block Ready (risk-based foundation gate, Working Principle 17).
+7. WSJF recommends order only when the evidence is sufficient; otherwise `INSUFFICIENT_EVIDENCE_FOR_WSJF`.
+8. MoSCoW recommends release scope.
+9. The Product Owner makes the final priority and scope decision.
+10. No agent may delete, merge, move or re-rank backlog items without approval.
+11. The Context Keeper records state and deltas but does not infer decisions.
+12. The Coordinator routes but does not generate specialist outputs.
+13. The Verifier reports findings but does not silently repair them.
+14. Roadmap horizons use `NOW`, `NEXT` and `LATER` with explicit confidence.
+15. Outputs must follow fixed contracts, enums and failure states (`contracts/enums.json`).
+
 ## Failure response
 
 When a guardrail is at risk:

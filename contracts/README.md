@@ -1,0 +1,55 @@
+# Contracts
+
+The canonical contracts every agent and tool uses (AC-DR-001 P0). Agents must produce and consume these shapes. They must not invent fields or read a missing field as a value.
+
+| File | What it defines |
+| --- | --- |
+| `enums.json` | Every controlled value: evidence labels, dependency values, horizons, statuses, prioritisation methods, failure states |
+| `schemas/common.schema.json` | Shared parts: labelled value, problem, dependency list, assumption, decision, foundational unknown, base item fields |
+| `schemas/objective.schema.json` … `adr.schema.json` | Objective, Epic, Feature, Story, Spike, Bug and ADR |
+| `schemas/context_brief.schema.json`, `context_delta.schema.json` | The versioned Context Brief and the deltas that change it |
+| `templates/story.md` | The one human-readable story layout, mapped field by field to the story schema |
+| `CONTEXT_KEEPER.md` | Rules of the deterministic Context Keeper |
+| `tools/validate.py` | Contract check plus the deterministic Ready rules |
+| `tools/context_keeper.py` | Reference Context Keeper: apply, envelope, compare |
+
+## Labelled values
+
+A fact the system might not have is a labelled value: `{"value": …, "state": KNOWN | ASSUMED | UNKNOWN | NOT_APPLICABLE}`. A missing fact is `{"value": null, "state": "UNKNOWN"}`. A value labelled UNKNOWN, or an empty value labelled KNOWN, fails validation (`LABEL_INCONSISTENT`).
+
+## Dependencies
+
+`depends_on` and `unblocks` are always present. They hold `NONE`, `UNKNOWN` or a non-empty list of item ids. A missing field is a contract error, not NONE. `UNKNOWN` blocks Ready when `dependency_knowledge_required` is true.
+
+## Ready rules checked by `validate.py`
+
+| Code | Rule |
+| --- | --- |
+| `NEEDS_CONTEXT` | Ready item lacks its objective or epic, or its problem evidence is UNKNOWN |
+| `DEPENDENCY_UNKNOWN_BLOCKS_READY` | `depends_on` is UNKNOWN and dependency knowledge is required |
+| `BLOCKING_DEPENDENCY_UNRESOLVED` | A dependency in the set is not DONE (with `--set`) |
+| `ORPHAN_REFERENCE` | A parent or dependency id does not exist in the set (with `--set`) |
+| `FOUNDATION_BLOCKER_UNRESOLVED` | An unresolved foundational unknown meets a gate criterion |
+| `FOUNDATION_ASSUMPTION_UNRECORDED` | A non-blocking unknown names no reversible slice |
+| `UNOWNED_UNKNOWN` | An UNKNOWN assumption on a Ready item has no owner |
+| `INSUFFICIENT_EVIDENCE_FOR_WSJF` | WSJF used with two or more UNKNOWN inputs, or UNKNOWN job size |
+| `WSJF_CONFIDENCE_OVERSTATED` | More than half the WSJF inputs are ASSUMED but confidence is not LOW |
+| `SCORE_WITHOUT_WSJF` | A score is given without the WSJF method |
+| `APPROVAL_REQUIRED` | An ADR is ACCEPTED without a named human decider |
+| `CONTRACT_INVALID` | The item does not match its schema |
+
+Judgement gates (are the criteria testable, is the slice good, does the team Definition of Ready hold) stay with the Story Verifier.
+
+## Run
+
+```sh
+python3 contracts/tools/validate.py path/to/item.json
+python3 contracts/tools/validate.py --set path/to/backlog.json
+python3 evaluations/contracts/run_contract_evals.py -v
+```
+
+Python 3.9 or later, standard library only.
+
+## Changing a contract
+
+Change a contract only through a review tracker item. Update the schema, `enums.json` if needed, the eval cases and the tracker in the same commit.

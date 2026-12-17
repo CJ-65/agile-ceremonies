@@ -1,0 +1,19 @@
+{
+  "$id": "bug.schema.json",
+  "title": "Bug",
+  "description": "An observed deviation from expected behaviour. Bug triage is parked; this contract keeps bugs traceable when they enter the backlog.",
+  "type": "object",
+  "allOf": [{"$ref": "common.schema.json#/$defs/base_item"}],
+  "unevaluatedProperties": false,
+  "required": ["objective_id", "epic_id", "observed", "expected", "reach"],
+  "properties": {
+    "id": {"type": "string", "pattern": "^BUG-[0-9]+$"},
+    "type": {"const": "BUG"},
+    "objective_id": {"type": "string", "pattern": "^OBJ-[0-9]+$"},
+    "epic_id": {"type": "string", "pattern": "^EPIC-[0-9]+$"},
+    "observed": {"type": "string", "minLength": 1},
+    "expected": {"type": "string", "minLength": 1},
+    "reach": {"$ref": "common.schema.json#/$defs/labelled"},
+    "workaround": {"$ref": "common.schema.json#/$defs/labelled"}
+  }
+}
