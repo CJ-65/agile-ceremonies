@@ -20,6 +20,7 @@ sys.path.insert(0, os.path.join(ROOT, "contracts", "tools"))
 import validate  # noqa: E402
 import context_keeper  # noqa: E402
 import backlog_change  # noqa: E402
+import strategist_check  # noqa: E402
 
 
 def get_path(obj, dotted):
@@ -122,6 +123,16 @@ def run_backlog(case, keeper_brief):
     return True, "%s as expected" % result["change"]["status"]
 
 
+def run_strategist(case):
+    findings = strategist_check.check_output(case["output"], case.get("brief"), case.get("backlog"))
+    got = sorted(f["code"] for f in findings)
+    want = sorted(case["expect_codes"])
+    detail = "expected %s, got %s" % (want or "no findings", got or "no findings")
+    if got != want and findings:
+        detail += " (%s)" % "; ".join("%s %s" % (f["path"], f["message"]) for f in findings)
+    return got == want, detail
+
+
 def iter_md(paths):
     for rel in paths:
         full = os.path.join(ROOT, rel)
@@ -168,6 +179,8 @@ def main(argv):
     for case in cases:
         if case["tool"] == "repo_check":
             runner = run_repo_check
+        elif case["tool"] == "strategist_check":
+            runner = run_strategist
         elif case["tool"] == "backlog_apply":
             runner = lambda c: run_backlog(c, keeper_brief)  # noqa: E731
         elif case["tool"].startswith("keeper"):

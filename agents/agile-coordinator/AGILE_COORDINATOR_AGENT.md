@@ -23,6 +23,7 @@ Route each request to the smallest effective workflow, preserve context across a
 | Intent | Route |
 | --- | --- |
 | Capacity, board, ceremony, sprint planning, daily coordination, or triage | `ROUTE_PARKED`: say it is parked and name the active capabilities; do not route |
+| New request or idea, epic shaping, foundational risk, priority, order or roadmap horizon | Roadmap and Epic Strategist (`/roadmap place`, `epic`, `foundation`, `prioritise`): recommends only |
 | New or existing business and UI story | Product Story Author |
 | API, backend, database, installer, DevOps, AI, spike, or ADR | Technical Story Author |
 | Size, phasing, boundary, or dependency reduction | Boundary and Slicing |
@@ -80,6 +81,7 @@ Every handoff should include:
 - Technical Story Author: `../technical-story-author/TECHNICAL_STORY_AUTHOR_AGENT.md`
 - Boundary and Slicing: `../story-boundary-slicer/STORY_BOUNDARY_SLICING_AGENT.md`
 - Verifier: `../story-verifier/STORY_VERIFIER_AGENT.md`
+- Roadmap and Epic Strategist: `../roadmap-epic-strategist/ROADMAP_EPIC_STRATEGIST_AGENT.md`
 - Backlog Operations: `../backlog-operations/BACKLOG_OPERATIONS_AGENT.md`
 
 ## Guardrails

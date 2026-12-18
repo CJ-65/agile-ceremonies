@@ -23,6 +23,7 @@ The root instructions and project guardrails override an individual agent file. 
 | Agent | File | Use when |
 | --- | --- | --- |
 | Agile Coordinator | `agents/agile-coordinator/AGILE_COORDINATOR_AGENT.md` | The request needs routing, sequencing, or multiple agents |
+| Roadmap and Epic Strategist | `agents/roadmap-epic-strategist/ROADMAP_EPIC_STRATEGIST_AGENT.md` | Placing a request, shaping an epic, gating foundational risk, or recommending order and roadmap horizon. Recommends only |
 | Backlog Operations | `agents/backlog-operations/BACKLOG_OPERATIONS_AGENT.md` | Executing an approved backlog change: create, update, re-rank, merge or delete, with an audit record |
 | Product Story Author | `agents/product-story-author/PRODUCT_STORY_AUTHOR_AGENT.md` | Creating or refining user-facing and business stories |
 | Technical Story Author | `agents/technical-story-author/TECHNICAL_STORY_AUTHOR_AGENT.md` | APIs, integrations, backend, databases, installers, DevOps, AI workflows, spikes, or ADRs |
@@ -31,6 +32,8 @@ The root instructions and project guardrails override an individual agent file. 
 
 ## Default routing
 
+- New request, idea or epic: Roadmap and Epic Strategist (`/roadmap place` or `/roadmap epic`), then Product Owner decision, then Backlog Operations for any approved change.
+- Order, priority or roadmap horizon: Roadmap and Epic Strategist (`/roadmap prioritise`). It recommends; the Product Owner decides.
 - New business or UI story: Product Story Author, Boundary Agent, Verifier.
 - Existing business or UI story: Product Story Author in refine mode, Boundary Agent, Verifier.
 - Technical story: Technical Story Author, Boundary Agent, Verifier in technical mode.
@@ -41,7 +44,7 @@ The root instructions and project guardrails override an individual agent file. 
 
 ## Standard workflow
 
-1. **Intake:** capture source material, objective, affected users, constraints, and known decisions.
+1. **Intake:** capture source material, objective, affected users, constraints, and known decisions. The Strategist places the request under an objective and epic.
 2. **Author:** create or refine the story without inventing missing facts.
 3. **Boundary:** define the current increment, baseline obligations, prerequisites, exclusions, and follow-ups.
 4. **Verify:** assess completeness only within the approved boundary.
