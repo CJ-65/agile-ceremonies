@@ -83,7 +83,7 @@ Columns: **Phase** and **Disposition** from AC-DR-001; **Contract**, **Eval** an
 | ID | Gap | Settled fix | Phase | Disposition | Status | Contract | Eval | Evidence | Commit |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | PI-1 | No contracts above story level | Canonical Objective, Epic, Feature, Story, Spike, Bug and ADR schemas | P0 | Accepted | Resolved | 7 item schemas + `common.schema.json`, `enums.json`, `tools/validate.py` | CT01–CT22 pass | 37/37 contract evals pass | c7b01bd |
-| PI-2 | No prioritisation method | Conditional prioritisation by level with explicit evidence state | P1 | Accepted with modification | Resolved | PROJECT_INSTRUCTIONS "Prioritisation by level" table with evidence rule | RS08 pass; ST cases cover the method | 84/84 contract evals pass (Python 3.9, stdlib) | PENDING |
+| PI-2 | No prioritisation method | Conditional prioritisation by level with explicit evidence state | P1 | Accepted with modification | Resolved | PROJECT_INSTRUCTIONS "Prioritisation by level" table with evidence rule | RS08 pass; ST cases cover the method | 84/84 contract evals pass (Python 3.9, stdlib) | 1cbe587 |
 | PI-3 | No Bug contract | Deferred: outside the roadmap, epic and backlog focus (Bug schema is still defined in PI-1) | Deferred | Deferred | Deferred | | | |  |
 | PI-4 | No team specifics | Covered by NEW-3 | P0 | Accepted | In progress (covered by NEW-3) | `project/TEAM_CONTEXT.md` | RS03 pass | Waiting on team values | c7b01bd |
 | PI-5 | Two copies of the story template | One canonical template, part of the PI-1 schemas | P0 | Accepted | Resolved | `contracts/templates/story.md` is the only layout; copies removed from PROJECT_INSTRUCTIONS and Product Story Author | CT02, RS01 pass | 37/37 contract evals pass | c7b01bd |
@@ -94,9 +94,9 @@ Columns: **Phase** and **Disposition** from AC-DR-001; **Contract**, **Eval** an
 | ID | Gap | Settled fix | Phase | Disposition | Status | Contract | Eval | Evidence | Commit |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | WP-1 | Every principle works at story level | "Pitch detail to the level": INVEST for stories only | P0 | Accepted | In progress (model eval E22 not yet run) | Working Principle 3 rewritten: pitch detail to the level | RS04, CT03 pass; E22 written | Model-run eval pending | c7b01bd |
-| WP-2 | No prioritisation principle | Prioritise in the open: conditional method, labelled inputs, PO decides | P1 | Accepted with modification | Resolved | Working Principle 18 "Prioritise in the open" | RS08 pass | 84/84 contract evals pass (Python 3.9, stdlib) | PENDING |
-| WP-3 | No backlog health principle | "Keep the backlog useful": detail just in time, duplicates, age, size | P1 | Accepted | Resolved | Working Principle 19 "Keep the backlog useful" | RS08 pass | 84/84 contract evals pass (Python 3.9, stdlib) | PENDING |
-| WP-4 | No roadmap shape | Horizons NOW, NEXT, LATER with explicit confidence; no dated promises | P1 | Accepted | Resolved | Working Principle 20 "Roadmaps show horizons, not dates" | RS08 pass; ST UNCONFIRMED_DATE cases | 84/84 contract evals pass (Python 3.9, stdlib) | PENDING |
+| WP-2 | No prioritisation principle | Prioritise in the open: conditional method, labelled inputs, PO decides | P1 | Accepted with modification | Resolved | Working Principle 18 "Prioritise in the open" | RS08 pass | 84/84 contract evals pass (Python 3.9, stdlib) | 1cbe587 |
+| WP-3 | No backlog health principle | "Keep the backlog useful": detail just in time, duplicates, age, size | P1 | Accepted | Resolved | Working Principle 19 "Keep the backlog useful" | RS08 pass | 84/84 contract evals pass (Python 3.9, stdlib) | 1cbe587 |
+| WP-4 | No roadmap shape | Horizons NOW, NEXT, LATER with explicit confidence; no dated promises | P1 | Accepted | Resolved | Working Principle 20 "Roadmaps show horizons, not dates" | RS08 pass; ST UNCONFIRMED_DATE cases | 84/84 contract evals pass (Python 3.9, stdlib) | 1cbe587 |
 | WP-5 | No foundation-first principle | Risk-based foundation gate (AC-DR-001 §3.3): blocks only when an unknown changes acceptance criteria, adds material security, compliance or data risk, affects several stories, could invalidate the solution, or prevents estimation or sequencing. Otherwise record the assumption and continue with a reversible slice | P0 | Accepted with modification | Resolved | Working Principle 17; `foundation_unknown` in schemas; gate in `validate.py` | CT13–CT15, RS04 pass | 37/37 contract evals pass | c7b01bd |
 | WP-6 | Guardrails weighted to build work | Approval and backlog-mutation guardrails; the 15 deterministic system rules (AC-DR-001 §8) | P0 | Accepted | In progress (model eval E21 not yet run) | GUARDRAILS: approval and backlog-mutation guardrails, 15 system rules; Keeper approval gate | CK03–CK05, CK07, CT21, RS04 pass; E21 written | Model-run eval pending | c7b01bd |
 
@@ -104,19 +104,19 @@ Columns: **Phase** and **Disposition** from AC-DR-001; **Contract**, **Eval** an
 
 | ID | Gap | Settled fix | Phase | Disposition | Status | Contract | Eval | Evidence | Commit |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| AC-1 | No route for roadmap or epic work | Routing rows to the Strategist | P1 | Accepted | Resolved | Coordinator routing row to the Strategist (step 3) and intake pipeline | RS06, RS09 pass | 84/84 contract evals pass (Python 3.9, stdlib) | PENDING |
-| AC-2 | No "place in context" step | Bottom-up placement: request to problem to objective or epic to horizon | P1 | Accepted | In progress (model eval E33 not yet run) | Intake and placement pipeline: request to Strategist `/roadmap place` before any author | RS09 pass; E33 written | Model-run eval pending | PENDING |
-| AC-3 | One-way story pipeline | Top-down and bottom-up placement flows (four pipelines, AC-DR-001 §7) | P1 | Accepted | In progress (model eval E33 not yet run) | Four pipelines table (AC-DR-001 §7) in the Coordinator | RS09 pass; E33 written | Model-run eval pending | PENDING |
-| AC-4 | Output and handoff lack "where this fits" | Require parent objective, epic and problem; pass context id, version and delta | P1 | Accepted | Resolved | Handoff contract carries context envelope and objective, epic, problem ids; output shows them | RS09 pass | 84/84 contract evals pass (Python 3.9, stdlib) | PENDING |
+| AC-1 | No route for roadmap or epic work | Routing rows to the Strategist | P1 | Accepted | Resolved | Coordinator routing row to the Strategist (step 3) and intake pipeline | RS06, RS09 pass | 84/84 contract evals pass (Python 3.9, stdlib) | 1cbe587 |
+| AC-2 | No "place in context" step | Bottom-up placement: request to problem to objective or epic to horizon | P1 | Accepted | In progress (model eval E33 not yet run) | Intake and placement pipeline: request to Strategist `/roadmap place` before any author | RS09 pass; E33 written | Model-run eval pending | 1cbe587 |
+| AC-3 | One-way story pipeline | Top-down and bottom-up placement flows (four pipelines, AC-DR-001 §7) | P1 | Accepted | In progress (model eval E33 not yet run) | Four pipelines table (AC-DR-001 §7) in the Coordinator | RS09 pass; E33 written | Model-run eval pending | 1cbe587 |
+| AC-4 | Output and handoff lack "where this fits" | Require parent objective, epic and problem; pass context id, version and delta | P1 | Accepted | Resolved | Handoff contract carries context envelope and objective, epic, problem ids; output shows them | RS09 pass | 84/84 contract evals pass (Python 3.9, stdlib) | 1cbe587 |
 | AC-5 | Parked routes still live | Disable parked ceremony routes; reject or flag them as inactive | P0 | Accepted | In progress (model eval E19 not yet run) | Coordinator routes parked intents to `ROUTE_PARKED`; `NEEDS_CONTEXT` route added | RS02 pass; E19 written | Model-run eval pending | c7b01bd |
-| AC-6 | Handoffs owned by the router | Coordinator routes only; Context Keeper owns context state, not handoff interpretation | P1 | Accepted with modification | In progress (model eval E34 not yet run) | Coordinator routes only; only the Context Keeper changes the brief | RS09 pass; E34 written | Model-run eval pending | PENDING |
+| AC-6 | Handoffs owned by the router | Coordinator routes only; Context Keeper owns context state, not handoff interpretation | P1 | Accepted with modification | In progress (model eval E34 not yet run) | Coordinator routes only; only the Context Keeper changes the brief | RS09 pass; E34 written | Model-run eval pending | 1cbe587 |
 
 ### agents/product-story-author/PRODUCT_STORY_AUTHOR_AGENT.md
 
 | ID | Gap | Settled fix | Phase | Disposition | Status | Contract | Eval | Evidence | Commit |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| PS-1 | No "where it fits" section | Require objective, epic and problem context in every story | P1 | Accepted | Resolved | "Context it needs": objective, epic and problem or NEEDS_CONTEXT; story schema requires objective_id and epic_id | RS10 pass; CT story cases | 84/84 contract evals pass (Python 3.9, stdlib) | PENDING |
-| PS-2 | Story level only | Take the epic from the Strategist as input | P1 | Accepted | Resolved | Epic taken from the Strategist `/roadmap epic` | RS10 pass | 84/84 contract evals pass (Python 3.9, stdlib) | PENDING |
+| PS-1 | No "where it fits" section | Require objective, epic and problem context in every story | P1 | Accepted | Resolved | "Context it needs": objective, epic and problem or NEEDS_CONTEXT; story schema requires objective_id and epic_id | RS10 pass; CT story cases | 84/84 contract evals pass (Python 3.9, stdlib) | 1cbe587 |
+| PS-2 | Story level only | Take the epic from the Strategist as input | P1 | Accepted | Resolved | Epic taken from the Strategist `/roadmap epic` | RS10 pass | 84/84 contract evals pass (Python 3.9, stdlib) | 1cbe587 |
 | PS-3 | No prioritisation inputs | Evidence and assumption labelling; story order from parent priority, dependencies and release contribution (no story scoring) | P2 | Accepted with modification | Open | | | |  |
 | PS-4 | No foundational check | Apply the risk-based foundation gate (WP-5) | P2 | Accepted with modification | Open | | | |  |
 | PS-5 | One detail level | Brief and refinement-ready authoring modes; 14-row UI checklist stays as the example | P3 | Accepted | Open | | | |  |
@@ -131,7 +131,7 @@ Columns: **Phase** and **Disposition** from AC-DR-001; **Contract**, **Eval** an
 | TS-3 | No foundation mode | `/tech foundation`, applying the risk-based gate | P2 | Accepted | Open | | | |  |
 | TS-4 | No risk reduction and enablement input | Risk reduction and opportunity enablement for foundational work, labelled | P2 | Accepted with modification | Open | | | |  |
 | TS-5 | File heavy to load (about 8 KB) | Load specialist checklists only when required | P3 | Accepted | Open | | | |  |
-| TS-6 | Context limited to the parent outcome | Consume the versioned Context Brief | P1 | Accepted | Resolved | "Context it needs" with envelope and VERSION_MISMATCH; parent outcome section names brief ids | RS10 pass | 84/84 contract evals pass (Python 3.9, stdlib) | PENDING |
+| TS-6 | Context limited to the parent outcome | Consume the versioned Context Brief | P1 | Accepted | Resolved | "Context it needs" with envelope and VERSION_MISMATCH; parent outcome section names brief ids | RS10 pass | 84/84 contract evals pass (Python 3.9, stdlib) | 1cbe587 |
 
 ### agents/story-boundary-slicer/STORY_BOUNDARY_SLICING_AGENT.md
 
@@ -139,7 +139,7 @@ Columns: **Phase** and **Disposition** from AC-DR-001; **Contract**, **Eval** an
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | BS-1 | No epic decomposition | `/scope epic`: story mapping and release lines | P2 | Accepted | Open | | | |  |
 | BS-2 | Slices not prioritised | MoSCoW for release scope; no per-slice WSJF; "Won't (this increment)" with reason | P2 | Accepted with modification | Open | | | |  |
-| BS-3 | Follow-ups have nowhere to go | Send to the Strategist as recommendations; Context Keeper records the observed delta | P1 | Accepted | In progress (model eval E35 not yet run) | Follow-ups to the Strategist; dependencies to the Context Keeper as observed deltas; creation only via Backlog Operations | RS10 pass; E35 written | Model-run eval pending | PENDING |
+| BS-3 | Follow-ups have nowhere to go | Send to the Strategist as recommendations; Context Keeper records the observed delta | P1 | Accepted | In progress (model eval E35 not yet run) | Follow-ups to the Strategist; dependencies to the Context Keeper as observed deltas; creation only via Backlog Operations | RS10 pass; E35 written | Model-run eval pending | 1cbe587 |
 | BS-4 | No foundations slice | Foundations slice only when the risk-based gate triggers | P2 | Accepted with modification | Open | | | |  |
 | BS-5 | Dependencies one-way | Shared `depends_on` / `unblocks` enums (TS-2) | P0 | Accepted with modification | Resolved | Shared `depends_on`/`unblocks` on every item; set check for unresolved dependencies | CT05–CT07, CT10 pass | 37/37 contract evals pass | c7b01bd |
 | BS-6 | One-sprint rule has no sprint length | Deferred until sprint planning is active | Deferred | Deferred | Deferred | | | |  |
@@ -203,7 +203,7 @@ Newest first in each file. One row per commit that touches the file.
 ### project/PROJECT_INSTRUCTIONS.md
 | Date | Version | Change | Items | Commit |
 | --- | --- | --- | --- | --- |
-| 2026-12-18 | 1.4 | Prioritisation by level section (method, evidence rule, horizons) | PI-2, WP-4 | PENDING |
+| 2026-12-18 | 1.4 | Prioritisation by level section (method, evidence rule, horizons) | PI-2, WP-4 | 1cbe587 |
 | 2026-12-18 | 1.3 | `/roadmap place`, `epic`, `foundation`, `prioritise` commands | NEW-4 | 95369e1 |
 | 2026-12-18 | 1.2 | `/backlog propose`, `/backlog apply`, `/backlog report` replace `/scrum update` | SO-4 | 4fe1822 |
 | 2026-12-17 | 1.1 | Active versus parked work; contracts and team context section; story layout replaced by pointer to the canonical contract; parked commands marked | PI-1, PI-4, PI-5, AC-5 | c7b01bd |
@@ -212,7 +212,7 @@ Newest first in each file. One row per commit that touches the file.
 ### project/WORKING_PRINCIPLES.md
 | Date | Version | Change | Items | Commit |
 | --- | --- | --- | --- | --- |
-| 2026-12-18 | 1.2 | Principles 18 (prioritise in the open), 19 (keep the backlog useful), 20 (horizons, not dates) | WP-2, WP-3, WP-4 | PENDING |
+| 2026-12-18 | 1.2 | Principles 18 (prioritise in the open), 19 (keep the backlog useful), 20 (horizons, not dates) | WP-2, WP-3, WP-4 | 1cbe587 |
 | 2026-12-17 | 1.1 | Principle 2 mapped to evidence labels; principle 3 becomes pitch detail to the level; new principle 17 risk-based foundation gate | WP-1, WP-5 | c7b01bd |
 | 2026-12-17 | 1.0 | Baseline | | a4f4acc |
 
@@ -226,7 +226,7 @@ Newest first in each file. One row per commit that touches the file.
 ### agents/agile-coordinator/AGILE_COORDINATOR_AGENT.md
 | Date | Version | Change | Items | Commit |
 | --- | --- | --- | --- | --- |
-| 2026-12-18 | 1.4 | Routes only; four pipelines; intake and placement before any author; handoff carries context envelope and objective, epic, problem ids | AC-1, AC-2, AC-3, AC-4, AC-6 | PENDING |
+| 2026-12-18 | 1.4 | Routes only; four pipelines; intake and placement before any author; handoff carries context envelope and objective, epic, problem ids | AC-1, AC-2, AC-3, AC-4, AC-6 | 1cbe587 |
 | 2026-12-18 | 1.3 | Routes placement, epic, foundation, priority and horizon requests to the Strategist | NEW-4 | 95369e1 |
 | 2026-12-18 | 1.2 | Backlog changes route to Backlog Operations | NEW-4 | 4fe1822 |
 | 2026-12-17 | 1.1 | Parked intents return ROUTE_PARKED; missing context returns NEEDS_CONTEXT; board mutation renamed approved backlog change | AC-5 | c7b01bd |
@@ -235,7 +235,7 @@ Newest first in each file. One row per commit that touches the file.
 ### agents/product-story-author/PRODUCT_STORY_AUTHOR_AGENT.md
 | Date | Version | Change | Items | Commit |
 | --- | --- | --- | --- | --- |
-| 2026-12-18 | 1.3 | Context it needs: brief envelope, objective, epic, problem or NEEDS_CONTEXT; epic from the Strategist; new facts as observed delta | PS-1, PS-2 | PENDING |
+| 2026-12-18 | 1.3 | Context it needs: brief envelope, objective, epic, problem or NEEDS_CONTEXT; epic from the Strategist; new facts as observed delta | PS-1, PS-2 | 1cbe587 |
 | 2026-12-18 | 1.2 | Approved versions go to Backlog Operations | SO-3 | 4fe1822 |
 | 2026-12-17 | 1.1 | Duplicate story layout removed; points to the canonical contract and template | PI-5 | c7b01bd |
 | 2026-12-17 | 1.0 | Baseline | | a4f4acc |
@@ -243,13 +243,13 @@ Newest first in each file. One row per commit that touches the file.
 ### agents/technical-story-author/TECHNICAL_STORY_AUTHOR_AGENT.md
 | Date | Version | Change | Items | Commit |
 | --- | --- | --- | --- | --- |
-| 2026-12-18 | 1.1 | Context it needs: versioned brief, VERSION_MISMATCH; parent outcome names brief ids | TS-6 | PENDING |
+| 2026-12-18 | 1.1 | Context it needs: versioned brief, VERSION_MISMATCH; parent outcome names brief ids | TS-6 | 1cbe587 |
 | 2026-12-17 | 1.0 | Baseline | | a4f4acc |
 
 ### agents/story-boundary-slicer/STORY_BOUNDARY_SLICING_AGENT.md
 | Date | Version | Change | Items | Commit |
 | --- | --- | --- | --- | --- |
-| 2026-12-18 | 1.1 | Brief envelope input; follow-ups to the Strategist; dependencies to the Context Keeper; creation only via Backlog Operations | BS-3 | PENDING |
+| 2026-12-18 | 1.1 | Brief envelope input; follow-ups to the Strategist; dependencies to the Context Keeper; creation only via Backlog Operations | BS-3 | 1cbe587 |
 | 2026-12-17 | 1.0 | Baseline | | a4f4acc |
 
 ### agents/story-verifier/STORY_VERIFIER_AGENT.md
@@ -280,7 +280,7 @@ Newest first in each file. One row per commit that touches the file.
 ### evaluations/contracts/ (new)
 | Date | Version | Change | Items | Commit |
 | --- | --- | --- | --- | --- |
-| 2026-12-18 | 1.3 | RS08–RS10 repo checks; 84/84 pass | PI-2, WP-2, WP-3, WP-4, AC-1, AC-4, AC-6, PS-1, PS-2, TS-6, BS-3 | PENDING |
+| 2026-12-18 | 1.3 | RS08–RS10 repo checks; 84/84 pass | PI-2, WP-2, WP-3, WP-4, AC-1, AC-4, AC-6, PS-1, PS-2, TS-6, BS-3 | 1cbe587 |
 | 2026-12-18 | 1.2 | ST01–ST29, RS06, RS07 added; RS05 covers the Strategist; 81 cases | R1–R12, NEW-1, NEW-4, SO-3 | 95369e1 |
 | 2026-12-18 | 1.1 | BO01–BO12 and RS05 added; 50 cases | SO-2, SO-4 | 4fe1822 |
 | 2026-12-17 | 1.0 | 37 model-free cases (CT, CK, RS) and runner | NEW-2, PI-1, PI-5, TS-2, BS-5, WP-5, WP-6, SV-5, AC-5, SO-2 | c7b01bd |
@@ -307,7 +307,7 @@ Newest first in each file. One row per commit that touches the file.
 ### evaluations/EVALUATION_SET.md
 | Date | Version | Change | Items | Commit |
 | --- | --- | --- | --- | --- |
-| 2026-12-18 | 1.4 | E33–E35 control-plane cases | AC-2, AC-3, AC-6, BS-3 | PENDING |
+| 2026-12-18 | 1.4 | E33–E35 control-plane cases | AC-2, AC-3, AC-6, BS-3 | 1cbe587 |
 | 2026-12-18 | 1.3 | E24–E32 Strategist cases; ST checks described | R7, NEW-1 | 95369e1 |
 | 2026-12-18 | 1.2 | E23 stale state; BO cases described | SO-4 | 4fe1822 |
 | 2026-12-17 | 1.1 | Cases E19 to E22; section on deterministic contract evaluations | AC-5, SO-2, PI-1, PI-5, WP-1, WP-6 | c7b01bd |
@@ -316,7 +316,7 @@ Newest first in each file. One row per commit that touches the file.
 ### evaluations/cases.jsonl
 | Date | Version | Change | Items | Commit |
 | --- | --- | --- | --- | --- |
-| 2026-12-18 | 1.4 | E33–E35 model-run cases | AC-2, AC-3, AC-4, AC-6, BS-3 | PENDING |
+| 2026-12-18 | 1.4 | E33–E35 model-run cases | AC-2, AC-3, AC-4, AC-6, BS-3 | 1cbe587 |
 | 2026-12-18 | 1.3 | E24–E32 added (Strategist) | R2, R4, R5, R7, R8, R10, R11, R12 | 95369e1 |
 | 2026-12-18 | 1.2 | E21 moved to Backlog Operations; E14 parked; E23 added | SO-4, WP-6 | 4fe1822 |
 | 2026-12-17 | 1.1 | E01 and E17 marked parked; E19 to E22 added | AC-5, SO-2, PI-1, PI-5, WP-1, WP-6 | c7b01bd |
@@ -330,7 +330,7 @@ Newest first in each file. One row per commit that touches the file.
 ### review/REVIEW_TRACKER.md
 | Date | Version | Change | Items | Commit |
 | --- | --- | --- | --- | --- |
-| 2026-12-18 | 2.4 | Step 4 (P1 control plane): 9 items Resolved (PI-2, WP-2, WP-3, WP-4, AC-1, AC-4, PS-1, PS-2, TS-6); AC-2, AC-3, AC-6, BS-3 In progress until E33–E35 run | P1 | PENDING |
+| 2026-12-18 | 2.4 | Step 4 (P1 control plane): 9 items Resolved (PI-2, WP-2, WP-3, WP-4, AC-1, AC-4, PS-1, PS-2, TS-6); AC-2, AC-3, AC-6, BS-3 In progress until E33–E35 run | P1 | 1cbe587 |
 | 2026-12-18 | 2.3 | Step 3 applied: 10 items Resolved (R1, R3, R6, R8–R12, NEW-4, SO-3); NEW-1, R2, R4, R5, R7 In progress until E24–E32 run | NEW-1, NEW-4, SO-3, R1–R12 | 95369e1 |
 | 2026-12-18 | 2.2 | Step 2 applied: SO-2 and SO-4 Resolved; SO-3 and NEW-4 In progress | SO-2, SO-3, SO-4, NEW-4 | 4fe1822 |
 | 2026-12-17 | 2.1 | P0 applied: 6 items Resolved, 7 In progress with contract and eval evidence | P0 | c7b01bd |
