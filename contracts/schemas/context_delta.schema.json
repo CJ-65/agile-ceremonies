@@ -4,33 +4,128 @@
   "description": "A proposed change to a Context Brief. Agents propose deltas; the Context Keeper applies them only under the rules in CONTEXT_KEEPER.md.",
   "type": "object",
   "additionalProperties": false,
-  "required": ["context_id", "base_version", "proposed_by", "kind", "changes"],
+  "required": [
+    "context_id",
+    "base_version",
+    "proposed_by",
+    "kind",
+    "changes"
+  ],
   "properties": {
-    "context_id": {"type": "string", "pattern": "^CTX-[0-9]+$"},
-    "base_version": {"type": "integer", "minimum": 1},
-    "proposed_by": {"type": "string", "minLength": 1},
-    "kind": {"enum": ["OBSERVED", "APPROVED"]},
-    "approved_by": {"type": "string", "description": "A named human decision owner. Required when kind is APPROVED."},
-    "at": {"type": "string"},
+    "context_id": {
+      "type": "string",
+      "pattern": "^CTX-[0-9]+$"
+    },
+    "base_version": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "proposed_by": {
+      "type": "string",
+      "minLength": 1
+    },
+    "kind": {
+      "enum": [
+        "OBSERVED",
+        "APPROVED"
+      ]
+    },
+    "approved_by": {
+      "type": "string",
+      "description": "A named human decision owner. Required when kind is APPROVED."
+    },
+    "at": {
+      "type": "string"
+    },
     "changes": {
       "type": "array",
       "minItems": 1,
       "items": {
         "type": "object",
-        "required": ["op"],
+        "required": [
+          "op"
+        ],
         "additionalProperties": false,
         "properties": {
-          "op": {"enum": ["ADD_DECISION", "SUPERSEDE_DECISION", "ADD_ASSUMPTION", "RESOLVE_ASSUMPTION", "ADD_QUESTION", "ANSWER_QUESTION", "ADD_DEPENDENCY", "REMOVE_DEPENDENCY", "SET_HORIZON", "SET_STATUS"]},
-          "decision": {"$ref": "common.schema.json#/$defs/decision"},
-          "supersedes": {"type": "string", "pattern": "^DEC-[0-9]+$"},
-          "assumption": {"$ref": "common.schema.json#/$defs/assumption"},
-          "id": {"type": "string"},
-          "resolution": {"type": "string"},
-          "question": {"type": "object"},
-          "answer": {"type": "string"},
-          "dependency": {"type": "object"},
-          "horizon": {"$ref": "common.schema.json#/$defs/horizon"},
-          "status": {"enum": ["ACTIVE", "CLOSED", "SUPERSEDED"]}
+          "op": {
+            "enum": [
+              "ADD_DECISION",
+              "SUPERSEDE_DECISION",
+              "ADD_ASSUMPTION",
+              "RESOLVE_ASSUMPTION",
+              "ADD_QUESTION",
+              "ANSWER_QUESTION",
+              "ADD_DEPENDENCY",
+              "REMOVE_DEPENDENCY",
+              "SET_HORIZON",
+              "SET_STATUS",
+              "RECORD_CHANGE"
+            ]
+          },
+          "decision": {
+            "$ref": "common.schema.json#/$defs/decision"
+          },
+          "supersedes": {
+            "type": "string",
+            "pattern": "^DEC-[0-9]+$"
+          },
+          "assumption": {
+            "$ref": "common.schema.json#/$defs/assumption"
+          },
+          "id": {
+            "type": "string"
+          },
+          "resolution": {
+            "type": "string"
+          },
+          "question": {
+            "type": "object"
+          },
+          "answer": {
+            "type": "string"
+          },
+          "dependency": {
+            "type": "object"
+          },
+          "horizon": {
+            "$ref": "common.schema.json#/$defs/horizon"
+          },
+          "status": {
+            "enum": [
+              "ACTIVE",
+              "CLOSED",
+              "SUPERSEDED"
+            ]
+          },
+          "change": {
+            "type": "object",
+            "description": "RECORD_CHANGE only: an executed backlog change",
+            "required": [
+              "change_id",
+              "summary"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "change_id": {
+                "type": "string",
+                "pattern": "^CHG-[0-9]+$"
+              },
+              "status": {
+                "enum": [
+                  "APPLIED",
+                  "PARTIALLY_APPLIED",
+                  "FAILED"
+                ]
+              },
+              "summary": {
+                "type": "array",
+                "minItems": 1,
+                "items": {
+                  "type": "string"
+                }
+              }
+            }
+          }
         }
       }
     }

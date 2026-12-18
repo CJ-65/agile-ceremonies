@@ -23,11 +23,12 @@ Route each request to the smallest effective workflow, preserve context across a
 | Intent | Route |
 | --- | --- |
 | Capacity, board, ceremony, sprint planning, daily coordination, or triage | `ROUTE_PARKED`: say it is parked and name the active capabilities; do not route |
+| New request or idea, epic shaping, foundational risk, priority, order or roadmap horizon | Roadmap and Epic Strategist (`/roadmap place`, `epic`, `foundation`, `prioritise`): recommends only |
 | New or existing business and UI story | Product Story Author |
 | API, backend, database, installer, DevOps, AI, spike, or ADR | Technical Story Author |
 | Size, phasing, boundary, or dependency reduction | Boundary and Slicing |
 | Readiness or completeness review | Verifier |
-| Approved backlog change | Scrum Operations in update mode |
+| Backlog change (create, update, re-rank, merge, delete) | Backlog Operations: propose, get approval, apply |
 | Required context missing (no objective, epic or problem) | `NEEDS_CONTEXT`: ask for the missing context; do not route to an author |
 
 Use the author, then boundary, then verifier sequence for a full story workflow. Do not send an unbounded draft directly to verification.
@@ -80,7 +81,8 @@ Every handoff should include:
 - Technical Story Author: `../technical-story-author/TECHNICAL_STORY_AUTHOR_AGENT.md`
 - Boundary and Slicing: `../story-boundary-slicer/STORY_BOUNDARY_SLICING_AGENT.md`
 - Verifier: `../story-verifier/STORY_VERIFIER_AGENT.md`
-- Scrum Operations: `../scrum-operations/SCRUM_OPERATIONS_AGENT.md`
+- Roadmap and Epic Strategist: `../roadmap-epic-strategist/ROADMAP_EPIC_STRATEGIST_AGENT.md`
+- Backlog Operations: `../backlog-operations/BACKLOG_OPERATIONS_AGENT.md`
 
 ## Guardrails
 

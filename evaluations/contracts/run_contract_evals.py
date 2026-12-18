@@ -19,6 +19,8 @@ ROOT = os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(__file__)),
 sys.path.insert(0, os.path.join(ROOT, "contracts", "tools"))
 import validate  # noqa: E402
 import context_keeper  # noqa: E402
+import backlog_change  # noqa: E402
+import strategist_check  # noqa: E402
 
 
 def get_path(obj, dotted):
@@ -79,6 +81,58 @@ def run_keeper(case):
     return True, "v%d as expected" % current["version"]
 
 
+def run_backlog(case, keeper_brief):
+    exp = case["expect"]
+    backlog = case["backlog"]
+    original = copy.deepcopy(backlog)
+    result = backlog_change.apply(case["change"], backlog, case.get("backend_failures", []))
+    if backlog != original:
+        return False, "input backlog was modified"
+    if "error" in exp:
+        codes = [e["code"] for e in result["errors"]]
+        if exp["error"] not in codes:
+            return False, "expected %s, got %s" % (exp["error"], codes or result["change"].get("status"))
+        if exp.get("backlog_unchanged") and result["backlog"] != original:
+            return False, "backlog changed despite the error"
+        return True, "refused with %s" % exp["error"]
+    if result["errors"]:
+        return False, "unexpected errors %s" % result["errors"]
+    if result["change"]["status"] != exp["status"]:
+        return False, "status %s, expected %s" % (result["change"]["status"], exp["status"])
+    view = dict(result["backlog"], items_by_id={it["id"]: it for it in result["backlog"]["items"]})
+    for path, value in exp.get("equals", []):
+        try:
+            node = view
+            for part in path.split(".") if not path.startswith("items_by_id.") else ["items_by_id", path.split(".")[1]] + path.split(".")[2:]:
+                node = node[int(part)] if isinstance(node, list) else node[part]
+        except (KeyError, IndexError, ValueError):
+            return False, "%s missing" % path
+        if node != value:
+            return False, "%s is %r, expected %r" % (path, node, value)
+    if "outcomes" in exp and [r["outcome"] for r in result["change"]["results"]] != exp["outcomes"]:
+        return False, "outcomes %s" % [r["outcome"] for r in result["change"]["results"]]
+    if exp.get("audit_approved_by") and result["audit"]["approved_by"] != exp["audit_approved_by"]:
+        return False, "audit approver %s" % result["audit"]["approved_by"]
+    if exp.get("keeper_records"):
+        delta = backlog_change.keeper_delta(result, keeper_brief["context_id"], keeper_brief["version"])
+        new, err = context_keeper.apply(keeper_brief, delta)
+        if err:
+            return False, "Context Keeper refused the record: %s" % err["message"]
+        if not any(line.startswith(case["change"]["change_id"]) for line in new["history"][-1]["changed"]):
+            return False, "change not in brief history"
+    return True, "%s as expected" % result["change"]["status"]
+
+
+def run_strategist(case):
+    findings = strategist_check.check_output(case["output"], case.get("brief"), case.get("backlog"))
+    got = sorted(f["code"] for f in findings)
+    want = sorted(case["expect_codes"])
+    detail = "expected %s, got %s" % (want or "no findings", got or "no findings")
+    if got != want and findings:
+        detail += " (%s)" % "; ".join("%s %s" % (f["path"], f["message"]) for f in findings)
+    return got == want, detail
+
+
 def iter_md(paths):
     for rel in paths:
         full = os.path.join(ROOT, rel)
@@ -119,10 +173,16 @@ def main(argv):
         cases = json.load(fh)["cases"]
     if wanted:
         cases = [c for c in cases if c["id"] in wanted]
+    all_cases = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "cases.json")))["cases"]
+    keeper_brief = next(c["brief"] for c in all_cases if c["id"] == "CK01")
     failed = 0
     for case in cases:
         if case["tool"] == "repo_check":
             runner = run_repo_check
+        elif case["tool"] == "strategist_check":
+            runner = run_strategist
+        elif case["tool"] == "backlog_apply":
+            runner = lambda c: run_backlog(c, keeper_brief)  # noqa: E731
         elif case["tool"].startswith("keeper"):
             runner = run_keeper
         else:

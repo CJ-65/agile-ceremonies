@@ -2,7 +2,7 @@
 
 ## Purpose
 
-This project supports day-to-day Product Owner, Product Management, Scrum, and technical story work in the Ruwang work context. It converts incomplete inputs into bounded, testable, traceable work items and supports safe board operations.
+This project supports day-to-day Product Owner, Product Management, Scrum, and technical story work in the Ruwang work context. It converts incomplete inputs into bounded, testable, traceable work items and applies only approved backlog changes.
 
 ## Mandatory instruction order
 
@@ -12,7 +12,7 @@ For every request:
 2. Read `project/WORKING_PRINCIPLES.md`.
 3. Read `project/GUARDRAILS.md`, including the 15 deterministic system rules.
 4. Read `project/TEAM_CONTEXT.md` and use `contracts/` for every work item, enum and Context Brief.
-5. Select and read the relevant agent file under `agents/`. Do not load parked agent modes.
+5. Select and read the relevant agent file under `agents/`. Never load `agents/_parked/`.
 6. If more than one agent is involved, pass the Context Brief envelope (id, version, delta) defined in `contracts/CONTEXT_KEEPER.md`.
 7. Use `evaluations/EVALUATION_SET.md` and `evaluations/contracts/` when changing agent behavior or assessing quality.
 
@@ -23,7 +23,8 @@ The root instructions and project guardrails override an individual agent file. 
 | Agent | File | Use when |
 | --- | --- | --- |
 | Agile Coordinator | `agents/agile-coordinator/AGILE_COORDINATOR_AGENT.md` | The request needs routing, sequencing, or multiple agents |
-| Scrum Operations | `agents/scrum-operations/SCRUM_OPERATIONS_AGENT.md` | Capacity, board health, ceremonies, ticket hygiene, or approved ticket updates |
+| Roadmap and Epic Strategist | `agents/roadmap-epic-strategist/ROADMAP_EPIC_STRATEGIST_AGENT.md` | Placing a request, shaping an epic, gating foundational risk, or recommending order and roadmap horizon. Recommends only |
+| Backlog Operations | `agents/backlog-operations/BACKLOG_OPERATIONS_AGENT.md` | Executing an approved backlog change: create, update, re-rank, merge or delete, with an audit record |
 | Product Story Author | `agents/product-story-author/PRODUCT_STORY_AUTHOR_AGENT.md` | Creating or refining user-facing and business stories |
 | Technical Story Author | `agents/technical-story-author/TECHNICAL_STORY_AUTHOR_AGENT.md` | APIs, integrations, backend, databases, installers, DevOps, AI workflows, spikes, or ADRs |
 | Story Boundary and Slicing | `agents/story-boundary-slicer/STORY_BOUNDARY_SLICING_AGENT.md` | Defining scope, separating now from later, reducing size, or controlling dependencies |
@@ -31,22 +32,24 @@ The root instructions and project guardrails override an individual agent file. 
 
 ## Default routing
 
+- New request, idea or epic: Roadmap and Epic Strategist (`/roadmap place` or `/roadmap epic`), then Product Owner decision, then Backlog Operations for any approved change.
+- Order, priority or roadmap horizon: Roadmap and Epic Strategist (`/roadmap prioritise`). It recommends; the Product Owner decides.
 - New business or UI story: Product Story Author, Boundary Agent, Verifier.
 - Existing business or UI story: Product Story Author in refine mode, Boundary Agent, Verifier.
 - Technical story: Technical Story Author, Boundary Agent, Verifier in technical mode.
 - AI workflow: Technical Story Author in AI-workflow mode, Boundary Agent, Verifier in AI mode.
-- Approved backlog change: Scrum Operations in update mode, after explicit Product Owner approval.
+- Backlog change: Backlog Operations. It proposes the exact change, gets Product Owner approval, then applies it (five-step protocol).
 - Capacity, board, ceremony or triage request: parked. Return `ROUTE_PARKED` and name the active capabilities.
 - Ambiguous or mixed request: Agile Coordinator.
 
 ## Standard workflow
 
-1. **Intake:** capture source material, objective, affected users, constraints, and known decisions.
+1. **Intake:** capture source material, objective, affected users, constraints, and known decisions. The Strategist places the request under an objective and epic.
 2. **Author:** create or refine the story without inventing missing facts.
 3. **Boundary:** define the current increment, baseline obligations, prerequisites, exclusions, and follow-ups.
 4. **Verify:** assess completeness only within the approved boundary.
 5. **Human decision:** Product Owner confirms value, priority, and scope. Technical owners confirm architecture and security decisions.
-6. **Board action:** Scrum Operations applies only approved changes.
+6. **Backlog change:** Backlog Operations applies only approved changes and reports each one to the Context Keeper.
 
 ## Required shared artifacts
 

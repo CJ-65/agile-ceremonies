@@ -124,7 +124,8 @@ Use the design system for standard colors, typography, spacing, focus treatment,
 ### Routing and operations
 
 - `/coordinate`
-- `/scrum update` (approved backlog changes only)
+- `/roadmap place`, `/roadmap epic`, `/roadmap foundation`, `/roadmap prioritise` (Roadmap and Epic Strategist; recommends only)
+- `/backlog propose`, `/backlog apply`, `/backlog report` (Backlog Operations)
 - Parked, return `ROUTE_PARKED`: `/scrum capacity`, `/scrum board`, `/scrum ceremony`, `/scrum triage`
 
 ### Product stories

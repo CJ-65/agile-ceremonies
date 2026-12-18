@@ -40,6 +40,8 @@ TYPE_TO_SCHEMA = {
     "ADR": "adr.schema.json",
     "CONTEXT_BRIEF": "context_brief.schema.json",
     "CONTEXT_DELTA": "context_delta.schema.json",
+    "BACKLOG_CHANGE": "backlog_change.schema.json",
+    "STRATEGIST_OUTPUT": "strategist_output.schema.json",
 }
 
 _schema_cache = {}
