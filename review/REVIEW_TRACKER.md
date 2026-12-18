@@ -72,10 +72,10 @@ Columns: **Phase** and **Disposition** from AC-DR-001; **Contract**, **Eval** an
 
 | ID | Gap | Settled fix | Phase | Disposition | Status | Contract | Eval | Evidence | Commit |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| NEW-1 | No agent owns objectives, epics, roadmap or backlog order | Bounded Roadmap and Epic Strategist: recommends only; PO decides; Backlog Operations executes | P1 | Accepted with modification | In progress (v1.0 bounded recommender done; model-run cases E24–E32 not yet run) | `agents/roadmap-epic-strategist/` v1.0, `strategist_output.schema.json`, `tools/strategist_check.py` | ST01–ST29, RS06, RS07 pass; E24–E32 written | 81/81 contract evals pass (Python 3.9, stdlib) | PENDING_STRAT |
+| NEW-1 | No agent owns objectives, epics, roadmap or backlog order | Bounded Roadmap and Epic Strategist: recommends only; PO decides; Backlog Operations executes | P1 | Accepted with modification | In progress (v1.0 bounded recommender done; model-run cases E24–E32 not yet run) | `agents/roadmap-epic-strategist/` v1.0, `strategist_output.schema.json`, `tools/strategist_check.py` | ST01–ST29, RS06, RS07 pass; E24–E32 written | 81/81 contract evals pass (Python 3.9, stdlib) | 95369e1 |
 | NEW-2 | The big picture is lost between handoffs | Context Keeper as a deterministic state reducer: records, retrieves, versions and compares a versioned Context Brief (id, version, delta). Never infers intent, priority or approval | P0 | Accepted with modification | Resolved | `contracts/CONTEXT_KEEPER.md`, `context_brief`/`context_delta` schemas, `tools/context_keeper.py` | CK01–CK11 pass | 37/37 contract evals pass on the Mac (Python 3.9) | c7b01bd |
 | NEW-3 | Team specifics referenced but never defined | `TEAM_CONTEXT.md`, including the team Definition of Ready | P0 | Accepted | In progress (structure done; team values are UNKNOWN until Chandan fills them) | `project/TEAM_CONTEXT.md` | RS03 pass | Waiting on team values | c7b01bd |
-| NEW-4 | New agents and files not registered | Register routing and instruction order in `AGENTS.md` | P1 | Accepted | Resolved | Strategist in AGENTS.md registry and routing, coordinator, PROJECT_INSTRUCTIONS commands, contracts/README | RS05, RS06 pass | 81/81 contract evals pass (Python 3.9, stdlib) | PENDING_STRAT |
+| NEW-4 | New agents and files not registered | Register routing and instruction order in `AGENTS.md` | P1 | Accepted | Resolved | Strategist in AGENTS.md registry and routing, coordinator, PROJECT_INSTRUCTIONS commands, contracts/README | RS05, RS06 pass | 81/81 contract evals pass (Python 3.9, stdlib) | 95369e1 |
 
 ### project/PROJECT_INSTRUCTIONS.md
 
@@ -161,7 +161,7 @@ Columns: **Phase** and **Disposition** from AC-DR-001; **Contract**, **Eval** an
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | SO-1 | No backlog health check | Backlog-health detection: orphans, duplicates, missing MoSCoW, ageing, over-detailed low items | P2 | Accepted | Open | | | |  |
 | SO-2 | Parked content loaded every time | Disable parked ceremony routes and content | P0 | Accepted | Resolved | Parked modes moved to `agents/_parked/` (never loaded); AGENTS.md forbids loading it | RS02, RS05 pass | 50/50 contract evals pass | 4fe1822 |
-| SO-3 | Useful parts in the wrong agent | Split analysis from execution: Strategist analyses; Backlog Operations executes approved changes | P2 | Accepted with modification | Resolved | Analysis (placement, order, horizon) in the Strategist; Backlog Operations executes approved `proposed_changes` only | BO03, RS06 pass | 81/81 contract evals pass (Python 3.9, stdlib) | PENDING_STRAT |
+| SO-3 | Useful parts in the wrong agent | Split analysis from execution: Strategist analyses; Backlog Operations executes approved changes | P2 | Accepted with modification | Resolved | Analysis (placement, order, horizon) in the Strategist; Backlog Operations executes approved `proposed_changes` only | BO03, RS06 pass | 81/81 contract evals pass (Python 3.9, stdlib) | 95369e1 |
 | SO-4 | Backlog changes have no protocol | Five-step backlog-change protocol for every mutation, with audit record | P1 | Accepted | Resolved | `backlog_change.schema.json`, `tools/backlog_change.py`, five-step protocol in `agents/backlog-operations/` | BO01–BO12 pass; E21, E23 written | 50/50 contract evals pass on the Mac | 4fe1822 |
 
 ### evaluations/
@@ -174,18 +174,18 @@ Columns: **Phase** and **Disposition** from AC-DR-001; **Contract**, **Eval** an
 
 | ID | Gap | Settled fix | Phase | Disposition | Status | Contract | Eval | Evidence | Commit |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| R1 | Six modes in one prompt; about 13.7 KB | Launch with place, epic, foundation, prioritise; move templates to a file | P1 | Review finding | Resolved | Four modes (place, epic, foundation, prioritise); view folded into prioritise; health left to SO-1; rendering in `contracts/templates/strategist.md` | ST06, RS07 pass | 81/81 contract evals pass (Python 3.9, stdlib); agent file 9.3 KB | PENDING_STRAT |
-| R2 | WSJF numbers look more exact than they are | Conditional prioritisation, evidence labels, INSUFFICIENT_EVIDENCE_FOR_WSJF | P1 | Review finding | In progress (contract enforced; model-run case E31 written, not yet run) | Method by level and WSJF evidence gate in `strategist_output.schema.json` and `strategist_check.py` | ST04, ST14–ST17 pass; E31 written | 81/81 contract evals pass (Python 3.9, stdlib) | PENDING_STRAT |
-| R3 | Quality capped by backlog context | Define input format; work on a filtered slice; NEEDS_CONTEXT when missing | P1 | Review finding | Resolved | Inputs: full Context Brief plus a filtered backlog slice in the Backlog Operations format, named in `context.backlog_scope`; NEEDS_CONTEXT table per mode | ST07, ST28 pass | 81/81 contract evals pass (Python 3.9, stdlib) | PENDING_STRAT |
-| R4 | No duty to challenge | "Challenge" field in every output | P1 | Review finding | In progress (field required; model-run case E25 written, not yet run to judge its quality) | `challenge` (weakest assumption, question for the PO) required in `strategist_output.schema.json` | ST05 pass; E25 written | 81/81 contract evals pass (Python 3.9, stdlib) | PENDING_STRAT |
-| R5 | Decisions can be re-argued | Read the Context Keeper's recorded decisions; never silently overwrite one | P1 | Review finding | In progress (contract enforced; model-run case E32 written, not yet run) | Context version checked; `decision_conflicts` need new labelled evidence; deltas OBSERVED only | ST09–ST12 pass; E32 written | 81/81 contract evals pass (Python 3.9, stdlib) | PENDING_STRAT |
-| R6 | Outcome measures can be weak | Require a leading indicator with baseline or UNKNOWN | P1 | Review finding | Resolved | `epic_outcome_measures.leading` with baseline (or UNKNOWN) observable within a horizon | ST02, ST23 pass | 81/81 contract evals pass (Python 3.9, stdlib) | PENDING_STRAT |
-| R7 | No evals | RS01 to RS08 written in the review file; merge into `cases.jsonl` under EV-1 | P3 | Review finding | In progress (E24–E32 in `cases.jsonl`, not yet run; ST01–ST29 run) | v0.1 review cases RS01–RS08 ported to E24–E31 (renamed: RS ids are repo checks), plus E32 | ST01–ST29 pass; E24–E32 written | 81/81 contract evals pass (Python 3.9, stdlib) | PENDING_STRAT |
-| R8 | v0.2 applies a universal foundation-first rule ("feature epics stay out of Now while a foundational question is open") | Replace with the risk-based foundation gate (WP-5) | P1 | Conflict with AC-DR-001 | Resolved | Risk-based gate in the foundation mode; an unknown with no criterion blocks nothing and names a reversible slice | ST03, ST18, ST19, RS07 pass | 81/81 contract evals pass (Python 3.9, stdlib) | PENDING_STRAT |
-| R9 | v0.2 uses free-text dependencies | Use `depends_on` / `unblocks` enums: `NONE`, `UNKNOWN` or IDs | P1 | Conflict with AC-DR-001 | Resolved | `depends_on` and `blocks` use the shared `dependency_list` (NONE, UNKNOWN or ids) | ST22 pass | 81/81 contract evals pass (Python 3.9, stdlib) | PENDING_STRAT |
-| R10 | v0.2 says "not verified" when context is missing | Return the `NEEDS_CONTEXT` failure state | P1 | Conflict with AC-DR-001 | Resolved | `NEEDS_CONTEXT` with what is missing, why and who can supply it; no work product | ST07, ST08, RS07 pass | 81/81 contract evals pass (Python 3.9, stdlib) | PENDING_STRAT |
-| R11 | v0.2 sends changes to Scrum Operations and the Context Keeper as owner of handoffs | Follow the decision-rights table (AC-DR-001 §6): Strategist recommends, PO decides, Backlog Operations executes, Context Keeper records proposed deltas | P1 | Conflict with AC-DR-001 | Resolved | Decision-rights table in the agent; decision owner must be a person; proposed changes go to Backlog Operations; no Scrum Operations handoff | ST12, ST13, ST29, RS07 pass | 81/81 contract evals pass (Python 3.9, stdlib) | PENDING_STRAT |
-| R12 | v0.2 has free-form outputs | Fixed output contracts, enums and failure states (rule 15); horizons NOW, NEXT, LATER | P1 | Conflict with AC-DR-001 | Resolved | `strategist_output.schema.json` with enums and outcomes; NOW, NEXT, LATER with confidence; confirmed dates only; consistency issues reported | ST20, ST21, ST25, ST26 pass | 81/81 contract evals pass (Python 3.9, stdlib) | PENDING_STRAT |
+| R1 | Six modes in one prompt; about 13.7 KB | Launch with place, epic, foundation, prioritise; move templates to a file | P1 | Review finding | Resolved | Four modes (place, epic, foundation, prioritise); view folded into prioritise; health left to SO-1; rendering in `contracts/templates/strategist.md` | ST06, RS07 pass | 81/81 contract evals pass (Python 3.9, stdlib); agent file 9.6 KB (v0.2 was 13.7 KB) | 95369e1 |
+| R2 | WSJF numbers look more exact than they are | Conditional prioritisation, evidence labels, INSUFFICIENT_EVIDENCE_FOR_WSJF | P1 | Review finding | In progress (contract enforced; model-run case E31 written, not yet run) | Method by level and WSJF evidence gate in `strategist_output.schema.json` and `strategist_check.py` | ST04, ST14–ST17 pass; E31 written | 81/81 contract evals pass (Python 3.9, stdlib) | 95369e1 |
+| R3 | Quality capped by backlog context | Define input format; work on a filtered slice; NEEDS_CONTEXT when missing | P1 | Review finding | Resolved | Inputs: full Context Brief plus a filtered backlog slice in the Backlog Operations format, named in `context.backlog_scope`; NEEDS_CONTEXT table per mode | ST07, ST28 pass | 81/81 contract evals pass (Python 3.9, stdlib) | 95369e1 |
+| R4 | No duty to challenge | "Challenge" field in every output | P1 | Review finding | In progress (field required; model-run case E25 written, not yet run to judge its quality) | `challenge` (weakest assumption, question for the PO) required in `strategist_output.schema.json` | ST05 pass; E25 written | 81/81 contract evals pass (Python 3.9, stdlib) | 95369e1 |
+| R5 | Decisions can be re-argued | Read the Context Keeper's recorded decisions; never silently overwrite one | P1 | Review finding | In progress (contract enforced; model-run case E32 written, not yet run) | Context version checked; `decision_conflicts` need new labelled evidence; deltas OBSERVED only | ST09–ST12 pass; E32 written | 81/81 contract evals pass (Python 3.9, stdlib) | 95369e1 |
+| R6 | Outcome measures can be weak | Require a leading indicator with baseline or UNKNOWN | P1 | Review finding | Resolved | `epic_outcome_measures.leading` with baseline (or UNKNOWN) observable within a horizon | ST02, ST23 pass | 81/81 contract evals pass (Python 3.9, stdlib) | 95369e1 |
+| R7 | No evals | RS01 to RS08 written in the review file; merge into `cases.jsonl` under EV-1 | P3 | Review finding | In progress (E24–E32 in `cases.jsonl`, not yet run; ST01–ST29 run) | v0.1 review cases RS01–RS08 ported to E24–E31 (renamed: RS ids are repo checks), plus E32 | ST01–ST29 pass; E24–E32 written | 81/81 contract evals pass (Python 3.9, stdlib) | 95369e1 |
+| R8 | v0.2 applies a universal foundation-first rule ("feature epics stay out of Now while a foundational question is open") | Replace with the risk-based foundation gate (WP-5) | P1 | Conflict with AC-DR-001 | Resolved | Risk-based gate in the foundation mode; an unknown with no criterion blocks nothing and names a reversible slice | ST03, ST18, ST19, RS07 pass | 81/81 contract evals pass (Python 3.9, stdlib) | 95369e1 |
+| R9 | v0.2 uses free-text dependencies | Use `depends_on` / `unblocks` enums: `NONE`, `UNKNOWN` or IDs | P1 | Conflict with AC-DR-001 | Resolved | `depends_on` and `blocks` use the shared `dependency_list` (NONE, UNKNOWN or ids) | ST22 pass | 81/81 contract evals pass (Python 3.9, stdlib) | 95369e1 |
+| R10 | v0.2 says "not verified" when context is missing | Return the `NEEDS_CONTEXT` failure state | P1 | Conflict with AC-DR-001 | Resolved | `NEEDS_CONTEXT` with what is missing, why and who can supply it; no work product | ST07, ST08, RS07 pass | 81/81 contract evals pass (Python 3.9, stdlib) | 95369e1 |
+| R11 | v0.2 sends changes to Scrum Operations and the Context Keeper as owner of handoffs | Follow the decision-rights table (AC-DR-001 §6): Strategist recommends, PO decides, Backlog Operations executes, Context Keeper records proposed deltas | P1 | Conflict with AC-DR-001 | Resolved | Decision-rights table in the agent; decision owner must be a person; proposed changes go to Backlog Operations; no Scrum Operations handoff | ST12, ST13, ST29, RS07 pass | 81/81 contract evals pass (Python 3.9, stdlib) | 95369e1 |
+| R12 | v0.2 has free-form outputs | Fixed output contracts, enums and failure states (rule 15); horizons NOW, NEXT, LATER | P1 | Conflict with AC-DR-001 | Resolved | `strategist_output.schema.json` with enums and outcomes; NOW, NEXT, LATER with confidence; confirmed dates only; consistency issues reported | ST20, ST21, ST25, ST26 pass | 81/81 contract evals pass (Python 3.9, stdlib) | 95369e1 |
 
 ## Change log by file
 
@@ -194,7 +194,7 @@ Newest first in each file. One row per commit that touches the file.
 ### AGENTS.md
 | Date | Version | Change | Items | Commit |
 | --- | --- | --- | --- | --- |
-| 2026-12-18 | 1.3 | Strategist registered; routing for new requests, epics, order and horizon | NEW-1, NEW-4 | PENDING_STRAT |
+| 2026-12-18 | 1.3 | Strategist registered; routing for new requests, epics, order and horizon | NEW-1, NEW-4 | 95369e1 |
 | 2026-12-18 | 1.2 | Registry and routing point to Backlog Operations; never load agents/_parked/ | NEW-4, SO-2 | 4fe1822 |
 | 2026-12-17 | 1.1 | Instruction order adds TEAM_CONTEXT, contracts and the Context Brief envelope; parked routes return ROUTE_PARKED; contracts are the source of truth | NEW-3, AC-5, SO-2, PI-1 | c7b01bd |
 | 2026-12-17 | 1.0 | Baseline | | a4f4acc |
@@ -202,7 +202,7 @@ Newest first in each file. One row per commit that touches the file.
 ### project/PROJECT_INSTRUCTIONS.md
 | Date | Version | Change | Items | Commit |
 | --- | --- | --- | --- | --- |
-| 2026-12-18 | 1.3 | `/roadmap place`, `epic`, `foundation`, `prioritise` commands | NEW-4 | PENDING_STRAT |
+| 2026-12-18 | 1.3 | `/roadmap place`, `epic`, `foundation`, `prioritise` commands | NEW-4 | 95369e1 |
 | 2026-12-18 | 1.2 | `/backlog propose`, `/backlog apply`, `/backlog report` replace `/scrum update` | SO-4 | 4fe1822 |
 | 2026-12-17 | 1.1 | Active versus parked work; contracts and team context section; story layout replaced by pointer to the canonical contract; parked commands marked | PI-1, PI-4, PI-5, AC-5 | c7b01bd |
 | 2026-12-17 | 1.0 | Baseline | | a4f4acc |
@@ -223,7 +223,7 @@ Newest first in each file. One row per commit that touches the file.
 ### agents/agile-coordinator/AGILE_COORDINATOR_AGENT.md
 | Date | Version | Change | Items | Commit |
 | --- | --- | --- | --- | --- |
-| 2026-12-18 | 1.3 | Routes placement, epic, foundation, priority and horizon requests to the Strategist | NEW-4 | PENDING_STRAT |
+| 2026-12-18 | 1.3 | Routes placement, epic, foundation, priority and horizon requests to the Strategist | NEW-4 | 95369e1 |
 | 2026-12-18 | 1.2 | Backlog changes route to Backlog Operations | NEW-4 | 4fe1822 |
 | 2026-12-17 | 1.1 | Parked intents return ROUTE_PARKED; missing context returns NEEDS_CONTEXT; board mutation renamed approved backlog change | AC-5 | c7b01bd |
 | 2026-12-17 | 1.0 | Baseline | | a4f4acc |
@@ -261,7 +261,7 @@ Newest first in each file. One row per commit that touches the file.
 ### contracts/ (new)
 | Date | Version | Change | Items | Commit |
 | --- | --- | --- | --- | --- |
-| 2026-12-18 | 1.2 | Strategist output schema, rendering template and `strategist_check.py`; new enums; README lists every contract file | R1–R12, NEW-1 | PENDING_STRAT |
+| 2026-12-18 | 1.2 | Strategist output schema, rendering template and `strategist_check.py`; new enums; README lists every contract file | R1–R12, NEW-1 | 95369e1 |
 | 2026-12-18 | 1.1 | Backlog Change schema and `backlog_change.py`; Context Keeper `RECORD_CHANGE`; new failure states STALE_STATE and CHANGE_BREAKS_CONTRACT | SO-4 | 4fe1822 |
 | 2026-12-17 | 1.0 | Canonical schemas, enums, story template, Context Keeper spec and tools | NEW-2, PI-1, PI-5, TS-2, BS-5, WP-5 | c7b01bd |
 
@@ -273,20 +273,20 @@ Newest first in each file. One row per commit that touches the file.
 ### evaluations/contracts/ (new)
 | Date | Version | Change | Items | Commit |
 | --- | --- | --- | --- | --- |
-| 2026-12-18 | 1.2 | ST01–ST29, RS06, RS07 added; RS05 covers the Strategist; 81 cases | R1–R12, NEW-1, NEW-4, SO-3 | PENDING_STRAT |
+| 2026-12-18 | 1.2 | ST01–ST29, RS06, RS07 added; RS05 covers the Strategist; 81 cases | R1–R12, NEW-1, NEW-4, SO-3 | 95369e1 |
 | 2026-12-18 | 1.1 | BO01–BO12 and RS05 added; 50 cases | SO-2, SO-4 | 4fe1822 |
 | 2026-12-17 | 1.0 | 37 model-free cases (CT, CK, RS) and runner | NEW-2, PI-1, PI-5, TS-2, BS-5, WP-5, WP-6, SV-5, AC-5, SO-2 | c7b01bd |
 
 ### agents/backlog-operations/BACKLOG_OPERATIONS_AGENT.md (new)
 | Date | Version | Change | Items | Commit |
 | --- | --- | --- | --- | --- |
-| 2026-12-18 | 1.1 | Receives the Strategist's `proposed_changes`, which are not approval | SO-3 | PENDING_STRAT |
+| 2026-12-18 | 1.1 | Receives the Strategist's `proposed_changes`, which are not approval | SO-3 | 95369e1 |
 | 2026-12-18 | 1.0 | New agent: executes approved changes only, five-step protocol, operations table, output contract | SO-3, SO-4 | 4fe1822 |
 
 ### agents/roadmap-epic-strategist/ROADMAP_EPIC_STRATEGIST_AGENT.md
 | Date | Version | Change | Items | Commit |
 | --- | --- | --- | --- | --- |
-| 2026-12-18 | 1.0 | Revised to AC-DR-001: four modes, decision rights, input contract, NEEDS_CONTEXT, challenge, recorded decisions, leading indicator, risk-based foundation gate, output contract | NEW-1, R1–R12 | PENDING_STRAT |
+| 2026-12-18 | 1.0 | Revised to AC-DR-001: four modes, decision rights, input contract, NEEDS_CONTEXT, challenge, recorded decisions, leading indicator, risk-based foundation gate, output contract | NEW-1, R1–R12 | 95369e1 |
 | 2026-12-17 | 0.2 | Conditional prioritisation by level, evidence labels, INSUFFICIENT_EVIDENCE_FOR_WSJF gate | NEW-1, R2 | 209b37f |
 | 2026-12-17 | 0.1 | First draft: role, credibility, six modes and functions | NEW-1 | (not committed separately) |
 
@@ -299,7 +299,7 @@ Newest first in each file. One row per commit that touches the file.
 ### evaluations/EVALUATION_SET.md
 | Date | Version | Change | Items | Commit |
 | --- | --- | --- | --- | --- |
-| 2026-12-18 | 1.3 | E24–E32 Strategist cases; ST checks described | R7, NEW-1 | PENDING_STRAT |
+| 2026-12-18 | 1.3 | E24–E32 Strategist cases; ST checks described | R7, NEW-1 | 95369e1 |
 | 2026-12-18 | 1.2 | E23 stale state; BO cases described | SO-4 | 4fe1822 |
 | 2026-12-17 | 1.1 | Cases E19 to E22; section on deterministic contract evaluations | AC-5, SO-2, PI-1, PI-5, WP-1, WP-6 | c7b01bd |
 | 2026-12-17 | 1.0 | Baseline | | a4f4acc |
@@ -307,7 +307,7 @@ Newest first in each file. One row per commit that touches the file.
 ### evaluations/cases.jsonl
 | Date | Version | Change | Items | Commit |
 | --- | --- | --- | --- | --- |
-| 2026-12-18 | 1.3 | E24–E32 added (Strategist) | R2, R4, R5, R7, R8, R10, R11, R12 | PENDING_STRAT |
+| 2026-12-18 | 1.3 | E24–E32 added (Strategist) | R2, R4, R5, R7, R8, R10, R11, R12 | 95369e1 |
 | 2026-12-18 | 1.2 | E21 moved to Backlog Operations; E14 parked; E23 added | SO-4, WP-6 | 4fe1822 |
 | 2026-12-17 | 1.1 | E01 and E17 marked parked; E19 to E22 added | AC-5, SO-2, PI-1, PI-5, WP-1, WP-6 | c7b01bd |
 | 2026-12-17 | 1.0 | Baseline (E01 to E18) | | a4f4acc |
@@ -320,7 +320,7 @@ Newest first in each file. One row per commit that touches the file.
 ### review/REVIEW_TRACKER.md
 | Date | Version | Change | Items | Commit |
 | --- | --- | --- | --- | --- |
-| 2026-12-18 | 2.3 | Step 3 applied: 10 items Resolved (R1, R3, R6, R8–R12, NEW-4, SO-3); NEW-1, R2, R4, R5, R7 In progress until E24–E32 run | NEW-1, NEW-4, SO-3, R1–R12 | PENDING_STRAT |
+| 2026-12-18 | 2.3 | Step 3 applied: 10 items Resolved (R1, R3, R6, R8–R12, NEW-4, SO-3); NEW-1, R2, R4, R5, R7 In progress until E24–E32 run | NEW-1, NEW-4, SO-3, R1–R12 | 95369e1 |
 | 2026-12-18 | 2.2 | Step 2 applied: SO-2 and SO-4 Resolved; SO-3 and NEW-4 In progress | SO-2, SO-3, SO-4, NEW-4 | 4fe1822 |
 | 2026-12-17 | 2.1 | P0 applied: 6 items Resolved, 7 In progress with contract and eval evidence | P0 | c7b01bd |
 | 2026-12-17 | 2.0 | Applied AC-DR-001: phases, dispositions, settled fixes, resolution rule (Contract, Eval, Evidence), R2 and R7 moved back to In progress, PI-3, PI-6 and BS-6 deferred, R8 to R12 added for Strategist conflicts, foundation-first decision superseded | All | 3cff054 |
