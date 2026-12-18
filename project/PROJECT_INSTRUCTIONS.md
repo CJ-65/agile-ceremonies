@@ -169,6 +169,7 @@ Use the design system for standard colors, typography, spacing, focus treatment,
 - `/scope phase`
 - `/scope dependency`
 - `/scope one-sprint`
+- `/scope epic` (map an epic into slices on release lines; MoSCoW per release, no slice scores)
 - `/verify product`
 - `/verify technical`
 - `/verify ai-workflow`
