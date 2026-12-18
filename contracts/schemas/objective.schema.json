@@ -1,0 +1,16 @@
+{
+  "$id": "objective.schema.json",
+  "title": "Objective",
+  "description": "A measurable user or business outcome. Prioritised by strategic alignment and expected outcome, never by WSJF.",
+  "type": "object",
+  "allOf": [{"$ref": "common.schema.json#/$defs/base_item"}],
+  "unevaluatedProperties": false,
+  "required": ["outcome", "success_measure", "strategic_alignment"],
+  "properties": {
+    "id": {"type": "string", "pattern": "^OBJ-[0-9]+$"},
+    "type": {"const": "OBJECTIVE"},
+    "outcome": {"$ref": "common.schema.json#/$defs/labelled"},
+    "success_measure": {"$ref": "common.schema.json#/$defs/labelled"},
+    "strategic_alignment": {"$ref": "common.schema.json#/$defs/labelled"}
+  }
+}

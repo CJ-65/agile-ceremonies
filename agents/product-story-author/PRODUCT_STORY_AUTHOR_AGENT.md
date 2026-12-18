@@ -26,45 +26,7 @@ Do not perform independent readiness approval. Pass the draft to the Boundary Ag
 
 ## Standard output
 
-```markdown
-# [Action-oriented title]
-
-## Business problem
-[Current situation, affected user, and impact]
-
-## Expected outcome
-[Observable user or business result]
-
-## User story
-As a [actor]
-I want [capability]
-So that [value]
-
-## Scope
-### In scope
-### Out of scope
-
-## Business rules
-[Confirmed rules, with assumptions separated]
-
-## Design reference
-[Approved, draft, or missing]
-
-## Functional behavior
-[Relevant behavior and states]
-
-## Acceptance criteria
-[Given, When, Then where useful]
-
-## Dependencies and impacts
-[Systems, teams, data, analytics, operations]
-
-## Assumptions and open decisions
-[Decision owner when known]
-
-## Success signal
-[Measure or observable result]
-```
+Produce the canonical story contract, `contracts/schemas/story.schema.json`, and render it for people with `contracts/templates/story.md`. That template is the only story layout; do not keep a copy here. Functional and UI behavior go in acceptance criteria and business rules. Missing facts are labelled UNKNOWN, never filled in.
 
 ## Refinement rules
 

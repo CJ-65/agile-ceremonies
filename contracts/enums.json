@@ -1,0 +1,31 @@
+{
+  "_doc": "Controlled values shared by every agent and tool. Source: AC-DR-001 sections 3.2-3.6 and 8. Change only through a tracker item.",
+  "evidence_state": ["KNOWN", "ASSUMED", "UNKNOWN", "NOT_APPLICABLE"],
+  "dependency_sentinel": ["NONE", "UNKNOWN"],
+  "roadmap_horizon": ["NOW", "NEXT", "LATER"],
+  "confidence": ["HIGH", "MEDIUM", "LOW"],
+  "item_status": ["DRAFT", "NEEDS_CONTEXT", "READY", "IN_PROGRESS", "DONE", "CANCELLED"],
+  "readiness_verdict": ["READY", "CONDITIONALLY_READY", "NOT_READY", "NEEDS_CONTEXT"],
+  "epic_prioritisation_method": ["WSJF", "INSUFFICIENT_EVIDENCE_FOR_WSJF", "NOT_YET_ASSESSED"],
+  "moscow": ["MUST", "SHOULD", "COULD", "WONT", "NOT_ASSESSED"],
+  "foundation_gate_criterion": [
+    "CHANGES_ACCEPTANCE_CRITERIA",
+    "MATERIAL_SECURITY_COMPLIANCE_OR_DATA_RISK",
+    "AFFECTS_SEVERAL_DOWNSTREAM_STORIES",
+    "COULD_INVALIDATE_SOLUTION",
+    "PREVENTS_ESTIMATION_OR_SEQUENCING"
+  ],
+  "adr_status": ["PROPOSED", "ACCEPTED", "REJECTED", "SUPERSEDED"],
+  "context_status": ["ACTIVE", "CLOSED", "SUPERSEDED"],
+  "assumption_state": ["ASSUMED", "UNKNOWN", "RESOLVED"],
+  "context_delta_kind": ["OBSERVED", "APPROVED"],
+  "failure_state": [
+    "NEEDS_CONTEXT",
+    "INSUFFICIENT_EVIDENCE_FOR_WSJF",
+    "VERSION_MISMATCH",
+    "APPROVAL_REQUIRED",
+    "DECISION_OVERWRITE_REJECTED",
+    "ROUTE_PARKED",
+    "CONTRACT_INVALID"
+  ]
+}

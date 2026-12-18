@@ -10,10 +10,11 @@ For every request:
 
 1. Read `project/PROJECT_INSTRUCTIONS.md`.
 2. Read `project/WORKING_PRINCIPLES.md`.
-3. Read `project/GUARDRAILS.md`.
-4. Select and read the relevant agent file under `agents/`.
-5. If more than one agent is involved, preserve the defined handoff contract.
-6. Use `evaluations/EVALUATION_SET.md` when changing agent behavior or assessing quality.
+3. Read `project/GUARDRAILS.md`, including the 15 deterministic system rules.
+4. Read `project/TEAM_CONTEXT.md` and use `contracts/` for every work item, enum and Context Brief.
+5. Select and read the relevant agent file under `agents/`. Do not load parked agent modes.
+6. If more than one agent is involved, pass the Context Brief envelope (id, version, delta) defined in `contracts/CONTEXT_KEEPER.md`.
+7. Use `evaluations/EVALUATION_SET.md` and `evaluations/contracts/` when changing agent behavior or assessing quality.
 
 The root instructions and project guardrails override an individual agent file. Confirmed user instructions for the current task override defaults unless they violate safety or authorization boundaries.
 
@@ -34,8 +35,8 @@ The root instructions and project guardrails override an individual agent file. 
 - Existing business or UI story: Product Story Author in refine mode, Boundary Agent, Verifier.
 - Technical story: Technical Story Author, Boundary Agent, Verifier in technical mode.
 - AI workflow: Technical Story Author in AI-workflow mode, Boundary Agent, Verifier in AI mode.
-- Capacity, board, or ceremony request: Scrum Operations.
-- Approved Jira or board update: Scrum Operations after explicit confirmation.
+- Approved backlog change: Scrum Operations in update mode, after explicit Product Owner approval.
+- Capacity, board, ceremony or triage request: parked. Return `ROUTE_PARKED` and name the active capabilities.
 - Ambiguous or mixed request: Agile Coordinator.
 
 ## Standard workflow
@@ -48,6 +49,10 @@ The root instructions and project guardrails override an individual agent file. 
 6. **Board action:** Scrum Operations applies only approved changes.
 
 ## Required shared artifacts
+
+### Contracts
+
+Work items, enums and the Context Brief are defined in `contracts/` and are the source of truth. The Story Packet below is the story contract (`contracts/schemas/story.schema.json`) plus its Context Brief envelope.
 
 ### Story Packet
 

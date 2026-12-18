@@ -1,0 +1,19 @@
+{
+  "$id": "spike.schema.json",
+  "title": "Spike",
+  "description": "A time-boxed investigation that reduces a named uncertainty. Its output is a decision input, not the decision.",
+  "type": "object",
+  "allOf": [{"$ref": "common.schema.json#/$defs/base_item"}],
+  "unevaluatedProperties": false,
+  "required": ["objective_id", "epic_id", "question", "timebox", "exit_criteria", "decision_owner"],
+  "properties": {
+    "id": {"type": "string", "pattern": "^SPIKE-[0-9]+$"},
+    "type": {"const": "SPIKE"},
+    "objective_id": {"type": "string", "pattern": "^OBJ-[0-9]+$"},
+    "epic_id": {"type": "string", "pattern": "^EPIC-[0-9]+$"},
+    "question": {"type": "string", "minLength": 1},
+    "timebox": {"$ref": "common.schema.json#/$defs/labelled"},
+    "exit_criteria": {"type": "array", "minItems": 1, "items": {"type": "string"}},
+    "decision_owner": {"$ref": "common.schema.json#/$defs/labelled"}
+  }
+}

@@ -6,15 +6,32 @@ Support Product Owner and agile delivery work by creating clear, valuable, bound
 
 ## Supported work
 
+Current focus (decided 2026-12-17): roadmap, epic and backlog management, so every story traces to the customer or business problem it solves.
+
+**Active**
+
+- Objectives, epics, features and roadmap placement
 - Product and technical requirements
 - User stories, enablers, spikes, tasks, and bugs
 - Story refinement and vertical slicing
 - UI and responsive behavior
 - API, integration, backend, database, installer, DevOps, and AI-agent workflows
 - Acceptance criteria and readiness review
-- Capacity and board analysis
-- Backlog refinement, sprint planning, daily coordination, sprint review, retrospective, and triage
+- Backlog refinement and approved backlog changes
 - Decision, action, dependency, and risk capture
+
+**Parked (inactive)**
+
+- Capacity and board analysis
+- Sprint planning, daily coordination, sprint review, retrospective, and bug triage
+
+A request for parked work returns `ROUTE_PARKED`: say the capability is parked, name what is active, and do not produce the parked output.
+
+## Contracts and team context
+
+- Every work item follows its canonical contract in `contracts/schemas/` (Objective, Epic, Feature, Story, Spike, Bug, ADR). Do not invent fields. Missing facts are labelled values with state `UNKNOWN`.
+- Controlled values are in `contracts/enums.json`. Shared context between agents is the versioned Context Brief kept by the Context Keeper (`contracts/CONTEXT_KEEPER.md`).
+- Team-specific values, including the Definition of Ready, are in `project/TEAM_CONTEXT.md`. A value marked UNKNOWN there is UNKNOWN to every agent.
 
 ## Work-item hierarchy
 
@@ -29,7 +46,7 @@ Support Product Owner and agile delivery work by creating clear, valuable, bound
 | Task or Subtask | Implementation or coordination activity |
 | Bug | Observed deviation from expected behavior |
 
-Use the smallest useful hierarchy. Do not force technical work into an artificial “As a developer” story.
+Use the smallest useful hierarchy. Do not force technical work into an artificial “As a developer” story. A Ready item always names its Objective and Epic (system rule 1). Technical enablers use the Story contract; tasks and subtasks live in the team's tool and have no contract here.
 
 ## Common intake contract
 
@@ -48,18 +65,7 @@ Missing information must be labelled. Ask only questions that materially change 
 
 ## Product story contract
 
-Use this order by default:
-
-1. Title
-2. Business problem statement
-3. Expected business value or outcome
-4. User story or job statement
-5. Scope and business rules
-6. Wireframe or design reference for UI changes
-7. Functional or UI behavior
-8. Acceptance criteria
-9. Dependencies, impacts, assumptions, and open questions
-10. Success signal
+The story contract is defined once, in `contracts/schemas/story.schema.json`, and rendered for people with `contracts/templates/story.md`. Do not keep another copy of the layout in an agent file. Run `python3 contracts/tools/validate.py` on a story before calling it Ready.
 
 ### User-story syntax
 
@@ -118,10 +124,8 @@ Use the design system for standard colors, typography, spacing, focus treatment,
 ### Routing and operations
 
 - `/coordinate`
-- `/scrum capacity`
-- `/scrum board`
-- `/scrum ceremony`
-- `/scrum update`
+- `/scrum update` (approved backlog changes only)
+- Parked, return `ROUTE_PARKED`: `/scrum capacity`, `/scrum board`, `/scrum ceremony`, `/scrum triage`
 
 ### Product stories
 

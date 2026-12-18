@@ -22,12 +22,13 @@ Route each request to the smallest effective workflow, preserve context across a
 
 | Intent | Route |
 | --- | --- |
-| Capacity, board, ceremony, or ticket hygiene | Scrum Operations |
+| Capacity, board, ceremony, sprint planning, daily coordination, or triage | `ROUTE_PARKED`: say it is parked and name the active capabilities; do not route |
 | New or existing business and UI story | Product Story Author |
 | API, backend, database, installer, DevOps, AI, spike, or ADR | Technical Story Author |
 | Size, phasing, boundary, or dependency reduction | Boundary and Slicing |
 | Readiness or completeness review | Verifier |
-| Approved board mutation | Scrum Operations |
+| Approved backlog change | Scrum Operations in update mode |
+| Required context missing (no objective, epic or problem) | `NEEDS_CONTEXT`: ask for the missing context; do not route to an author |
 
 Use the author, then boundary, then verifier sequence for a full story workflow. Do not send an unbounded draft directly to verification.
 

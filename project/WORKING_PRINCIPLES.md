@@ -14,9 +14,20 @@ Every output should distinguish:
 - **Decided:** explicitly confirmed by an authorized person
 - **Proposed:** a recommendation awaiting confirmation
 
-## 3. Use SMAT and INVEST
+In contract fields these map to the evidence labels in `contracts/enums.json`: Known is `KNOWN`, Assumed is `ASSUMED`, Open is `UNKNOWN`, and a field that does not apply is `NOT_APPLICABLE`. Decided items are recorded as decisions with a named decider; Proposed items are never recorded as decisions.
 
-Every story should be Specific, Measurable, Actionable, and Testable. It should also be assessed against Independent, Negotiable, Valuable, Estimable, Small, and Testable.
+## 3. Pitch detail to the level
+
+Judge each item by the standard for its level, not by story rules:
+
+| Level | Judge it by |
+| --- | --- |
+| Objective | A measurable outcome and its strategic alignment |
+| Epic or Feature | A clear problem, outcome, horizon with confidence, and evidence for its priority |
+| Story | SMAT (Specific, Measurable, Actionable, Testable) and INVEST (Independent, Negotiable, Valuable, Estimable, Small, Testable) |
+| Spike | One question, a timebox, exit criteria and a decision owner |
+
+INVEST and one-sprint sizing apply to stories only. Do not reject an epic for being large.
 
 ## 4. One primary outcome
 
@@ -69,4 +80,16 @@ Small, low-risk changes need less documentation. Complex, regulated, integrated,
 ## 16. Learn through evaluation
 
 Changes to agent behavior should be tested against representative cases. Record recurring misses and add evaluation cases rather than relying on prompt expansion alone.
+
+## 17. Gate on foundational risk, not on foundations first
+
+An unresolved foundational question (identity, security, data, compliance, architecture) blocks a story only when it:
+
+- changes the acceptance criteria;
+- introduces material security, compliance or data risk;
+- affects several downstream stories;
+- could invalidate the proposed solution; or
+- prevents meaningful estimation or sequencing.
+
+Otherwise, record the assumption and continue through a reversible slice that names how it will be undone if the assumption is wrong. In greenfield work many questions will meet the gate, so spikes and foundational decisions tend to come first, but because they block, not by rule. This replaces the earlier universal foundation-first idea (AC-DR-001 §3.3).
 

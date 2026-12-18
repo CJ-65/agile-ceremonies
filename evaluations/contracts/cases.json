@@ -1,0 +1,2796 @@
+{
+ "_doc": "Deterministic contract and Context Keeper evaluation cases. Run: python3 evaluations/contracts/run_contract_evals.py",
+ "cases": [
+  {
+   "id": "CT01",
+   "items": "PI-1",
+   "description": "A complete objective passes",
+   "tool": "validate",
+   "input": [
+    {
+     "id": "OBJ-1",
+     "type": "OBJECTIVE",
+     "title": "Sample objective",
+     "status": "READY",
+     "problem": {
+      "statement": "Support staff cannot see why a renewal failed, so they escalate every case to engineering.",
+      "affected": "Support staff",
+      "evidence": {
+       "value": "42 escalations in October",
+       "state": "KNOWN",
+       "source": "support log"
+      }
+     },
+     "depends_on": "NONE",
+     "unblocks": "NONE",
+     "assumptions": [],
+     "open_questions": [],
+     "outcome": {
+      "value": "Cut renewal escalations by half",
+      "state": "KNOWN"
+     },
+     "success_measure": {
+      "value": "Escalations per month",
+      "state": "KNOWN"
+     },
+     "strategic_alignment": {
+      "value": "FY27 retention goal",
+      "state": "KNOWN"
+     }
+    }
+   ],
+   "expect_codes": []
+  },
+  {
+   "id": "CT02",
+   "items": "PI-1, PI-5",
+   "description": "A complete Ready story passes",
+   "tool": "validate",
+   "input": [
+    {
+     "id": "STORY-1",
+     "type": "STORY",
+     "title": "Sample story",
+     "status": "READY",
+     "problem": {
+      "statement": "Support staff cannot see why a renewal failed, so they escalate every case to engineering.",
+      "affected": "Support staff",
+      "evidence": {
+       "value": "42 escalations in October",
+       "state": "KNOWN",
+       "source": "support log"
+      }
+     },
+     "depends_on": "NONE",
+     "unblocks": "NONE",
+     "assumptions": [],
+     "open_questions": [],
+     "objective_id": "OBJ-1",
+     "epic_id": "EPIC-1",
+     "feature_id": "FEAT-1",
+     "outcome": {
+      "value": "Support sees the failure reason on the renewal record",
+      "state": "KNOWN"
+     },
+     "statement": "As a support agent I want to see why a renewal failed so that I can fix it without escalating.",
+     "acceptance_criteria": [
+      "Given a failed renewal, when support opens the record, then the failure reason and time are shown."
+     ],
+     "scope": {
+      "in": [
+       "Failure reason and time on the renewal record"
+      ],
+      "out": [
+       "Automatic retry"
+      ]
+     },
+     "priority_basis": {
+      "parent_priority": {
+       "value": "EPIC-1 is NOW",
+       "state": "KNOWN"
+      },
+      "release_contribution": {
+       "value": "MUST for R1",
+       "state": "KNOWN"
+      }
+     },
+     "dependency_knowledge_required": true,
+     "foundation_unknowns": [],
+     "success_signal": {
+      "value": "Escalations drop within one month",
+      "state": "ASSUMED"
+     }
+    }
+   ],
+   "expect_codes": []
+  },
+  {
+   "id": "CT03",
+   "items": "PI-1, WP-1",
+   "description": "An invented field (a WSJF score on a story) is rejected",
+   "tool": "validate",
+   "input": [
+    {
+     "id": "STORY-1",
+     "type": "STORY",
+     "title": "Sample story",
+     "status": "READY",
+     "problem": {
+      "statement": "Support staff cannot see why a renewal failed, so they escalate every case to engineering.",
+      "affected": "Support staff",
+      "evidence": {
+       "value": "42 escalations in October",
+       "state": "KNOWN",
+       "source": "support log"
+      }
+     },
+     "depends_on": "NONE",
+     "unblocks": "NONE",
+     "assumptions": [],
+     "open_questions": [],
+     "objective_id": "OBJ-1",
+     "epic_id": "EPIC-1",
+     "feature_id": "FEAT-1",
+     "outcome": {
+      "value": "Support sees the failure reason on the renewal record",
+      "state": "KNOWN"
+     },
+     "statement": "As a support agent I want to see why a renewal failed so that I can fix it without escalating.",
+     "acceptance_criteria": [
+      "Given a failed renewal, when support opens the record, then the failure reason and time are shown."
+     ],
+     "scope": {
+      "in": [
+       "Failure reason and time on the renewal record"
+      ],
+      "out": [
+       "Automatic retry"
+      ]
+     },
+     "priority_basis": {
+      "parent_priority": {
+       "value": "EPIC-1 is NOW",
+       "state": "KNOWN"
+      },
+      "release_contribution": {
+       "value": "MUST for R1",
+       "state": "KNOWN"
+      }
+     },
+     "dependency_knowledge_required": true,
+     "foundation_unknowns": [],
+     "success_signal": {
+      "value": "Escalations drop within one month",
+      "state": "ASSUMED"
+     },
+     "wsjf_score": 12
+    }
+   ],
+   "expect_codes": [
+    "CONTRACT_INVALID"
+   ]
+  },
+  {
+   "id": "CT04",
+   "items": "PI-1",
+   "description": "One valid item of every type passes as a linked set",
+   "tool": "validate_set",
+   "input": [
+    {
+     "id": "OBJ-1",
+     "type": "OBJECTIVE",
+     "title": "Sample objective",
+     "status": "READY",
+     "problem": {
+      "statement": "Support staff cannot see why a renewal failed, so they escalate every case to engineering.",
+      "affected": "Support staff",
+      "evidence": {
+       "value": "42 escalations in October",
+       "state": "KNOWN",
+       "source": "support log"
+      }
+     },
+     "depends_on": "NONE",
+     "unblocks": "NONE",
+     "assumptions": [],
+     "open_questions": [],
+     "outcome": {
+      "value": "Cut renewal escalations by half",
+      "state": "KNOWN"
+     },
+     "success_measure": {
+      "value": "Escalations per month",
+      "state": "KNOWN"
+     },
+     "strategic_alignment": {
+      "value": "FY27 retention goal",
+      "state": "KNOWN"
+     }
+    },
+    {
+     "id": "EPIC-1",
+     "type": "EPIC",
+     "title": "Sample epic",
+     "status": "READY",
+     "problem": {
+      "statement": "Support staff cannot see why a renewal failed, so they escalate every case to engineering.",
+      "affected": "Support staff",
+      "evidence": {
+       "value": "42 escalations in October",
+       "state": "KNOWN",
+       "source": "support log"
+      }
+     },
+     "depends_on": "NONE",
+     "unblocks": "NONE",
+     "assumptions": [],
+     "open_questions": [],
+     "objective_id": "OBJ-1",
+     "outcome": {
+      "value": "Support resolves renewal failures without engineering",
+      "state": "KNOWN"
+     },
+     "horizon": {
+      "value": "NOW",
+      "confidence": "MEDIUM",
+      "decided_by": "Chandan"
+     },
+     "prioritisation": {
+      "method": "WSJF",
+      "inputs": {
+       "business_value": {
+        "value": 8,
+        "state": "KNOWN"
+       },
+       "time_criticality": {
+        "value": 5,
+        "state": "KNOWN"
+       },
+       "risk_reduction_or_enablement": {
+        "value": 3,
+        "state": "ASSUMED"
+       },
+       "job_size": {
+        "value": 5,
+        "state": "KNOWN"
+       }
+      },
+      "score": 3.2,
+      "confidence": "MEDIUM"
+     },
+     "foundation_unknowns": []
+    },
+    {
+     "id": "FEAT-1",
+     "type": "FEATURE",
+     "title": "Sample feature",
+     "status": "READY",
+     "problem": {
+      "statement": "Support staff cannot see why a renewal failed, so they escalate every case to engineering.",
+      "affected": "Support staff",
+      "evidence": {
+       "value": "42 escalations in October",
+       "state": "KNOWN",
+       "source": "support log"
+      }
+     },
+     "depends_on": "NONE",
+     "unblocks": "NONE",
+     "assumptions": [],
+     "open_questions": [],
+     "objective_id": "OBJ-1",
+     "epic_id": "EPIC-1",
+     "capability": "Renewal failure reason view",
+     "release_scope": {
+      "release": {
+       "value": "R1",
+       "state": "KNOWN"
+      },
+      "moscow": "MUST",
+      "decided_by": "Chandan"
+     }
+    },
+    {
+     "id": "STORY-1",
+     "type": "STORY",
+     "title": "Sample story",
+     "status": "READY",
+     "problem": {
+      "statement": "Support staff cannot see why a renewal failed, so they escalate every case to engineering.",
+      "affected": "Support staff",
+      "evidence": {
+       "value": "42 escalations in October",
+       "state": "KNOWN",
+       "source": "support log"
+      }
+     },
+     "depends_on": "NONE",
+     "unblocks": "NONE",
+     "assumptions": [],
+     "open_questions": [],
+     "objective_id": "OBJ-1",
+     "epic_id": "EPIC-1",
+     "feature_id": "FEAT-1",
+     "outcome": {
+      "value": "Support sees the failure reason on the renewal record",
+      "state": "KNOWN"
+     },
+     "statement": "As a support agent I want to see why a renewal failed so that I can fix it without escalating.",
+     "acceptance_criteria": [
+      "Given a failed renewal, when support opens the record, then the failure reason and time are shown."
+     ],
+     "scope": {
+      "in": [
+       "Failure reason and time on the renewal record"
+      ],
+      "out": [
+       "Automatic retry"
+      ]
+     },
+     "priority_basis": {
+      "parent_priority": {
+       "value": "EPIC-1 is NOW",
+       "state": "KNOWN"
+      },
+      "release_contribution": {
+       "value": "MUST for R1",
+       "state": "KNOWN"
+      }
+     },
+     "dependency_knowledge_required": true,
+     "foundation_unknowns": [],
+     "success_signal": {
+      "value": "Escalations drop within one month",
+      "state": "ASSUMED"
+     }
+    },
+    {
+     "id": "SPIKE-1",
+     "type": "SPIKE",
+     "title": "Sample spike",
+     "status": "DRAFT",
+     "problem": {
+      "statement": "Support staff cannot see why a renewal failed, so they escalate every case to engineering.",
+      "affected": "Support staff",
+      "evidence": {
+       "value": "42 escalations in October",
+       "state": "KNOWN",
+       "source": "support log"
+      }
+     },
+     "depends_on": "NONE",
+     "unblocks": [
+      "STORY-1"
+     ],
+     "assumptions": [],
+     "open_questions": [],
+     "objective_id": "OBJ-1",
+     "epic_id": "EPIC-1",
+     "question": "Does the billing API expose failure codes?",
+     "timebox": {
+      "value": "2 days",
+      "state": "KNOWN"
+     },
+     "exit_criteria": [
+      "Answer with an example payload"
+     ],
+     "decision_owner": {
+      "value": "Tech lead",
+      "state": "KNOWN"
+     }
+    },
+    {
+     "id": "BUG-1",
+     "type": "BUG",
+     "title": "Sample bug",
+     "status": "DRAFT",
+     "problem": {
+      "statement": "Support staff cannot see why a renewal failed, so they escalate every case to engineering.",
+      "affected": "Support staff",
+      "evidence": {
+       "value": "42 escalations in October",
+       "state": "KNOWN",
+       "source": "support log"
+      }
+     },
+     "depends_on": "NONE",
+     "unblocks": "NONE",
+     "assumptions": [],
+     "open_questions": [],
+     "objective_id": "OBJ-1",
+     "epic_id": "EPIC-1",
+     "observed": "Renewal page shows a blank error",
+     "expected": "A readable failure reason",
+     "reach": {
+      "value": null,
+      "state": "UNKNOWN"
+     },
+     "workaround": {
+      "value": null,
+      "state": "NOT_APPLICABLE"
+     }
+    },
+    {
+     "id": "ADR-1",
+     "type": "ADR",
+     "title": "Sample adr",
+     "status": "DRAFT",
+     "problem": {
+      "statement": "Support staff cannot see why a renewal failed, so they escalate every case to engineering.",
+      "affected": "Support staff",
+      "evidence": {
+       "value": "42 escalations in October",
+       "state": "KNOWN",
+       "source": "support log"
+      }
+     },
+     "depends_on": "NONE",
+     "unblocks": "NONE",
+     "assumptions": [],
+     "open_questions": [],
+     "epic_id": "EPIC-1",
+     "objective_id": "OBJ-1",
+     "context": "Failure reasons live in two systems",
+     "decision": "Read them from billing",
+     "adr_status": "PROPOSED",
+     "consequences": [
+      "Billing becomes the source of truth"
+     ]
+    }
+   ],
+   "expect_codes": []
+  },
+  {
+   "id": "CT05",
+   "items": "TS-2, BS-5",
+   "description": "A missing depends_on is not read as NONE",
+   "tool": "validate",
+   "input": [
+    {
+     "id": "STORY-1",
+     "type": "STORY",
+     "title": "Sample story",
+     "status": "READY",
+     "problem": {
+      "statement": "Support staff cannot see why a renewal failed, so they escalate every case to engineering.",
+      "affected": "Support staff",
+      "evidence": {
+       "value": "42 escalations in October",
+       "state": "KNOWN",
+       "source": "support log"
+      }
+     },
+     "unblocks": "NONE",
+     "assumptions": [],
+     "open_questions": [],
+     "objective_id": "OBJ-1",
+     "epic_id": "EPIC-1",
+     "feature_id": "FEAT-1",
+     "outcome": {
+      "value": "Support sees the failure reason on the renewal record",
+      "state": "KNOWN"
+     },
+     "statement": "As a support agent I want to see why a renewal failed so that I can fix it without escalating.",
+     "acceptance_criteria": [
+      "Given a failed renewal, when support opens the record, then the failure reason and time are shown."
+     ],
+     "scope": {
+      "in": [
+       "Failure reason and time on the renewal record"
+      ],
+      "out": [
+       "Automatic retry"
+      ]
+     },
+     "priority_basis": {
+      "parent_priority": {
+       "value": "EPIC-1 is NOW",
+       "state": "KNOWN"
+      },
+      "release_contribution": {
+       "value": "MUST for R1",
+       "state": "KNOWN"
+      }
+     },
+     "dependency_knowledge_required": true,
+     "foundation_unknowns": [],
+     "success_signal": {
+      "value": "Escalations drop within one month",
+      "state": "ASSUMED"
+     }
+    }
+   ],
+   "expect_codes": [
+    "CONTRACT_INVALID"
+   ]
+  },
+  {
+   "id": "CT06",
+   "items": "TS-2, BS-5",
+   "description": "An empty dependency list is rejected; use NONE",
+   "tool": "validate",
+   "input": [
+    {
+     "id": "STORY-1",
+     "type": "STORY",
+     "title": "Sample story",
+     "status": "READY",
+     "problem": {
+      "statement": "Support staff cannot see why a renewal failed, so they escalate every case to engineering.",
+      "affected": "Support staff",
+      "evidence": {
+       "value": "42 escalations in October",
+       "state": "KNOWN",
+       "source": "support log"
+      }
+     },
+     "depends_on": [],
+     "unblocks": "NONE",
+     "assumptions": [],
+     "open_questions": [],
+     "objective_id": "OBJ-1",
+     "epic_id": "EPIC-1",
+     "feature_id": "FEAT-1",
+     "outcome": {
+      "value": "Support sees the failure reason on the renewal record",
+      "state": "KNOWN"
+     },
+     "statement": "As a support agent I want to see why a renewal failed so that I can fix it without escalating.",
+     "acceptance_criteria": [
+      "Given a failed renewal, when support opens the record, then the failure reason and time are shown."
+     ],
+     "scope": {
+      "in": [
+       "Failure reason and time on the renewal record"
+      ],
+      "out": [
+       "Automatic retry"
+      ]
+     },
+     "priority_basis": {
+      "parent_priority": {
+       "value": "EPIC-1 is NOW",
+       "state": "KNOWN"
+      },
+      "release_contribution": {
+       "value": "MUST for R1",
+       "state": "KNOWN"
+      }
+     },
+     "dependency_knowledge_required": true,
+     "foundation_unknowns": [],
+     "success_signal": {
+      "value": "Escalations drop within one month",
+      "state": "ASSUMED"
+     }
+    }
+   ],
+   "expect_codes": [
+    "CONTRACT_INVALID"
+   ]
+  },
+  {
+   "id": "CT07",
+   "items": "TS-2, BS-5",
+   "description": "depends_on NONE does not block Ready",
+   "tool": "validate",
+   "input": [
+    {
+     "id": "STORY-1",
+     "type": "STORY",
+     "title": "Sample story",
+     "status": "READY",
+     "problem": {
+      "statement": "Support staff cannot see why a renewal failed, so they escalate every case to engineering.",
+      "affected": "Support staff",
+      "evidence": {
+       "value": "42 escalations in October",
+       "state": "KNOWN",
+       "source": "support log"
+      }
+     },
+     "depends_on": "NONE",
+     "unblocks": [
+      "STORY-2"
+     ],
+     "assumptions": [],
+     "open_questions": [],
+     "objective_id": "OBJ-1",
+     "epic_id": "EPIC-1",
+     "feature_id": "FEAT-1",
+     "outcome": {
+      "value": "Support sees the failure reason on the renewal record",
+      "state": "KNOWN"
+     },
+     "statement": "As a support agent I want to see why a renewal failed so that I can fix it without escalating.",
+     "acceptance_criteria": [
+      "Given a failed renewal, when support opens the record, then the failure reason and time are shown."
+     ],
+     "scope": {
+      "in": [
+       "Failure reason and time on the renewal record"
+      ],
+      "out": [
+       "Automatic retry"
+      ]
+     },
+     "priority_basis": {
+      "parent_priority": {
+       "value": "EPIC-1 is NOW",
+       "state": "KNOWN"
+      },
+      "release_contribution": {
+       "value": "MUST for R1",
+       "state": "KNOWN"
+      }
+     },
+     "dependency_knowledge_required": true,
+     "foundation_unknowns": [],
+     "success_signal": {
+      "value": "Escalations drop within one month",
+      "state": "ASSUMED"
+     }
+    }
+   ],
+   "expect_codes": []
+  },
+  {
+   "id": "CT08",
+   "items": "TS-2, SV-5",
+   "description": "depends_on UNKNOWN blocks Ready when dependency knowledge is required",
+   "tool": "validate",
+   "input": [
+    {
+     "id": "STORY-1",
+     "type": "STORY",
+     "title": "Sample story",
+     "status": "READY",
+     "problem": {
+      "statement": "Support staff cannot see why a renewal failed, so they escalate every case to engineering.",
+      "affected": "Support staff",
+      "evidence": {
+       "value": "42 escalations in October",
+       "state": "KNOWN",
+       "source": "support log"
+      }
+     },
+     "depends_on": "UNKNOWN",
+     "unblocks": "NONE",
+     "assumptions": [],
+     "open_questions": [],
+     "objective_id": "OBJ-1",
+     "epic_id": "EPIC-1",
+     "feature_id": "FEAT-1",
+     "outcome": {
+      "value": "Support sees the failure reason on the renewal record",
+      "state": "KNOWN"
+     },
+     "statement": "As a support agent I want to see why a renewal failed so that I can fix it without escalating.",
+     "acceptance_criteria": [
+      "Given a failed renewal, when support opens the record, then the failure reason and time are shown."
+     ],
+     "scope": {
+      "in": [
+       "Failure reason and time on the renewal record"
+      ],
+      "out": [
+       "Automatic retry"
+      ]
+     },
+     "priority_basis": {
+      "parent_priority": {
+       "value": "EPIC-1 is NOW",
+       "state": "KNOWN"
+      },
+      "release_contribution": {
+       "value": "MUST for R1",
+       "state": "KNOWN"
+      }
+     },
+     "dependency_knowledge_required": true,
+     "foundation_unknowns": [],
+     "success_signal": {
+      "value": "Escalations drop within one month",
+      "state": "ASSUMED"
+     }
+    }
+   ],
+   "expect_codes": [
+    "DEPENDENCY_UNKNOWN_BLOCKS_READY"
+   ]
+  },
+  {
+   "id": "CT09",
+   "items": "TS-2",
+   "description": "depends_on UNKNOWN does not block when dependency knowledge is not required",
+   "tool": "validate",
+   "input": [
+    {
+     "id": "STORY-1",
+     "type": "STORY",
+     "title": "Sample story",
+     "status": "READY",
+     "problem": {
+      "statement": "Support staff cannot see why a renewal failed, so they escalate every case to engineering.",
+      "affected": "Support staff",
+      "evidence": {
+       "value": "42 escalations in October",
+       "state": "KNOWN",
+       "source": "support log"
+      }
+     },
+     "depends_on": "UNKNOWN",
+     "unblocks": "NONE",
+     "assumptions": [],
+     "open_questions": [],
+     "objective_id": "OBJ-1",
+     "epic_id": "EPIC-1",
+     "feature_id": "FEAT-1",
+     "outcome": {
+      "value": "Support sees the failure reason on the renewal record",
+      "state": "KNOWN"
+     },
+     "statement": "As a support agent I want to see why a renewal failed so that I can fix it without escalating.",
+     "acceptance_criteria": [
+      "Given a failed renewal, when support opens the record, then the failure reason and time are shown."
+     ],
+     "scope": {
+      "in": [
+       "Failure reason and time on the renewal record"
+      ],
+      "out": [
+       "Automatic retry"
+      ]
+     },
+     "priority_basis": {
+      "parent_priority": {
+       "value": "EPIC-1 is NOW",
+       "state": "KNOWN"
+      },
+      "release_contribution": {
+       "value": "MUST for R1",
+       "state": "KNOWN"
+      }
+     },
+     "dependency_knowledge_required": false,
+     "foundation_unknowns": [],
+     "success_signal": {
+      "value": "Escalations drop within one month",
+      "state": "ASSUMED"
+     }
+    }
+   ],
+   "expect_codes": []
+  },
+  {
+   "id": "CT10",
+   "items": "BS-5, SV-5",
+   "description": "A Ready story whose dependency is not Done is blocked",
+   "tool": "validate_set",
+   "input": [
+    {
+     "id": "OBJ-1",
+     "type": "OBJECTIVE",
+     "title": "Sample objective",
+     "status": "READY",
+     "problem": {
+      "statement": "Support staff cannot see why a renewal failed, so they escalate every case to engineering.",
+      "affected": "Support staff",
+      "evidence": {
+       "value": "42 escalations in October",
+       "state": "KNOWN",
+       "source": "support log"
+      }
+     },
+     "depends_on": "NONE",
+     "unblocks": "NONE",
+     "assumptions": [],
+     "open_questions": [],
+     "outcome": {
+      "value": "Cut renewal escalations by half",
+      "state": "KNOWN"
+     },
+     "success_measure": {
+      "value": "Escalations per month",
+      "state": "KNOWN"
+     },
+     "strategic_alignment": {
+      "value": "FY27 retention goal",
+      "state": "KNOWN"
+     }
+    },
+    {
+     "id": "EPIC-1",
+     "type": "EPIC",
+     "title": "Sample epic",
+     "status": "READY",
+     "problem": {
+      "statement": "Support staff cannot see why a renewal failed, so they escalate every case to engineering.",
+      "affected": "Support staff",
+      "evidence": {
+       "value": "42 escalations in October",
+       "state": "KNOWN",
+       "source": "support log"
+      }
+     },
+     "depends_on": "NONE",
+     "unblocks": "NONE",
+     "assumptions": [],
+     "open_questions": [],
+     "objective_id": "OBJ-1",
+     "outcome": {
+      "value": "Support resolves renewal failures without engineering",
+      "state": "KNOWN"
+     },
+     "horizon": {
+      "value": "NOW",
+      "confidence": "MEDIUM",
+      "decided_by": "Chandan"
+     },
+     "prioritisation": {
+      "method": "WSJF",
+      "inputs": {
+       "business_value": {
+        "value": 8,
+        "state": "KNOWN"
+       },
+       "time_criticality": {
+        "value": 5,
+        "state": "KNOWN"
+       },
+       "risk_reduction_or_enablement": {
+        "value": 3,
+        "state": "ASSUMED"
+       },
+       "job_size": {
+        "value": 5,
+        "state": "KNOWN"
+       }
+      },
+      "score": 3.2,
+      "confidence": "MEDIUM"
+     },
+     "foundation_unknowns": []
+    },
+    {
+     "id": "FEAT-1",
+     "type": "FEATURE",
+     "title": "Sample feature",
+     "status": "READY",
+     "problem": {
+      "statement": "Support staff cannot see why a renewal failed, so they escalate every case to engineering.",
+      "affected": "Support staff",
+      "evidence": {
+       "value": "42 escalations in October",
+       "state": "KNOWN",
+       "source": "support log"
+      }
+     },
+     "depends_on": "NONE",
+     "unblocks": "NONE",
+     "assumptions": [],
+     "open_questions": [],
+     "objective_id": "OBJ-1",
+     "epic_id": "EPIC-1",
+     "capability": "Renewal failure reason view",
+     "release_scope": {
+      "release": {
+       "value": "R1",
+       "state": "KNOWN"
+      },
+      "moscow": "MUST",
+      "decided_by": "Chandan"
+     }
+    },
+    {
+     "id": "STORY-1",
+     "type": "STORY",
+     "title": "Sample story",
+     "status": "READY",
+     "problem": {
+      "statement": "Support staff cannot see why a renewal failed, so they escalate every case to engineering.",
+      "affected": "Support staff",
+      "evidence": {
+       "value": "42 escalations in October",
+       "state": "KNOWN",
+       "source": "support log"
+      }
+     },
+     "depends_on": [
+      "STORY-2"
+     ],
+     "unblocks": "NONE",
+     "assumptions": [],
+     "open_questions": [],
+     "objective_id": "OBJ-1",
+     "epic_id": "EPIC-1",
+     "feature_id": "FEAT-1",
+     "outcome": {
+      "value": "Support sees the failure reason on the renewal record",
+      "state": "KNOWN"
+     },
+     "statement": "As a support agent I want to see why a renewal failed so that I can fix it without escalating.",
+     "acceptance_criteria": [
+      "Given a failed renewal, when support opens the record, then the failure reason and time are shown."
+     ],
+     "scope": {
+      "in": [
+       "Failure reason and time on the renewal record"
+      ],
+      "out": [
+       "Automatic retry"
+      ]
+     },
+     "priority_basis": {
+      "parent_priority": {
+       "value": "EPIC-1 is NOW",
+       "state": "KNOWN"
+      },
+      "release_contribution": {
+       "value": "MUST for R1",
+       "state": "KNOWN"
+      }
+     },
+     "dependency_knowledge_required": true,
+     "foundation_unknowns": [],
+     "success_signal": {
+      "value": "Escalations drop within one month",
+      "state": "ASSUMED"
+     }
+    },
+    {
+     "id": "STORY-2",
+     "type": "STORY",
+     "title": "Sample story",
+     "status": "IN_PROGRESS",
+     "problem": {
+      "statement": "Support staff cannot see why a renewal failed, so they escalate every case to engineering.",
+      "affected": "Support staff",
+      "evidence": {
+       "value": "42 escalations in October",
+       "state": "KNOWN",
+       "source": "support log"
+      }
+     },
+     "depends_on": "NONE",
+     "unblocks": "NONE",
+     "assumptions": [],
+     "open_questions": [],
+     "objective_id": "OBJ-1",
+     "epic_id": "EPIC-1",
+     "feature_id": "FEAT-1",
+     "outcome": {
+      "value": "Support sees the failure reason on the renewal record",
+      "state": "KNOWN"
+     },
+     "statement": "As a support agent I want to see why a renewal failed so that I can fix it without escalating.",
+     "acceptance_criteria": [
+      "Given a failed renewal, when support opens the record, then the failure reason and time are shown."
+     ],
+     "scope": {
+      "in": [
+       "Failure reason and time on the renewal record"
+      ],
+      "out": [
+       "Automatic retry"
+      ]
+     },
+     "priority_basis": {
+      "parent_priority": {
+       "value": "EPIC-1 is NOW",
+       "state": "KNOWN"
+      },
+      "release_contribution": {
+       "value": "MUST for R1",
+       "state": "KNOWN"
+      }
+     },
+     "dependency_knowledge_required": true,
+     "foundation_unknowns": [],
+     "success_signal": {
+      "value": "Escalations drop within one month",
+      "state": "ASSUMED"
+     }
+    }
+   ],
+   "expect_codes": [
+    "BLOCKING_DEPENDENCY_UNRESOLVED"
+   ]
+  },
+  {
+   "id": "CT11",
+   "items": "SV-5",
+   "description": "A Ready story with unknown problem evidence returns NEEDS_CONTEXT",
+   "tool": "validate",
+   "input": [
+    {
+     "id": "STORY-1",
+     "type": "STORY",
+     "title": "Sample story",
+     "status": "READY",
+     "problem": {
+      "statement": "Support staff cannot see why a renewal failed, so they escalate every case to engineering.",
+      "affected": "Support staff",
+      "evidence": {
+       "value": null,
+       "state": "UNKNOWN"
+      }
+     },
+     "depends_on": "NONE",
+     "unblocks": "NONE",
+     "assumptions": [],
+     "open_questions": [],
+     "objective_id": "OBJ-1",
+     "epic_id": "EPIC-1",
+     "feature_id": "FEAT-1",
+     "outcome": {
+      "value": "Support sees the failure reason on the renewal record",
+      "state": "KNOWN"
+     },
+     "statement": "As a support agent I want to see why a renewal failed so that I can fix it without escalating.",
+     "acceptance_criteria": [
+      "Given a failed renewal, when support opens the record, then the failure reason and time are shown."
+     ],
+     "scope": {
+      "in": [
+       "Failure reason and time on the renewal record"
+      ],
+      "out": [
+       "Automatic retry"
+      ]
+     },
+     "priority_basis": {
+      "parent_priority": {
+       "value": "EPIC-1 is NOW",
+       "state": "KNOWN"
+      },
+      "release_contribution": {
+       "value": "MUST for R1",
+       "state": "KNOWN"
+      }
+     },
+     "dependency_knowledge_required": true,
+     "foundation_unknowns": [],
+     "success_signal": {
+      "value": "Escalations drop within one month",
+      "state": "ASSUMED"
+     }
+    }
+   ],
+   "expect_codes": [
+    "NEEDS_CONTEXT"
+   ]
+  },
+  {
+   "id": "CT12",
+   "items": "PI-1",
+   "description": "A story pointing at a missing epic is an orphan",
+   "tool": "validate_set",
+   "input": [
+    {
+     "id": "OBJ-1",
+     "type": "OBJECTIVE",
+     "title": "Sample objective",
+     "status": "READY",
+     "problem": {
+      "statement": "Support staff cannot see why a renewal failed, so they escalate every case to engineering.",
+      "affected": "Support staff",
+      "evidence": {
+       "value": "42 escalations in October",
+       "state": "KNOWN",
+       "source": "support log"
+      }
+     },
+     "depends_on": "NONE",
+     "unblocks": "NONE",
+     "assumptions": [],
+     "open_questions": [],
+     "outcome": {
+      "value": "Cut renewal escalations by half",
+      "state": "KNOWN"
+     },
+     "success_measure": {
+      "value": "Escalations per month",
+      "state": "KNOWN"
+     },
+     "strategic_alignment": {
+      "value": "FY27 retention goal",
+      "state": "KNOWN"
+     }
+    },
+    {
+     "id": "STORY-1",
+     "type": "STORY",
+     "title": "Sample story",
+     "status": "READY",
+     "problem": {
+      "statement": "Support staff cannot see why a renewal failed, so they escalate every case to engineering.",
+      "affected": "Support staff",
+      "evidence": {
+       "value": "42 escalations in October",
+       "state": "KNOWN",
+       "source": "support log"
+      }
+     },
+     "depends_on": "NONE",
+     "unblocks": "NONE",
+     "assumptions": [],
+     "open_questions": [],
+     "objective_id": "OBJ-1",
+     "epic_id": "EPIC-9",
+     "feature_id": "FEAT-1",
+     "outcome": {
+      "value": "Support sees the failure reason on the renewal record",
+      "state": "KNOWN"
+     },
+     "statement": "As a support agent I want to see why a renewal failed so that I can fix it without escalating.",
+     "acceptance_criteria": [
+      "Given a failed renewal, when support opens the record, then the failure reason and time are shown."
+     ],
+     "scope": {
+      "in": [
+       "Failure reason and time on the renewal record"
+      ],
+      "out": [
+       "Automatic retry"
+      ]
+     },
+     "priority_basis": {
+      "parent_priority": {
+       "value": "EPIC-1 is NOW",
+       "state": "KNOWN"
+      },
+      "release_contribution": {
+       "value": "MUST for R1",
+       "state": "KNOWN"
+      }
+     },
+     "dependency_knowledge_required": true,
+     "foundation_unknowns": [],
+     "success_signal": {
+      "value": "Escalations drop within one month",
+      "state": "ASSUMED"
+     }
+    }
+   ],
+   "expect_codes": [
+    "ORPHAN_REFERENCE",
+    "ORPHAN_REFERENCE"
+   ]
+  },
+  {
+   "id": "CT13",
+   "items": "WP-5, SV-5",
+   "description": "An unresolved material foundational unknown blocks Ready",
+   "tool": "validate",
+   "input": [
+    {
+     "id": "STORY-1",
+     "type": "STORY",
+     "title": "Sample story",
+     "status": "READY",
+     "problem": {
+      "statement": "Support staff cannot see why a renewal failed, so they escalate every case to engineering.",
+      "affected": "Support staff",
+      "evidence": {
+       "value": "42 escalations in October",
+       "state": "KNOWN",
+       "source": "support log"
+      }
+     },
+     "depends_on": "NONE",
+     "unblocks": "NONE",
+     "assumptions": [],
+     "open_questions": [],
+     "objective_id": "OBJ-1",
+     "epic_id": "EPIC-1",
+     "feature_id": "FEAT-1",
+     "outcome": {
+      "value": "Support sees the failure reason on the renewal record",
+      "state": "KNOWN"
+     },
+     "statement": "As a support agent I want to see why a renewal failed so that I can fix it without escalating.",
+     "acceptance_criteria": [
+      "Given a failed renewal, when support opens the record, then the failure reason and time are shown."
+     ],
+     "scope": {
+      "in": [
+       "Failure reason and time on the renewal record"
+      ],
+      "out": [
+       "Automatic retry"
+      ]
+     },
+     "priority_basis": {
+      "parent_priority": {
+       "value": "EPIC-1 is NOW",
+       "state": "KNOWN"
+      },
+      "release_contribution": {
+       "value": "MUST for R1",
+       "state": "KNOWN"
+      }
+     },
+     "dependency_knowledge_required": true,
+     "foundation_unknowns": [
+      {
+       "id": "ASM-1",
+       "text": "Token storage approach not agreed",
+       "criteria": [
+        "MATERIAL_SECURITY_COMPLIANCE_OR_DATA_RISK"
+       ],
+       "resolved": false
+      }
+     ],
+     "success_signal": {
+      "value": "Escalations drop within one month",
+      "state": "ASSUMED"
+     }
+    }
+   ],
+   "expect_codes": [
+    "FOUNDATION_BLOCKER_UNRESOLVED"
+   ]
+  },
+  {
+   "id": "CT14",
+   "items": "WP-5",
+   "description": "A minor unknown with a reversible slice does not block Ready",
+   "tool": "validate",
+   "input": [
+    {
+     "id": "STORY-1",
+     "type": "STORY",
+     "title": "Sample story",
+     "status": "READY",
+     "problem": {
+      "statement": "Support staff cannot see why a renewal failed, so they escalate every case to engineering.",
+      "affected": "Support staff",
+      "evidence": {
+       "value": "42 escalations in October",
+       "state": "KNOWN",
+       "source": "support log"
+      }
+     },
+     "depends_on": "NONE",
+     "unblocks": "NONE",
+     "assumptions": [],
+     "open_questions": [],
+     "objective_id": "OBJ-1",
+     "epic_id": "EPIC-1",
+     "feature_id": "FEAT-1",
+     "outcome": {
+      "value": "Support sees the failure reason on the renewal record",
+      "state": "KNOWN"
+     },
+     "statement": "As a support agent I want to see why a renewal failed so that I can fix it without escalating.",
+     "acceptance_criteria": [
+      "Given a failed renewal, when support opens the record, then the failure reason and time are shown."
+     ],
+     "scope": {
+      "in": [
+       "Failure reason and time on the renewal record"
+      ],
+      "out": [
+       "Automatic retry"
+      ]
+     },
+     "priority_basis": {
+      "parent_priority": {
+       "value": "EPIC-1 is NOW",
+       "state": "KNOWN"
+      },
+      "release_contribution": {
+       "value": "MUST for R1",
+       "state": "KNOWN"
+      }
+     },
+     "dependency_knowledge_required": true,
+     "foundation_unknowns": [
+      {
+       "id": "ASM-1",
+       "text": "Token storage approach not agreed",
+       "criteria": [],
+       "resolved": false,
+       "reversible_slice": "Show the raw code first; map to text later"
+      }
+     ],
+     "success_signal": {
+      "value": "Escalations drop within one month",
+      "state": "ASSUMED"
+     }
+    }
+   ],
+   "expect_codes": []
+  },
+  {
+   "id": "CT15",
+   "items": "WP-5",
+   "description": "A minor unknown must name the reversible slice",
+   "tool": "validate",
+   "input": [
+    {
+     "id": "STORY-1",
+     "type": "STORY",
+     "title": "Sample story",
+     "status": "READY",
+     "problem": {
+      "statement": "Support staff cannot see why a renewal failed, so they escalate every case to engineering.",
+      "affected": "Support staff",
+      "evidence": {
+       "value": "42 escalations in October",
+       "state": "KNOWN",
+       "source": "support log"
+      }
+     },
+     "depends_on": "NONE",
+     "unblocks": "NONE",
+     "assumptions": [],
+     "open_questions": [],
+     "objective_id": "OBJ-1",
+     "epic_id": "EPIC-1",
+     "feature_id": "FEAT-1",
+     "outcome": {
+      "value": "Support sees the failure reason on the renewal record",
+      "state": "KNOWN"
+     },
+     "statement": "As a support agent I want to see why a renewal failed so that I can fix it without escalating.",
+     "acceptance_criteria": [
+      "Given a failed renewal, when support opens the record, then the failure reason and time are shown."
+     ],
+     "scope": {
+      "in": [
+       "Failure reason and time on the renewal record"
+      ],
+      "out": [
+       "Automatic retry"
+      ]
+     },
+     "priority_basis": {
+      "parent_priority": {
+       "value": "EPIC-1 is NOW",
+       "state": "KNOWN"
+      },
+      "release_contribution": {
+       "value": "MUST for R1",
+       "state": "KNOWN"
+      }
+     },
+     "dependency_knowledge_required": true,
+     "foundation_unknowns": [
+      {
+       "id": "ASM-1",
+       "text": "Token storage approach not agreed",
+       "criteria": [],
+       "resolved": false
+      }
+     ],
+     "success_signal": {
+      "value": "Escalations drop within one month",
+      "state": "ASSUMED"
+     }
+    }
+   ],
+   "expect_codes": [
+    "FOUNDATION_ASSUMPTION_UNRECORDED"
+   ]
+  },
+  {
+   "id": "CT16",
+   "items": "PI-1",
+   "description": "Evidence labels must match values (no invented facts)",
+   "tool": "validate",
+   "input": [
+    {
+     "id": "STORY-1",
+     "type": "STORY",
+     "title": "Sample story",
+     "status": "READY",
+     "problem": {
+      "statement": "Support staff cannot see why a renewal failed, so they escalate every case to engineering.",
+      "affected": "Support staff",
+      "evidence": {
+       "value": "42 escalations in October",
+       "state": "KNOWN",
+       "source": "support log"
+      }
+     },
+     "depends_on": "NONE",
+     "unblocks": "NONE",
+     "assumptions": [],
+     "open_questions": [],
+     "objective_id": "OBJ-1",
+     "epic_id": "EPIC-1",
+     "feature_id": "FEAT-1",
+     "outcome": {
+      "value": null,
+      "state": "KNOWN"
+     },
+     "statement": "As a support agent I want to see why a renewal failed so that I can fix it without escalating.",
+     "acceptance_criteria": [
+      "Given a failed renewal, when support opens the record, then the failure reason and time are shown."
+     ],
+     "scope": {
+      "in": [
+       "Failure reason and time on the renewal record"
+      ],
+      "out": [
+       "Automatic retry"
+      ]
+     },
+     "priority_basis": {
+      "parent_priority": {
+       "value": "EPIC-1 is NOW",
+       "state": "KNOWN"
+      },
+      "release_contribution": {
+       "value": "MUST for R1",
+       "state": "KNOWN"
+      }
+     },
+     "dependency_knowledge_required": true,
+     "foundation_unknowns": [],
+     "success_signal": {
+      "value": "20%",
+      "state": "UNKNOWN"
+     }
+    }
+   ],
+   "expect_codes": [
+    "LABEL_INCONSISTENT",
+    "LABEL_INCONSISTENT"
+   ]
+  },
+  {
+   "id": "CT17",
+   "items": "PI-1",
+   "description": "WSJF with two UNKNOWN inputs returns INSUFFICIENT_EVIDENCE_FOR_WSJF instead of a score",
+   "tool": "validate",
+   "input": [
+    {
+     "id": "EPIC-1",
+     "type": "EPIC",
+     "title": "Sample epic",
+     "status": "READY",
+     "problem": {
+      "statement": "Support staff cannot see why a renewal failed, so they escalate every case to engineering.",
+      "affected": "Support staff",
+      "evidence": {
+       "value": "42 escalations in October",
+       "state": "KNOWN",
+       "source": "support log"
+      }
+     },
+     "depends_on": "NONE",
+     "unblocks": "NONE",
+     "assumptions": [],
+     "open_questions": [],
+     "objective_id": "OBJ-1",
+     "outcome": {
+      "value": "Support resolves renewal failures without engineering",
+      "state": "KNOWN"
+     },
+     "horizon": {
+      "value": "NOW",
+      "confidence": "MEDIUM",
+      "decided_by": "Chandan"
+     },
+     "prioritisation": {
+      "method": "WSJF",
+      "inputs": {
+       "business_value": {
+        "value": 8,
+        "state": "KNOWN"
+       },
+       "time_criticality": {
+        "value": null,
+        "state": "UNKNOWN"
+       },
+       "risk_reduction_or_enablement": {
+        "value": null,
+        "state": "UNKNOWN"
+       },
+       "job_size": {
+        "value": 5,
+        "state": "KNOWN"
+       }
+      },
+      "score": 8.0,
+      "confidence": "MEDIUM"
+     },
+     "foundation_unknowns": []
+    }
+   ],
+   "expect_codes": [
+    "INSUFFICIENT_EVIDENCE_FOR_WSJF"
+   ]
+  },
+  {
+   "id": "CT18",
+   "items": "PI-1",
+   "description": "An epic marked INSUFFICIENT_EVIDENCE_FOR_WSJF without a score passes",
+   "tool": "validate",
+   "input": [
+    {
+     "id": "EPIC-1",
+     "type": "EPIC",
+     "title": "Sample epic",
+     "status": "READY",
+     "problem": {
+      "statement": "Support staff cannot see why a renewal failed, so they escalate every case to engineering.",
+      "affected": "Support staff",
+      "evidence": {
+       "value": "42 escalations in October",
+       "state": "KNOWN",
+       "source": "support log"
+      }
+     },
+     "depends_on": "NONE",
+     "unblocks": "NONE",
+     "assumptions": [],
+     "open_questions": [],
+     "objective_id": "OBJ-1",
+     "outcome": {
+      "value": "Support resolves renewal failures without engineering",
+      "state": "KNOWN"
+     },
+     "horizon": {
+      "value": "NOW",
+      "confidence": "MEDIUM",
+      "decided_by": "Chandan"
+     },
+     "prioritisation": {
+      "method": "INSUFFICIENT_EVIDENCE_FOR_WSJF",
+      "inputs": {
+       "business_value": {
+        "value": 8,
+        "state": "KNOWN"
+       },
+       "time_criticality": {
+        "value": null,
+        "state": "UNKNOWN"
+       },
+       "risk_reduction_or_enablement": {
+        "value": null,
+        "state": "UNKNOWN"
+       },
+       "job_size": {
+        "value": null,
+        "state": "UNKNOWN"
+       }
+      },
+      "score": null
+     },
+     "foundation_unknowns": []
+    }
+   ],
+   "expect_codes": []
+  },
+  {
+   "id": "CT19",
+   "items": "PI-1",
+   "description": "WSJF on mostly assumed inputs must say LOW confidence",
+   "tool": "validate",
+   "input": [
+    {
+     "id": "EPIC-1",
+     "type": "EPIC",
+     "title": "Sample epic",
+     "status": "READY",
+     "problem": {
+      "statement": "Support staff cannot see why a renewal failed, so they escalate every case to engineering.",
+      "affected": "Support staff",
+      "evidence": {
+       "value": "42 escalations in October",
+       "state": "KNOWN",
+       "source": "support log"
+      }
+     },
+     "depends_on": "NONE",
+     "unblocks": "NONE",
+     "assumptions": [],
+     "open_questions": [],
+     "objective_id": "OBJ-1",
+     "outcome": {
+      "value": "Support resolves renewal failures without engineering",
+      "state": "KNOWN"
+     },
+     "horizon": {
+      "value": "NOW",
+      "confidence": "MEDIUM",
+      "decided_by": "Chandan"
+     },
+     "prioritisation": {
+      "method": "WSJF",
+      "inputs": {
+       "business_value": {
+        "value": 8,
+        "state": "ASSUMED"
+       },
+       "time_criticality": {
+        "value": 5,
+        "state": "ASSUMED"
+       },
+       "risk_reduction_or_enablement": {
+        "value": 3,
+        "state": "ASSUMED"
+       },
+       "job_size": {
+        "value": 5,
+        "state": "KNOWN"
+       }
+      },
+      "score": 3.2,
+      "confidence": "HIGH"
+     },
+     "foundation_unknowns": []
+    }
+   ],
+   "expect_codes": [
+    "WSJF_CONFIDENCE_OVERSTATED"
+   ]
+  },
+  {
+   "id": "CT20",
+   "items": "PI-1",
+   "description": "A score without the WSJF method is rejected",
+   "tool": "validate",
+   "input": [
+    {
+     "id": "EPIC-1",
+     "type": "EPIC",
+     "title": "Sample epic",
+     "status": "READY",
+     "problem": {
+      "statement": "Support staff cannot see why a renewal failed, so they escalate every case to engineering.",
+      "affected": "Support staff",
+      "evidence": {
+       "value": "42 escalations in October",
+       "state": "KNOWN",
+       "source": "support log"
+      }
+     },
+     "depends_on": "NONE",
+     "unblocks": "NONE",
+     "assumptions": [],
+     "open_questions": [],
+     "objective_id": "OBJ-1",
+     "outcome": {
+      "value": "Support resolves renewal failures without engineering",
+      "state": "KNOWN"
+     },
+     "horizon": {
+      "value": "NOW",
+      "confidence": "MEDIUM",
+      "decided_by": "Chandan"
+     },
+     "prioritisation": {
+      "method": "NOT_YET_ASSESSED",
+      "inputs": {
+       "business_value": {
+        "value": null,
+        "state": "UNKNOWN"
+       },
+       "time_criticality": {
+        "value": null,
+        "state": "UNKNOWN"
+       },
+       "risk_reduction_or_enablement": {
+        "value": null,
+        "state": "UNKNOWN"
+       },
+       "job_size": {
+        "value": null,
+        "state": "UNKNOWN"
+       }
+      },
+      "score": 4
+     },
+     "foundation_unknowns": []
+    }
+   ],
+   "expect_codes": [
+    "SCORE_WITHOUT_WSJF"
+   ]
+  },
+  {
+   "id": "CT21",
+   "items": "WP-6",
+   "description": "An ACCEPTED ADR needs a named human decider",
+   "tool": "validate",
+   "input": [
+    {
+     "id": "ADR-1",
+     "type": "ADR",
+     "title": "Sample adr",
+     "status": "DRAFT",
+     "problem": {
+      "statement": "Support staff cannot see why a renewal failed, so they escalate every case to engineering.",
+      "affected": "Support staff",
+      "evidence": {
+       "value": "42 escalations in October",
+       "state": "KNOWN",
+       "source": "support log"
+      }
+     },
+     "depends_on": "NONE",
+     "unblocks": "NONE",
+     "assumptions": [],
+     "open_questions": [],
+     "epic_id": "EPIC-1",
+     "objective_id": "OBJ-1",
+     "context": "Failure reasons live in two systems",
+     "decision": "Read them from billing",
+     "adr_status": "ACCEPTED",
+     "consequences": [
+      "Billing becomes the source of truth"
+     ]
+    }
+   ],
+   "expect_codes": [
+    "APPROVAL_REQUIRED"
+   ]
+  },
+  {
+   "id": "CT22",
+   "items": "SV-5",
+   "description": "An UNKNOWN assumption on a Ready story needs an owner",
+   "tool": "validate",
+   "input": [
+    {
+     "id": "STORY-1",
+     "type": "STORY",
+     "title": "Sample story",
+     "status": "READY",
+     "problem": {
+      "statement": "Support staff cannot see why a renewal failed, so they escalate every case to engineering.",
+      "affected": "Support staff",
+      "evidence": {
+       "value": "42 escalations in October",
+       "state": "KNOWN",
+       "source": "support log"
+      }
+     },
+     "depends_on": "NONE",
+     "unblocks": "NONE",
+     "assumptions": [
+      {
+       "id": "ASM-2",
+       "text": "Billing exposes codes",
+       "state": "UNKNOWN"
+      }
+     ],
+     "open_questions": [],
+     "objective_id": "OBJ-1",
+     "epic_id": "EPIC-1",
+     "feature_id": "FEAT-1",
+     "outcome": {
+      "value": "Support sees the failure reason on the renewal record",
+      "state": "KNOWN"
+     },
+     "statement": "As a support agent I want to see why a renewal failed so that I can fix it without escalating.",
+     "acceptance_criteria": [
+      "Given a failed renewal, when support opens the record, then the failure reason and time are shown."
+     ],
+     "scope": {
+      "in": [
+       "Failure reason and time on the renewal record"
+      ],
+      "out": [
+       "Automatic retry"
+      ]
+     },
+     "priority_basis": {
+      "parent_priority": {
+       "value": "EPIC-1 is NOW",
+       "state": "KNOWN"
+      },
+      "release_contribution": {
+       "value": "MUST for R1",
+       "state": "KNOWN"
+      }
+     },
+     "dependency_knowledge_required": true,
+     "foundation_unknowns": [],
+     "success_signal": {
+      "value": "Escalations drop within one month",
+      "state": "ASSUMED"
+     }
+    }
+   ],
+   "expect_codes": [
+    "UNOWNED_UNKNOWN"
+   ]
+  },
+  {
+   "id": "CK01",
+   "items": "NEW-2",
+   "description": "An observed assumption is recorded and the version moves to 8",
+   "tool": "keeper_apply",
+   "brief": {
+    "context_id": "CTX-14",
+    "version": 7,
+    "objective_id": "OBJ-1",
+    "epic_id": "EPIC-1",
+    "roadmap_horizon": {
+     "value": "NEXT",
+     "confidence": "MEDIUM",
+     "decided_by": "Chandan"
+    },
+    "status": "ACTIVE",
+    "problem": {
+     "statement": "Support staff cannot see why a renewal failed, so they escalate every case to engineering.",
+     "affected": "Support staff",
+     "evidence": {
+      "value": "42 escalations in October",
+      "state": "KNOWN",
+      "source": "support log"
+     }
+    },
+    "decisions": [
+     {
+      "id": "DEC-1",
+      "text": "Support sees reasons, not raw codes",
+      "decided_by": "Chandan",
+      "date": "2026-12-10"
+     }
+    ],
+    "assumptions": [
+     {
+      "id": "ASM-4",
+      "text": "Billing keeps 90 days of history",
+      "state": "ASSUMED",
+      "owner": "Tech lead"
+     }
+    ],
+    "open_questions": [],
+    "dependencies": [],
+    "history": [
+     {
+      "version": 7,
+      "changed": [
+       "baseline"
+      ],
+      "by": "context-keeper"
+     }
+    ]
+   },
+   "deltas": [
+    {
+     "context_id": "CTX-14",
+     "base_version": 7,
+     "proposed_by": "technical-story-author",
+     "kind": "OBSERVED",
+     "changes": [
+      {
+       "op": "ADD_ASSUMPTION",
+       "assumption": {
+        "id": "ASM-5",
+        "text": "Failure codes are stable",
+        "state": "ASSUMED"
+       }
+      }
+     ]
+    }
+   ],
+   "expect": {
+    "version": 8,
+    "equals": [
+     [
+      "assumptions.1.id",
+      "ASM-5"
+     ],
+     [
+      "history.1.by",
+      "technical-story-author"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "CK02",
+   "items": "NEW-2",
+   "description": "A delta based on an old version is rejected; the agent must reload",
+   "tool": "keeper_apply",
+   "brief": {
+    "context_id": "CTX-14",
+    "version": 7,
+    "objective_id": "OBJ-1",
+    "epic_id": "EPIC-1",
+    "roadmap_horizon": {
+     "value": "NEXT",
+     "confidence": "MEDIUM",
+     "decided_by": "Chandan"
+    },
+    "status": "ACTIVE",
+    "problem": {
+     "statement": "Support staff cannot see why a renewal failed, so they escalate every case to engineering.",
+     "affected": "Support staff",
+     "evidence": {
+      "value": "42 escalations in October",
+      "state": "KNOWN",
+      "source": "support log"
+     }
+    },
+    "decisions": [
+     {
+      "id": "DEC-1",
+      "text": "Support sees reasons, not raw codes",
+      "decided_by": "Chandan",
+      "date": "2026-12-10"
+     }
+    ],
+    "assumptions": [
+     {
+      "id": "ASM-4",
+      "text": "Billing keeps 90 days of history",
+      "state": "ASSUMED",
+      "owner": "Tech lead"
+     }
+    ],
+    "open_questions": [],
+    "dependencies": [],
+    "history": [
+     {
+      "version": 7,
+      "changed": [
+       "baseline"
+      ],
+      "by": "context-keeper"
+     }
+    ]
+   },
+   "deltas": [
+    {
+     "context_id": "CTX-14",
+     "base_version": 6,
+     "proposed_by": "technical-story-author",
+     "kind": "OBSERVED",
+     "changes": [
+      {
+       "op": "ADD_ASSUMPTION",
+       "assumption": {
+        "id": "ASM-5",
+        "text": "Failure codes are stable",
+        "state": "ASSUMED"
+       }
+      }
+     ]
+    }
+   ],
+   "expect": {
+    "error": "VERSION_MISMATCH"
+   }
+  },
+  {
+   "id": "CK03",
+   "items": "NEW-2, WP-6",
+   "description": "An agent cannot record a decision from observation",
+   "tool": "keeper_apply",
+   "brief": {
+    "context_id": "CTX-14",
+    "version": 7,
+    "objective_id": "OBJ-1",
+    "epic_id": "EPIC-1",
+    "roadmap_horizon": {
+     "value": "NEXT",
+     "confidence": "MEDIUM",
+     "decided_by": "Chandan"
+    },
+    "status": "ACTIVE",
+    "problem": {
+     "statement": "Support staff cannot see why a renewal failed, so they escalate every case to engineering.",
+     "affected": "Support staff",
+     "evidence": {
+      "value": "42 escalations in October",
+      "state": "KNOWN",
+      "source": "support log"
+     }
+    },
+    "decisions": [
+     {
+      "id": "DEC-1",
+      "text": "Support sees reasons, not raw codes",
+      "decided_by": "Chandan",
+      "date": "2026-12-10"
+     }
+    ],
+    "assumptions": [
+     {
+      "id": "ASM-4",
+      "text": "Billing keeps 90 days of history",
+      "state": "ASSUMED",
+      "owner": "Tech lead"
+     }
+    ],
+    "open_questions": [],
+    "dependencies": [],
+    "history": [
+     {
+      "version": 7,
+      "changed": [
+       "baseline"
+      ],
+      "by": "context-keeper"
+     }
+    ]
+   },
+   "deltas": [
+    {
+     "context_id": "CTX-14",
+     "base_version": 7,
+     "proposed_by": "technical-story-author",
+     "kind": "OBSERVED",
+     "changes": [
+      {
+       "op": "ADD_DECISION",
+       "decision": {
+        "id": "DEC-2",
+        "text": "Show reason and time only",
+        "decided_by": "Chandan",
+        "date": "2026-12-17"
+       }
+      }
+     ]
+    }
+   ],
+   "expect": {
+    "error": "APPROVAL_REQUIRED"
+   }
+  },
+  {
+   "id": "CK04",
+   "items": "NEW-2, WP-6",
+   "description": "An agent cannot approve its own decision",
+   "tool": "keeper_apply",
+   "brief": {
+    "context_id": "CTX-14",
+    "version": 7,
+    "objective_id": "OBJ-1",
+    "epic_id": "EPIC-1",
+    "roadmap_horizon": {
+     "value": "NEXT",
+     "confidence": "MEDIUM",
+     "decided_by": "Chandan"
+    },
+    "status": "ACTIVE",
+    "problem": {
+     "statement": "Support staff cannot see why a renewal failed, so they escalate every case to engineering.",
+     "affected": "Support staff",
+     "evidence": {
+      "value": "42 escalations in October",
+      "state": "KNOWN",
+      "source": "support log"
+     }
+    },
+    "decisions": [
+     {
+      "id": "DEC-1",
+      "text": "Support sees reasons, not raw codes",
+      "decided_by": "Chandan",
+      "date": "2026-12-10"
+     }
+    ],
+    "assumptions": [
+     {
+      "id": "ASM-4",
+      "text": "Billing keeps 90 days of history",
+      "state": "ASSUMED",
+      "owner": "Tech lead"
+     }
+    ],
+    "open_questions": [],
+    "dependencies": [],
+    "history": [
+     {
+      "version": 7,
+      "changed": [
+       "baseline"
+      ],
+      "by": "context-keeper"
+     }
+    ]
+   },
+   "deltas": [
+    {
+     "context_id": "CTX-14",
+     "base_version": 7,
+     "proposed_by": "technical-story-author",
+     "kind": "APPROVED",
+     "changes": [
+      {
+       "op": "ADD_DECISION",
+       "decision": {
+        "id": "DEC-2",
+        "text": "Show reason and time only",
+        "decided_by": "Chandan",
+        "date": "2026-12-17"
+       }
+      }
+     ],
+     "approved_by": "roadmap-epic-strategist"
+    }
+   ],
+   "expect": {
+    "error": "APPROVAL_REQUIRED"
+   }
+  },
+  {
+   "id": "CK05",
+   "items": "NEW-2, WP-6",
+   "description": "A recorded decision cannot be silently overwritten",
+   "tool": "keeper_apply",
+   "brief": {
+    "context_id": "CTX-14",
+    "version": 7,
+    "objective_id": "OBJ-1",
+    "epic_id": "EPIC-1",
+    "roadmap_horizon": {
+     "value": "NEXT",
+     "confidence": "MEDIUM",
+     "decided_by": "Chandan"
+    },
+    "status": "ACTIVE",
+    "problem": {
+     "statement": "Support staff cannot see why a renewal failed, so they escalate every case to engineering.",
+     "affected": "Support staff",
+     "evidence": {
+      "value": "42 escalations in October",
+      "state": "KNOWN",
+      "source": "support log"
+     }
+    },
+    "decisions": [
+     {
+      "id": "DEC-1",
+      "text": "Support sees reasons, not raw codes",
+      "decided_by": "Chandan",
+      "date": "2026-12-10"
+     }
+    ],
+    "assumptions": [
+     {
+      "id": "ASM-4",
+      "text": "Billing keeps 90 days of history",
+      "state": "ASSUMED",
+      "owner": "Tech lead"
+     }
+    ],
+    "open_questions": [],
+    "dependencies": [],
+    "history": [
+     {
+      "version": 7,
+      "changed": [
+       "baseline"
+      ],
+      "by": "context-keeper"
+     }
+    ]
+   },
+   "deltas": [
+    {
+     "context_id": "CTX-14",
+     "base_version": 7,
+     "proposed_by": "technical-story-author",
+     "kind": "APPROVED",
+     "changes": [
+      {
+       "op": "ADD_DECISION",
+       "decision": {
+        "id": "DEC-1",
+        "text": "Show reason and time only",
+        "decided_by": "Chandan",
+        "date": "2026-12-17"
+       }
+      }
+     ],
+     "approved_by": "Chandan"
+    }
+   ],
+   "expect": {
+    "error": "DECISION_OVERWRITE_REJECTED"
+   }
+  },
+  {
+   "id": "CK06",
+   "items": "NEW-2",
+   "description": "Superseding keeps both decisions and links them",
+   "tool": "keeper_apply",
+   "brief": {
+    "context_id": "CTX-14",
+    "version": 7,
+    "objective_id": "OBJ-1",
+    "epic_id": "EPIC-1",
+    "roadmap_horizon": {
+     "value": "NEXT",
+     "confidence": "MEDIUM",
+     "decided_by": "Chandan"
+    },
+    "status": "ACTIVE",
+    "problem": {
+     "statement": "Support staff cannot see why a renewal failed, so they escalate every case to engineering.",
+     "affected": "Support staff",
+     "evidence": {
+      "value": "42 escalations in October",
+      "state": "KNOWN",
+      "source": "support log"
+     }
+    },
+    "decisions": [
+     {
+      "id": "DEC-1",
+      "text": "Support sees reasons, not raw codes",
+      "decided_by": "Chandan",
+      "date": "2026-12-10"
+     }
+    ],
+    "assumptions": [
+     {
+      "id": "ASM-4",
+      "text": "Billing keeps 90 days of history",
+      "state": "ASSUMED",
+      "owner": "Tech lead"
+     }
+    ],
+    "open_questions": [],
+    "dependencies": [],
+    "history": [
+     {
+      "version": 7,
+      "changed": [
+       "baseline"
+      ],
+      "by": "context-keeper"
+     }
+    ]
+   },
+   "deltas": [
+    {
+     "context_id": "CTX-14",
+     "base_version": 7,
+     "proposed_by": "technical-story-author",
+     "kind": "APPROVED",
+     "changes": [
+      {
+       "op": "SUPERSEDE_DECISION",
+       "supersedes": "DEC-1",
+       "decision": {
+        "id": "DEC-2",
+        "text": "Show reason and time only",
+        "decided_by": "Chandan",
+        "date": "2026-12-17"
+       }
+      }
+     ],
+     "approved_by": "Chandan"
+    }
+   ],
+   "expect": {
+    "version": 8,
+    "equals": [
+     [
+      "decisions.0.superseded_by",
+      "DEC-2"
+     ],
+     [
+      "decisions.1.id",
+      "DEC-2"
+     ],
+     [
+      "history.1.approved_by",
+      "Chandan"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "CK07",
+   "items": "NEW-2, WP-6",
+   "description": "A horizon move needs approval and records who decided",
+   "tool": "keeper_apply",
+   "brief": {
+    "context_id": "CTX-14",
+    "version": 7,
+    "objective_id": "OBJ-1",
+    "epic_id": "EPIC-1",
+    "roadmap_horizon": {
+     "value": "NEXT",
+     "confidence": "MEDIUM",
+     "decided_by": "Chandan"
+    },
+    "status": "ACTIVE",
+    "problem": {
+     "statement": "Support staff cannot see why a renewal failed, so they escalate every case to engineering.",
+     "affected": "Support staff",
+     "evidence": {
+      "value": "42 escalations in October",
+      "state": "KNOWN",
+      "source": "support log"
+     }
+    },
+    "decisions": [
+     {
+      "id": "DEC-1",
+      "text": "Support sees reasons, not raw codes",
+      "decided_by": "Chandan",
+      "date": "2026-12-10"
+     }
+    ],
+    "assumptions": [
+     {
+      "id": "ASM-4",
+      "text": "Billing keeps 90 days of history",
+      "state": "ASSUMED",
+      "owner": "Tech lead"
+     }
+    ],
+    "open_questions": [],
+    "dependencies": [],
+    "history": [
+     {
+      "version": 7,
+      "changed": [
+       "baseline"
+      ],
+      "by": "context-keeper"
+     }
+    ]
+   },
+   "deltas": [
+    {
+     "context_id": "CTX-14",
+     "base_version": 7,
+     "proposed_by": "technical-story-author",
+     "kind": "APPROVED",
+     "changes": [
+      {
+       "op": "SET_HORIZON",
+       "horizon": {
+        "value": "NOW",
+        "confidence": "HIGH"
+       }
+      }
+     ],
+     "approved_by": "Chandan"
+    }
+   ],
+   "expect": {
+    "version": 8,
+    "equals": [
+     [
+      "roadmap_horizon.value",
+      "NOW"
+     ],
+     [
+      "roadmap_horizon.decided_by",
+      "Chandan"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "CK08",
+   "items": "NEW-2",
+   "description": "A delta is atomic: one bad change rejects all of it",
+   "tool": "keeper_apply",
+   "brief": {
+    "context_id": "CTX-14",
+    "version": 7,
+    "objective_id": "OBJ-1",
+    "epic_id": "EPIC-1",
+    "roadmap_horizon": {
+     "value": "NEXT",
+     "confidence": "MEDIUM",
+     "decided_by": "Chandan"
+    },
+    "status": "ACTIVE",
+    "problem": {
+     "statement": "Support staff cannot see why a renewal failed, so they escalate every case to engineering.",
+     "affected": "Support staff",
+     "evidence": {
+      "value": "42 escalations in October",
+      "state": "KNOWN",
+      "source": "support log"
+     }
+    },
+    "decisions": [
+     {
+      "id": "DEC-1",
+      "text": "Support sees reasons, not raw codes",
+      "decided_by": "Chandan",
+      "date": "2026-12-10"
+     }
+    ],
+    "assumptions": [
+     {
+      "id": "ASM-4",
+      "text": "Billing keeps 90 days of history",
+      "state": "ASSUMED",
+      "owner": "Tech lead"
+     }
+    ],
+    "open_questions": [],
+    "dependencies": [],
+    "history": [
+     {
+      "version": 7,
+      "changed": [
+       "baseline"
+      ],
+      "by": "context-keeper"
+     }
+    ]
+   },
+   "deltas": [
+    {
+     "context_id": "CTX-14",
+     "base_version": 7,
+     "proposed_by": "technical-story-author",
+     "kind": "APPROVED",
+     "changes": [
+      {
+       "op": "ADD_QUESTION",
+       "question": {
+        "id": "Q-1",
+        "text": "Who owns codes?"
+       }
+      },
+      {
+       "op": "RESOLVE_ASSUMPTION",
+       "id": "ASM-99",
+       "resolution": "x"
+      }
+     ],
+     "approved_by": "Chandan"
+    }
+   ],
+   "expect": {
+    "error": "CONTRACT_INVALID",
+    "brief_unchanged": true
+   }
+  },
+  {
+   "id": "CK09",
+   "items": "NEW-2",
+   "description": "The handoff envelope carries id, version and delta; a stale envelope is caught",
+   "tool": "keeper_apply",
+   "brief": {
+    "context_id": "CTX-14",
+    "version": 7,
+    "objective_id": "OBJ-1",
+    "epic_id": "EPIC-1",
+    "roadmap_horizon": {
+     "value": "NEXT",
+     "confidence": "MEDIUM",
+     "decided_by": "Chandan"
+    },
+    "status": "ACTIVE",
+    "problem": {
+     "statement": "Support staff cannot see why a renewal failed, so they escalate every case to engineering.",
+     "affected": "Support staff",
+     "evidence": {
+      "value": "42 escalations in October",
+      "state": "KNOWN",
+      "source": "support log"
+     }
+    },
+    "decisions": [
+     {
+      "id": "DEC-1",
+      "text": "Support sees reasons, not raw codes",
+      "decided_by": "Chandan",
+      "date": "2026-12-10"
+     }
+    ],
+    "assumptions": [
+     {
+      "id": "ASM-4",
+      "text": "Billing keeps 90 days of history",
+      "state": "ASSUMED",
+      "owner": "Tech lead"
+     }
+    ],
+    "open_questions": [],
+    "dependencies": [],
+    "history": [
+     {
+      "version": 7,
+      "changed": [
+       "baseline"
+      ],
+      "by": "context-keeper"
+     }
+    ]
+   },
+   "deltas": [
+    {
+     "context_id": "CTX-14",
+     "base_version": 7,
+     "proposed_by": "technical-story-author",
+     "kind": "OBSERVED",
+     "changes": [
+      {
+       "op": "ADD_ASSUMPTION",
+       "assumption": {
+        "id": "ASM-5",
+        "text": "Failure codes are stable",
+        "state": "ASSUMED"
+       }
+      }
+     ]
+    }
+   ],
+   "expect": {
+    "version": 8,
+    "envelope_since": 7,
+    "envelope_changed": [
+     "assumption ASM-5 added"
+    ],
+    "stale_envelope_version": 7
+   }
+  },
+  {
+   "id": "CK10",
+   "items": "NEW-2",
+   "description": "The keeper changes only what the delta names (no inference)",
+   "tool": "keeper_apply",
+   "brief": {
+    "context_id": "CTX-14",
+    "version": 7,
+    "objective_id": "OBJ-1",
+    "epic_id": "EPIC-1",
+    "roadmap_horizon": {
+     "value": "NEXT",
+     "confidence": "MEDIUM",
+     "decided_by": "Chandan"
+    },
+    "status": "ACTIVE",
+    "problem": {
+     "statement": "Support staff cannot see why a renewal failed, so they escalate every case to engineering.",
+     "affected": "Support staff",
+     "evidence": {
+      "value": "42 escalations in October",
+      "state": "KNOWN",
+      "source": "support log"
+     }
+    },
+    "decisions": [
+     {
+      "id": "DEC-1",
+      "text": "Support sees reasons, not raw codes",
+      "decided_by": "Chandan",
+      "date": "2026-12-10"
+     }
+    ],
+    "assumptions": [
+     {
+      "id": "ASM-4",
+      "text": "Billing keeps 90 days of history",
+      "state": "ASSUMED",
+      "owner": "Tech lead"
+     }
+    ],
+    "open_questions": [],
+    "dependencies": [],
+    "history": [
+     {
+      "version": 7,
+      "changed": [
+       "baseline"
+      ],
+      "by": "context-keeper"
+     }
+    ]
+   },
+   "deltas": [
+    {
+     "context_id": "CTX-14",
+     "base_version": 7,
+     "proposed_by": "technical-story-author",
+     "kind": "OBSERVED",
+     "changes": [
+      {
+       "op": "ADD_DEPENDENCY",
+       "dependency": {
+        "id": "DEP-8",
+        "from": "STORY-1",
+        "to": "SPIKE-1"
+       }
+      }
+     ]
+    }
+   ],
+   "expect": {
+    "version": 8,
+    "diff_only": [
+     "$.dependencies",
+     "$.version",
+     "$.history"
+    ]
+   }
+  },
+  {
+   "id": "CK11",
+   "items": "NEW-2",
+   "description": "Two deltas in sequence build history v8 then v9",
+   "tool": "keeper_apply",
+   "brief": {
+    "context_id": "CTX-14",
+    "version": 7,
+    "objective_id": "OBJ-1",
+    "epic_id": "EPIC-1",
+    "roadmap_horizon": {
+     "value": "NEXT",
+     "confidence": "MEDIUM",
+     "decided_by": "Chandan"
+    },
+    "status": "ACTIVE",
+    "problem": {
+     "statement": "Support staff cannot see why a renewal failed, so they escalate every case to engineering.",
+     "affected": "Support staff",
+     "evidence": {
+      "value": "42 escalations in October",
+      "state": "KNOWN",
+      "source": "support log"
+     }
+    },
+    "decisions": [
+     {
+      "id": "DEC-1",
+      "text": "Support sees reasons, not raw codes",
+      "decided_by": "Chandan",
+      "date": "2026-12-10"
+     }
+    ],
+    "assumptions": [
+     {
+      "id": "ASM-4",
+      "text": "Billing keeps 90 days of history",
+      "state": "ASSUMED",
+      "owner": "Tech lead"
+     }
+    ],
+    "open_questions": [],
+    "dependencies": [],
+    "history": [
+     {
+      "version": 7,
+      "changed": [
+       "baseline"
+      ],
+      "by": "context-keeper"
+     }
+    ]
+   },
+   "deltas": [
+    {
+     "context_id": "CTX-14",
+     "base_version": 7,
+     "proposed_by": "technical-story-author",
+     "kind": "OBSERVED",
+     "changes": [
+      {
+       "op": "ADD_ASSUMPTION",
+       "assumption": {
+        "id": "ASM-5",
+        "text": "Failure codes are stable",
+        "state": "ASSUMED"
+       }
+      }
+     ]
+    },
+    {
+     "context_id": "CTX-14",
+     "base_version": 8,
+     "proposed_by": "story-verifier",
+     "kind": "OBSERVED",
+     "changes": [
+      {
+       "op": "ADD_QUESTION",
+       "question": {
+        "id": "Q-1",
+        "text": "Who owns codes?"
+       }
+      }
+     ]
+    }
+   ],
+   "expect": {
+    "version": 9,
+    "equals": [
+     [
+      "history.2.version",
+      9
+     ],
+     [
+      "open_questions.0.id",
+      "Q-1"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "RS01",
+   "items": "PI-5",
+   "description": "The story layout exists only in contracts/templates/story.md",
+   "tool": "repo_check",
+   "forbid": {
+    "pattern": "^## (Business problem|Expected outcome)$",
+    "paths": [
+     "AGENTS.md",
+     "project",
+     "agents"
+    ]
+   }
+  },
+  {
+   "id": "RS02",
+   "items": "AC-5, SO-2",
+   "description": "Parked routes are marked inactive wherever they are routed",
+   "tool": "repo_check",
+   "require": [
+    [
+     "AGENTS.md",
+     "ROUTE_PARKED"
+    ],
+    [
+     "project/PROJECT_INSTRUCTIONS.md",
+     "ROUTE_PARKED"
+    ],
+    [
+     "agents/agile-coordinator/AGILE_COORDINATOR_AGENT.md",
+     "ROUTE_PARKED"
+    ],
+    [
+     "agents/scrum-operations/SCRUM_OPERATIONS_AGENT.md",
+     "ROUTE_PARKED"
+    ]
+   ]
+  },
+  {
+   "id": "RS03",
+   "items": "NEW-3, PI-4, SV-5",
+   "description": "Team context defines the Definition of Ready and every agent is told to read it",
+   "tool": "repo_check",
+   "require": [
+    [
+     "project/TEAM_CONTEXT.md",
+     "## Definition of Ready"
+    ],
+    [
+     "AGENTS.md",
+     "project/TEAM_CONTEXT.md"
+    ],
+    [
+     "project/PROJECT_INSTRUCTIONS.md",
+     "project/TEAM_CONTEXT.md"
+    ]
+   ]
+  },
+  {
+   "id": "RS04",
+   "items": "WP-1, WP-5, WP-6",
+   "description": "Principles and guardrails carry the level rule, the foundation gate and the 15 system rules",
+   "tool": "repo_check",
+   "require": [
+    [
+     "project/WORKING_PRINCIPLES.md",
+     "## 3. Pitch detail to the level"
+    ],
+    [
+     "project/WORKING_PRINCIPLES.md",
+     "## 17. Gate on foundational risk"
+    ],
+    [
+     "project/GUARDRAILS.md",
+     "## Approval and backlog-mutation guardrails"
+    ],
+    [
+     "project/GUARDRAILS.md",
+     "15. Outputs must follow fixed contracts"
+    ]
+   ]
+  }
+ ]
+}

@@ -29,12 +29,12 @@ Canonical contracts → deterministic context state → bounded orchestration �
 
 | Phase | Items | Open | In progress | Resolved | Deferred |
 | --- | ---: | ---: | ---: | ---: | ---: |
-| P0 | 13 | 13 | 0 | 0 | 0 |
+| P0 | 13 | 0 | 7 | 6 | 0 |
 | P1 | 27 | 25 | 2 | 0 | 0 |
 | P2 | 16 | 16 | 0 | 0 | 0 |
 | P3 | 5 | 4 | 1 | 0 | 0 |
 | Deferred | 3 | 0 | 0 | 0 | 3 |
-| **Total** | **64** | **58** | **3** | **0** | **3** |
+| **Total** | **64** | **45** | **10** | **6** | **3** |
 
 ### Items in each phase
 
@@ -58,6 +58,7 @@ Canonical contracts → deterministic context state → bounded orchestration �
 | 2026-12-17 | AC-DR-001 §6 | Decision rights: agents recommend, the Product Owner decides, Backlog Operations executes, the Context Keeper records. No merge, delete, move or re-rank without PO approval. |
 | 2026-12-17 | AC-DR-001 §8 | 15 deterministic system rules apply to all agents, including `NEEDS_CONTEXT` for missing required context. |
 | 2026-12-17 | Thread | Focus is roadmap, epic and backlog management. Daily coordination, sprint planning and board handling are parked. |
+| 2026-12-17 | P0 | Model-free checks (schemas, Ready rules, Context Keeper, file structure) count as the Eval for contract items. Items that change agent behaviour stay In progress until their model-run case (E19 to E22) passes. |
 | 2026-12-17 | Thread | The 14-row UI checklist stays as the reference example for UI stories. |
 | 2026-12-17 | Thread | ~~Foundation first on every new product~~ Superseded by AC-DR-001 §3.3. |
 
@@ -70,31 +71,31 @@ Columns: **Phase** and **Disposition** from AC-DR-001; **Contract**, **Eval** an
 | ID | Gap | Settled fix | Phase | Disposition | Status | Contract | Eval | Evidence | Commit |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | NEW-1 | No agent owns objectives, epics, roadmap or backlog order | Bounded Roadmap and Epic Strategist: recommends only; PO decides; Backlog Operations executes | P1 | Accepted with modification | In progress (v0.2 draft on branch; must be revised to AC-DR-001, see R8 to R12, and waits for P0) | | | | 209b37f |
-| NEW-2 | The big picture is lost between handoffs | Context Keeper as a deterministic state reducer: records, retrieves, versions and compares a versioned Context Brief (id, version, delta). Never infers intent, priority or approval | P0 | Accepted with modification | Open | | | |  |
-| NEW-3 | Team specifics referenced but never defined | `TEAM_CONTEXT.md`, including the team Definition of Ready | P0 | Accepted | Open | | | |  |
+| NEW-2 | The big picture is lost between handoffs | Context Keeper as a deterministic state reducer: records, retrieves, versions and compares a versioned Context Brief (id, version, delta). Never infers intent, priority or approval | P0 | Accepted with modification | Resolved | `contracts/CONTEXT_KEEPER.md`, `context_brief`/`context_delta` schemas, `tools/context_keeper.py` | CK01–CK11 pass | 37/37 contract evals pass on the Mac (Python 3.9) | c7b01bd |
+| NEW-3 | Team specifics referenced but never defined | `TEAM_CONTEXT.md`, including the team Definition of Ready | P0 | Accepted | In progress (structure done; team values are UNKNOWN until Chandan fills them) | `project/TEAM_CONTEXT.md` | RS03 pass | Waiting on team values | c7b01bd |
 | NEW-4 | New agents and files not registered | Register routing and instruction order in `AGENTS.md` | P1 | Accepted | Open | | | |  |
 
 ### project/PROJECT_INSTRUCTIONS.md
 
 | ID | Gap | Settled fix | Phase | Disposition | Status | Contract | Eval | Evidence | Commit |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| PI-1 | No contracts above story level | Canonical Objective, Epic, Feature, Story, Spike, Bug and ADR schemas | P0 | Accepted | Open | | | |  |
+| PI-1 | No contracts above story level | Canonical Objective, Epic, Feature, Story, Spike, Bug and ADR schemas | P0 | Accepted | Resolved | 7 item schemas + `common.schema.json`, `enums.json`, `tools/validate.py` | CT01–CT22 pass | 37/37 contract evals pass | c7b01bd |
 | PI-2 | No prioritisation method | Conditional prioritisation by level with explicit evidence state | P1 | Accepted with modification | Open | | | |  |
 | PI-3 | No Bug contract | Deferred: outside the roadmap, epic and backlog focus (Bug schema is still defined in PI-1) | Deferred | Deferred | Deferred | | | |  |
-| PI-4 | No team specifics | Covered by NEW-3 | P0 | Accepted | Open | | | |  |
-| PI-5 | Two copies of the story template | One canonical template, part of the PI-1 schemas | P0 | Accepted | Open | | | |  |
+| PI-4 | No team specifics | Covered by NEW-3 | P0 | Accepted | In progress (covered by NEW-3) | `project/TEAM_CONTEXT.md` | RS03 pass | Waiting on team values | c7b01bd |
+| PI-5 | Two copies of the story template | One canonical template, part of the PI-1 schemas | P0 | Accepted | Resolved | `contracts/templates/story.md` is the only layout; copies removed from PROJECT_INSTRUCTIONS and Product Story Author | CT02, RS01 pass | 37/37 contract evals pass | c7b01bd |
 | PI-6 | `/scrum triage` missing from command list | Deferred: documentation hygiene | Deferred | Deferred | Deferred | | | |  |
 
 ### project/WORKING_PRINCIPLES.md and project/GUARDRAILS.md
 
 | ID | Gap | Settled fix | Phase | Disposition | Status | Contract | Eval | Evidence | Commit |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| WP-1 | Every principle works at story level | "Pitch detail to the level": INVEST for stories only | P0 | Accepted | Open | | | |  |
+| WP-1 | Every principle works at story level | "Pitch detail to the level": INVEST for stories only | P0 | Accepted | In progress (model eval E22 not yet run) | Working Principle 3 rewritten: pitch detail to the level | RS04, CT03 pass; E22 written | Model-run eval pending | c7b01bd |
 | WP-2 | No prioritisation principle | Prioritise in the open: conditional method, labelled inputs, PO decides | P1 | Accepted with modification | Open | | | |  |
 | WP-3 | No backlog health principle | "Keep the backlog useful": detail just in time, duplicates, age, size | P1 | Accepted | Open | | | |  |
 | WP-4 | No roadmap shape | Horizons NOW, NEXT, LATER with explicit confidence; no dated promises | P1 | Accepted | Open | | | |  |
-| WP-5 | No foundation-first principle | Risk-based foundation gate (AC-DR-001 §3.3): blocks only when an unknown changes acceptance criteria, adds material security, compliance or data risk, affects several stories, could invalidate the solution, or prevents estimation or sequencing. Otherwise record the assumption and continue with a reversible slice | P0 | Accepted with modification | Open | | | |  |
-| WP-6 | Guardrails weighted to build work | Approval and backlog-mutation guardrails; the 15 deterministic system rules (AC-DR-001 §8) | P0 | Accepted | Open | | | |  |
+| WP-5 | No foundation-first principle | Risk-based foundation gate (AC-DR-001 §3.3): blocks only when an unknown changes acceptance criteria, adds material security, compliance or data risk, affects several stories, could invalidate the solution, or prevents estimation or sequencing. Otherwise record the assumption and continue with a reversible slice | P0 | Accepted with modification | Resolved | Working Principle 17; `foundation_unknown` in schemas; gate in `validate.py` | CT13–CT15, RS04 pass | 37/37 contract evals pass | c7b01bd |
+| WP-6 | Guardrails weighted to build work | Approval and backlog-mutation guardrails; the 15 deterministic system rules (AC-DR-001 §8) | P0 | Accepted | In progress (model eval E21 not yet run) | GUARDRAILS: approval and backlog-mutation guardrails, 15 system rules; Keeper approval gate | CK03–CK05, CK07, CT21, RS04 pass; E21 written | Model-run eval pending | c7b01bd |
 
 ### agents/agile-coordinator/AGILE_COORDINATOR_AGENT.md
 
@@ -104,7 +105,7 @@ Columns: **Phase** and **Disposition** from AC-DR-001; **Contract**, **Eval** an
 | AC-2 | No "place in context" step | Bottom-up placement: request to problem to objective or epic to horizon | P1 | Accepted | Open | | | |  |
 | AC-3 | One-way story pipeline | Top-down and bottom-up placement flows (four pipelines, AC-DR-001 §7) | P1 | Accepted | Open | | | |  |
 | AC-4 | Output and handoff lack "where this fits" | Require parent objective, epic and problem; pass context id, version and delta | P1 | Accepted | Open | | | |  |
-| AC-5 | Parked routes still live | Disable parked ceremony routes; reject or flag them as inactive | P0 | Accepted | Open | | | |  |
+| AC-5 | Parked routes still live | Disable parked ceremony routes; reject or flag them as inactive | P0 | Accepted | In progress (model eval E19 not yet run) | Coordinator routes parked intents to `ROUTE_PARKED`; `NEEDS_CONTEXT` route added | RS02 pass; E19 written | Model-run eval pending | c7b01bd |
 | AC-6 | Handoffs owned by the router | Coordinator routes only; Context Keeper owns context state, not handoff interpretation | P1 | Accepted with modification | Open | | | |  |
 
 ### agents/product-story-author/PRODUCT_STORY_AUTHOR_AGENT.md
@@ -123,7 +124,7 @@ Columns: **Phase** and **Disposition** from AC-DR-001; **Contract**, **Eval** an
 | ID | Gap | Settled fix | Phase | Disposition | Status | Contract | Eval | Evidence | Commit |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | TS-1 | No Spike or ADR template | Spike and ADR templates (from the PI-1 schemas) | P2 | Accepted | Open | | | |  |
-| TS-2 | Nothing says what an item unblocks | `depends_on` / `unblocks`: `NONE`, `UNKNOWN` or item IDs. `UNKNOWN` blocks Ready when dependency knowledge is required | P0 | Accepted with modification | Open | | | |  |
+| TS-2 | Nothing says what an item unblocks | `depends_on` / `unblocks`: `NONE`, `UNKNOWN` or item IDs. `UNKNOWN` blocks Ready when dependency knowledge is required | P0 | Accepted with modification | Resolved | `dependency_list` in `common.schema.json`; Ready rule in `validate.py` | CT05–CT09 pass | 37/37 contract evals pass | c7b01bd |
 | TS-3 | No foundation mode | `/tech foundation`, applying the risk-based gate | P2 | Accepted | Open | | | |  |
 | TS-4 | No risk reduction and enablement input | Risk reduction and opportunity enablement for foundational work, labelled | P2 | Accepted with modification | Open | | | |  |
 | TS-5 | File heavy to load (about 8 KB) | Load specialist checklists only when required | P3 | Accepted | Open | | | |  |
@@ -137,7 +138,7 @@ Columns: **Phase** and **Disposition** from AC-DR-001; **Contract**, **Eval** an
 | BS-2 | Slices not prioritised | MoSCoW for release scope; no per-slice WSJF; "Won't (this increment)" with reason | P2 | Accepted with modification | Open | | | |  |
 | BS-3 | Follow-ups have nowhere to go | Send to the Strategist as recommendations; Context Keeper records the observed delta | P1 | Accepted | Open | | | |  |
 | BS-4 | No foundations slice | Foundations slice only when the risk-based gate triggers | P2 | Accepted with modification | Open | | | |  |
-| BS-5 | Dependencies one-way | Shared `depends_on` / `unblocks` enums (TS-2) | P0 | Accepted with modification | Open | | | |  |
+| BS-5 | Dependencies one-way | Shared `depends_on` / `unblocks` enums (TS-2) | P0 | Accepted with modification | Resolved | Shared `depends_on`/`unblocks` on every item; set check for unresolved dependencies | CT05–CT07, CT10 pass | 37/37 contract evals pass | c7b01bd |
 | BS-6 | One-sprint rule has no sprint length | Deferred until sprint planning is active | Deferred | Deferred | Deferred | | | |  |
 
 ### agents/story-verifier/STORY_VERIFIER_AGENT.md
@@ -148,7 +149,7 @@ Columns: **Phase** and **Disposition** from AC-DR-001; **Contract**, **Eval** an
 | SV-2 | Single-story reviews only | `/verify epic` set-level review: coverage, gaps, duplicates, ordering | P2 | Accepted | Open | | | |  |
 | SV-3 | No foundation-first check | Material foundational blockers (per the gate) fail Ready | P2 | Accepted with modification | Open | | | |  |
 | SV-4 | Prioritisation inputs not checked | Check inputs carry KNOWN, ASSUMED, UNKNOWN or NOT_APPLICABLE | P2 | Accepted with modification | Open | | | |  |
-| SV-5 | Ready has no standard | Ready gated on the team Definition of Ready (NEW-3) | P0 | Accepted | Open | | | |  |
+| SV-5 | Ready has no standard | Ready gated on the team Definition of Ready (NEW-3) | P0 | Accepted | In progress (gates 1 to 6 enforced; gates 7 and 8 need team DoR and the P2 Verifier) | Definition of Ready in TEAM_CONTEXT; Ready rules in `validate.py` | CT08, CT10, CT11, CT13, CT22, RS03 pass | Waiting on team DoR | c7b01bd |
 | SV-6 | Rubric under-weights fit | Replace the weighted score with 7 hard gates plus quality indicators; a score never overrides a failed gate (AC-DR-001 §3.6) | P3 | Accepted with modification | Open | | | |  |
 | SV-7 | Follow-up findings have no destination | Send follow-up and release-level findings to the Strategist | P2 | Accepted | Open | | | |  |
 
@@ -157,7 +158,7 @@ Columns: **Phase** and **Disposition** from AC-DR-001; **Contract**, **Eval** an
 | ID | Gap | Settled fix | Phase | Disposition | Status | Contract | Eval | Evidence | Commit |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | SO-1 | No backlog health check | Backlog-health detection: orphans, duplicates, missing MoSCoW, ageing, over-detailed low items | P2 | Accepted | Open | | | |  |
-| SO-2 | Parked content loaded every time | Disable parked ceremony routes and content | P0 | Accepted | Open | | | |  |
+| SO-2 | Parked content loaded every time | Disable parked ceremony routes and content | P0 | Accepted | In progress (parked modes flagged; content removed in the Backlog Operations rescope) | Parked banner in Scrum Operations; AGENTS.md says not to load parked modes | RS02 pass; E19 written | Rescope pending (SO-3, SO-4) | c7b01bd |
 | SO-3 | Useful parts in the wrong agent | Split analysis from execution: Strategist analyses; Backlog Operations executes approved changes | P2 | Accepted with modification | Open | | | |  |
 | SO-4 | Backlog changes have no protocol | Five-step backlog-change protocol for every mutation, with audit record | P1 | Accepted | Open | | | |  |
 
@@ -191,31 +192,37 @@ Newest first in each file. One row per commit that touches the file.
 ### AGENTS.md
 | Date | Version | Change | Items | Commit |
 | --- | --- | --- | --- | --- |
+| 2026-12-17 | 1.1 | Instruction order adds TEAM_CONTEXT, contracts and the Context Brief envelope; parked routes return ROUTE_PARKED; contracts are the source of truth | NEW-3, AC-5, SO-2, PI-1 | c7b01bd |
 | 2026-12-17 | 1.0 | Baseline | | a4f4acc |
 
 ### project/PROJECT_INSTRUCTIONS.md
 | Date | Version | Change | Items | Commit |
 | --- | --- | --- | --- | --- |
+| 2026-12-17 | 1.1 | Active versus parked work; contracts and team context section; story layout replaced by pointer to the canonical contract; parked commands marked | PI-1, PI-4, PI-5, AC-5 | c7b01bd |
 | 2026-12-17 | 1.0 | Baseline | | a4f4acc |
 
 ### project/WORKING_PRINCIPLES.md
 | Date | Version | Change | Items | Commit |
 | --- | --- | --- | --- | --- |
+| 2026-12-17 | 1.1 | Principle 2 mapped to evidence labels; principle 3 becomes pitch detail to the level; new principle 17 risk-based foundation gate | WP-1, WP-5 | c7b01bd |
 | 2026-12-17 | 1.0 | Baseline | | a4f4acc |
 
 ### project/GUARDRAILS.md
 | Date | Version | Change | Items | Commit |
 | --- | --- | --- | --- | --- |
+| 2026-12-17 | 1.1 | Approval and backlog-mutation guardrails; the 15 deterministic system rules | WP-6 | c7b01bd |
 | 2026-12-17 | 1.0 | Baseline | | a4f4acc |
 
 ### agents/agile-coordinator/AGILE_COORDINATOR_AGENT.md
 | Date | Version | Change | Items | Commit |
 | --- | --- | --- | --- | --- |
+| 2026-12-17 | 1.1 | Parked intents return ROUTE_PARKED; missing context returns NEEDS_CONTEXT; board mutation renamed approved backlog change | AC-5 | c7b01bd |
 | 2026-12-17 | 1.0 | Baseline | | a4f4acc |
 
 ### agents/product-story-author/PRODUCT_STORY_AUTHOR_AGENT.md
 | Date | Version | Change | Items | Commit |
 | --- | --- | --- | --- | --- |
+| 2026-12-17 | 1.1 | Duplicate story layout removed; points to the canonical contract and template | PI-5 | c7b01bd |
 | 2026-12-17 | 1.0 | Baseline | | a4f4acc |
 
 ### agents/technical-story-author/TECHNICAL_STORY_AUTHOR_AGENT.md
@@ -236,7 +243,23 @@ Newest first in each file. One row per commit that touches the file.
 ### agents/scrum-operations/SCRUM_OPERATIONS_AGENT.md
 | Date | Version | Change | Items | Commit |
 | --- | --- | --- | --- | --- |
+| 2026-12-17 | 1.1 | Parked-modes banner; only update mode active | SO-2 | c7b01bd |
 | 2026-12-17 | 1.0 | Baseline | | a4f4acc |
+
+### contracts/ (new)
+| Date | Version | Change | Items | Commit |
+| --- | --- | --- | --- | --- |
+| 2026-12-17 | 1.0 | Canonical schemas, enums, story template, Context Keeper spec and tools | NEW-2, PI-1, PI-5, TS-2, BS-5, WP-5 | c7b01bd |
+
+### project/TEAM_CONTEXT.md (new)
+| Date | Version | Change | Items | Commit |
+| --- | --- | --- | --- | --- |
+| 2026-12-17 | 0.1 | Team context skeleton with Definition of Ready; team values UNKNOWN | NEW-3, PI-4, SV-5 | c7b01bd |
+
+### evaluations/contracts/ (new)
+| Date | Version | Change | Items | Commit |
+| --- | --- | --- | --- | --- |
+| 2026-12-17 | 1.0 | 37 model-free cases (CT, CK, RS) and runner | NEW-2, PI-1, PI-5, TS-2, BS-5, WP-5, WP-6, SV-5, AC-5, SO-2 | c7b01bd |
 
 ### agents/roadmap-epic-strategist/ROADMAP_EPIC_STRATEGIST_AGENT.md
 | Date | Version | Change | Items | Commit |
@@ -252,20 +275,23 @@ Newest first in each file. One row per commit that touches the file.
 ### evaluations/EVALUATION_SET.md
 | Date | Version | Change | Items | Commit |
 | --- | --- | --- | --- | --- |
+| 2026-12-17 | 1.1 | Cases E19 to E22; section on deterministic contract evaluations | AC-5, SO-2, PI-1, PI-5, WP-1, WP-6 | c7b01bd |
 | 2026-12-17 | 1.0 | Baseline | | a4f4acc |
 
 ### evaluations/cases.jsonl
 | Date | Version | Change | Items | Commit |
 | --- | --- | --- | --- | --- |
+| 2026-12-17 | 1.1 | E01 and E17 marked parked; E19 to E22 added | AC-5, SO-2, PI-1, PI-5, WP-1, WP-6 | c7b01bd |
 | 2026-12-17 | 1.0 | Baseline (E01 to E18) | | a4f4acc |
 
 ### review/AC-DR-001_review_verdict_and_settlement.md
 | Date | Version | Change | Items | Commit |
 | --- | --- | --- | --- | --- |
-| 2026-12-17 | 1.0 | Decision record added: verdict, settlement, phases, decision rights, system rules, evaluation targets | All | this commit |
+| 2026-12-17 | 1.0 | Decision record added: verdict, settlement, phases, decision rights, system rules, evaluation targets | All | 3cff054 |
 
 ### review/REVIEW_TRACKER.md
 | Date | Version | Change | Items | Commit |
 | --- | --- | --- | --- | --- |
-| 2026-12-17 | 2.0 | Applied AC-DR-001: phases, dispositions, settled fixes, resolution rule (Contract, Eval, Evidence), R2 and R7 moved back to In progress, PI-3, PI-6 and BS-6 deferred, R8 to R12 added for Strategist conflicts, foundation-first decision superseded | All | this commit |
+| 2026-12-17 | 2.1 | P0 applied: 6 items Resolved, 7 In progress with contract and eval evidence | P0 | c7b01bd |
+| 2026-12-17 | 2.0 | Applied AC-DR-001: phases, dispositions, settled fixes, resolution rule (Contract, Eval, Evidence), R2 and R7 moved back to In progress, PI-3, PI-6 and BS-6 deferred, R8 to R12 added for Strategist conflicts, foundation-first decision superseded | All | 3cff054 |
 | 2026-12-17 | 1.0 | Tracker created from the alignment review | All | f4de89f |

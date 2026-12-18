@@ -1,0 +1,38 @@
+{
+  "$id": "epic.schema.json",
+  "title": "Epic",
+  "description": "A large investment area under one Objective. WSJF only when usable evidence exists (AC-DR-001 3.2).",
+  "type": "object",
+  "allOf": [{"$ref": "common.schema.json#/$defs/base_item"}],
+  "unevaluatedProperties": false,
+  "required": ["objective_id", "outcome", "horizon", "prioritisation", "foundation_unknowns"],
+  "properties": {
+    "id": {"type": "string", "pattern": "^EPIC-[0-9]+$"},
+    "type": {"const": "EPIC"},
+    "objective_id": {"type": "string", "pattern": "^OBJ-[0-9]+$"},
+    "outcome": {"$ref": "common.schema.json#/$defs/labelled"},
+    "horizon": {"$ref": "common.schema.json#/$defs/horizon"},
+    "prioritisation": {
+      "type": "object",
+      "required": ["method", "inputs"],
+      "additionalProperties": false,
+      "properties": {
+        "method": {"enum": ["WSJF", "INSUFFICIENT_EVIDENCE_FOR_WSJF", "NOT_YET_ASSESSED"]},
+        "inputs": {
+          "type": "object",
+          "required": ["business_value", "time_criticality", "risk_reduction_or_enablement", "job_size"],
+          "additionalProperties": false,
+          "properties": {
+            "business_value": {"$ref": "common.schema.json#/$defs/labelled"},
+            "time_criticality": {"$ref": "common.schema.json#/$defs/labelled"},
+            "risk_reduction_or_enablement": {"$ref": "common.schema.json#/$defs/labelled"},
+            "job_size": {"$ref": "common.schema.json#/$defs/labelled"}
+          }
+        },
+        "score": {"type": ["number", "null"]},
+        "confidence": {"enum": ["HIGH", "MEDIUM", "LOW"]}
+      }
+    },
+    "foundation_unknowns": {"type": "array", "items": {"$ref": "common.schema.json#/$defs/foundation_unknown"}}
+  }
+}
