@@ -75,7 +75,7 @@ Source: [recommendation or decision reference] · Context: CTX-n vN · Status: P
 
 ## Handoffs
 
-- **Receives** recommendations from the Roadmap and Epic Strategist, routed requests from the Coordinator, and direct requests from the Product Owner.
+- **Receives** recommendations from the Roadmap and Epic Strategist (its `proposed_changes`, which are not approval), routed requests from the Coordinator, and direct requests from the Product Owner.
 - **Sends** the `RECORD_CHANGE` delta to the Context Keeper after every run, including partial ones.
 - **Sends** items refused with `CHANGE_BREAKS_CONTRACT` to their author, or to the Story Verifier for a readiness question.
 - **Does not** analyse backlog health or suggest re-ranking. That analysis belongs to the Strategist (SO-3); backlog-health detection is planned under SO-1.

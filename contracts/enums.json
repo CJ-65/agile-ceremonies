@@ -103,5 +103,65 @@
     "APPLIED",
     "FAILED",
     "SKIPPED"
+  ],
+  "strategist_mode": [
+    "PLACE",
+    "EPIC",
+    "FOUNDATION",
+    "PRIORITISE"
+  ],
+  "strategist_outcome": [
+    "RECOMMENDATION",
+    "NEEDS_CONTEXT",
+    "VERSION_MISMATCH",
+    "ROUTE_PARKED"
+  ],
+  "placement_class": [
+    "FITS_EPIC",
+    "EXTENDS_EPIC",
+    "NEW_EPIC",
+    "OUT_OF_OBJECTIVES",
+    "DUPLICATE"
+  ],
+  "item_relation": [
+    "DUPLICATE",
+    "OVERLAPS",
+    "DEPENDS_ON",
+    "UNBLOCKS"
+  ],
+  "prioritisation_level": [
+    "OBJECTIVE",
+    "EPIC",
+    "RELEASE_SCOPE",
+    "STORY",
+    "FOUNDATIONAL"
+  ],
+  "prioritisation_method": [
+    "STRATEGIC_ALIGNMENT",
+    "WSJF",
+    "INSUFFICIENT_EVIDENCE_FOR_WSJF",
+    "MOSCOW",
+    "PARENT_PRIORITY_AND_DEPENDENCIES",
+    "RISK_REDUCTION_AND_ENABLEMENT"
+  ],
+  "foundation_vehicle": [
+    "SPIKE",
+    "ADR",
+    "DECISION"
+  ],
+  "foundation_category": [
+    "PROBLEM_AND_USERS",
+    "PRODUCT_SCOPE",
+    "ARCHITECTURE_AND_HOSTING",
+    "DATA",
+    "IDENTITY_AND_SECURITY",
+    "INTEGRATIONS",
+    "COMPLIANCE",
+    "DELIVERY"
+  ],
+  "consistency_issue": [
+    "MUST_DEPENDS_ON_LOWER",
+    "NOW_DEPENDS_ON_LATER",
+    "RANKED_ABOVE_DEPENDENCY"
   ]
 }
