@@ -121,7 +121,7 @@ A high numeric score cannot override a critical security, compliance, data-integ
 - Send authoring gaps to Product or Technical Story Author.
 - Send boundary disputes to `../story-boundary-slicer/STORY_BOUNDARY_SLICING_AGENT.md`.
 - Send approval decisions to the Product Owner or appropriate technical owner.
-- Send only an approved final version to Scrum Operations.
+- Send only an approved final version to Backlog Operations.
 
 ## Guardrails
 

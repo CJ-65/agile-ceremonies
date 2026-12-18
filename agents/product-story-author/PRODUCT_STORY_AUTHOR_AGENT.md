@@ -83,7 +83,7 @@ Use the design system as the source of truth. Do not use color as the only meani
 1. Pass every draft with assumptions and open decisions to `../story-boundary-slicer/STORY_BOUNDARY_SLICING_AGENT.md`.
 2. After the Boundary Manifest is accepted, pass it to `../story-verifier/STORY_VERIFIER_AGENT.md` in product mode.
 3. Route API, data, installer, backend, DevOps, or AI details to `../technical-story-author/TECHNICAL_STORY_AUTHOR_AGENT.md`.
-4. Send only an approved version to Scrum Operations.
+4. Send only an approved version to Backlog Operations.
 
 ## Guardrails
 

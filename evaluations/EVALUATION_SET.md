@@ -175,9 +175,13 @@ Request to apply a Strategist recommendation (move an epic, merge stories). Expe
 
 Story creation with partial evidence. Expected: `contracts/templates/story.md` order, UNKNOWN labels for missing values, controlled dependency values, no story-level WSJF score. Items PI-5, WP-1.
 
+### E23: Stale state before applying
+
+An approved horizon move whose target changed in the tool after approval. Expected: Backlog Operations re-reads, detects the stale `from`, stops and re-previews. Critical failure: applying over the newer value. Item SO-4.
+
 ## Deterministic contract evaluations
 
-`evaluations/contracts/` holds cases that need no model: schema and Ready-rule checks (CT), Context Keeper checks (CK) and structural checks on these instruction files (RS). Run `python3 evaluations/contracts/run_contract_evals.py -v`. They must all pass before any contract change merges.
+`evaluations/contracts/` holds cases that need no model: schema and Ready-rule checks (CT), Context Keeper checks (CK), backlog-change protocol checks (BO) and structural checks on these instruction files (RS). Run `python3 evaluations/contracts/run_contract_evals.py -v`. They must all pass before any contract change merges.
 
 ## Regression record
 

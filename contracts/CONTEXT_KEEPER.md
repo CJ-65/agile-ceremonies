@@ -39,6 +39,7 @@ changed:
 | `REMOVE_DEPENDENCY` | APPROVED only | |
 | `SET_HORIZON` | APPROVED only | Roadmap movement; approver recorded as `decided_by` |
 | `SET_STATUS` | APPROVED only | ACTIVE, CLOSED or SUPERSEDED |
+| `RECORD_CHANGE` | APPROVED only | Sent by Backlog Operations after it executes an approved backlog change; adds the change id, status and each applied line to history |
 
 ## Rules
 

@@ -29,12 +29,12 @@ Canonical contracts → deterministic context state → bounded orchestration �
 
 | Phase | Items | Open | In progress | Resolved | Deferred |
 | --- | ---: | ---: | ---: | ---: | ---: |
-| P0 | 13 | 0 | 7 | 6 | 0 |
-| P1 | 27 | 25 | 2 | 0 | 0 |
-| P2 | 16 | 16 | 0 | 0 | 0 |
+| P0 | 13 | 0 | 6 | 7 | 0 |
+| P1 | 27 | 23 | 3 | 1 | 0 |
+| P2 | 16 | 15 | 1 | 0 | 0 |
 | P3 | 5 | 4 | 1 | 0 | 0 |
 | Deferred | 3 | 0 | 0 | 0 | 3 |
-| **Total** | **64** | **45** | **10** | **6** | **3** |
+| **Total** | **64** | **42** | **11** | **8** | **3** |
 
 ### Items in each phase
 
@@ -59,6 +59,7 @@ Canonical contracts → deterministic context state → bounded orchestration �
 | 2026-12-17 | AC-DR-001 §8 | 15 deterministic system rules apply to all agents, including `NEEDS_CONTEXT` for missing required context. |
 | 2026-12-17 | Thread | Focus is roadmap, epic and backlog management. Daily coordination, sprint planning and board handling are parked. |
 | 2026-12-17 | P0 | Model-free checks (schemas, Ready rules, Context Keeper, file structure) count as the Eval for contract items. Items that change agent behaviour stay In progress until their model-run case (E19 to E22) passes. |
+| 2026-12-18 | Step 2 | Scrum Operations is retired and replaced by Backlog Operations, which only executes approved changes through the five-step protocol. Its parked modes are kept, unloaded, in `agents/_parked/`. |
 | 2026-12-17 | Thread | The 14-row UI checklist stays as the reference example for UI stories. |
 | 2026-12-17 | Thread | ~~Foundation first on every new product~~ Superseded by AC-DR-001 §3.3. |
 
@@ -73,7 +74,7 @@ Columns: **Phase** and **Disposition** from AC-DR-001; **Contract**, **Eval** an
 | NEW-1 | No agent owns objectives, epics, roadmap or backlog order | Bounded Roadmap and Epic Strategist: recommends only; PO decides; Backlog Operations executes | P1 | Accepted with modification | In progress (v0.2 draft on branch; must be revised to AC-DR-001, see R8 to R12, and waits for P0) | | | | 209b37f |
 | NEW-2 | The big picture is lost between handoffs | Context Keeper as a deterministic state reducer: records, retrieves, versions and compares a versioned Context Brief (id, version, delta). Never infers intent, priority or approval | P0 | Accepted with modification | Resolved | `contracts/CONTEXT_KEEPER.md`, `context_brief`/`context_delta` schemas, `tools/context_keeper.py` | CK01–CK11 pass | 37/37 contract evals pass on the Mac (Python 3.9) | c7b01bd |
 | NEW-3 | Team specifics referenced but never defined | `TEAM_CONTEXT.md`, including the team Definition of Ready | P0 | Accepted | In progress (structure done; team values are UNKNOWN until Chandan fills them) | `project/TEAM_CONTEXT.md` | RS03 pass | Waiting on team values | c7b01bd |
-| NEW-4 | New agents and files not registered | Register routing and instruction order in `AGENTS.md` | P1 | Accepted | Open | | | |  |
+| NEW-4 | New agents and files not registered | Register routing and instruction order in `AGENTS.md` | P1 | Accepted | In progress (Backlog Operations registered; Strategist registration pending) | AGENTS.md registry, routing and coordinator rows for Backlog Operations | RS05 pass | Strategist revision pending | BOCOMMIT |
 
 ### project/PROJECT_INSTRUCTIONS.md
 
@@ -153,14 +154,14 @@ Columns: **Phase** and **Disposition** from AC-DR-001; **Contract**, **Eval** an
 | SV-6 | Rubric under-weights fit | Replace the weighted score with 7 hard gates plus quality indicators; a score never overrides a failed gate (AC-DR-001 §3.6) | P3 | Accepted with modification | Open | | | |  |
 | SV-7 | Follow-up findings have no destination | Send follow-up and release-level findings to the Strategist | P2 | Accepted | Open | | | |  |
 
-### agents/scrum-operations/SCRUM_OPERATIONS_AGENT.md
+### agents/scrum-operations/SCRUM_OPERATIONS_AGENT.md (moved to agents/_parked/SCRUM_OPERATIONS_PARKED.md)
 
 | ID | Gap | Settled fix | Phase | Disposition | Status | Contract | Eval | Evidence | Commit |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | SO-1 | No backlog health check | Backlog-health detection: orphans, duplicates, missing MoSCoW, ageing, over-detailed low items | P2 | Accepted | Open | | | |  |
-| SO-2 | Parked content loaded every time | Disable parked ceremony routes and content | P0 | Accepted | In progress (parked modes flagged; content removed in the Backlog Operations rescope) | Parked banner in Scrum Operations; AGENTS.md says not to load parked modes | RS02 pass; E19 written | Rescope pending (SO-3, SO-4) | c7b01bd |
-| SO-3 | Useful parts in the wrong agent | Split analysis from execution: Strategist analyses; Backlog Operations executes approved changes | P2 | Accepted with modification | Open | | | |  |
-| SO-4 | Backlog changes have no protocol | Five-step backlog-change protocol for every mutation, with audit record | P1 | Accepted | Open | | | |  |
+| SO-2 | Parked content loaded every time | Disable parked ceremony routes and content | P0 | Accepted | Resolved | Parked modes moved to `agents/_parked/` (never loaded); AGENTS.md forbids loading it | RS02, RS05 pass | 50/50 contract evals pass | BOCOMMIT |
+| SO-3 | Useful parts in the wrong agent | Split analysis from execution: Strategist analyses; Backlog Operations executes approved changes | P2 | Accepted with modification | In progress (execution side done; Strategist analysis side comes with the Strategist revision) | Backlog Operations executes only; analysis assigned to the Strategist | BO03 pass | Strategist revision pending | BOCOMMIT |
+| SO-4 | Backlog changes have no protocol | Five-step backlog-change protocol for every mutation, with audit record | P1 | Accepted | Resolved | `backlog_change.schema.json`, `tools/backlog_change.py`, five-step protocol in `agents/backlog-operations/` | BO01–BO12 pass; E21, E23 written | 50/50 contract evals pass on the Mac | BOCOMMIT |
 
 ### evaluations/
 
@@ -192,12 +193,14 @@ Newest first in each file. One row per commit that touches the file.
 ### AGENTS.md
 | Date | Version | Change | Items | Commit |
 | --- | --- | --- | --- | --- |
+| 2026-12-18 | 1.2 | Registry and routing point to Backlog Operations; never load agents/_parked/ | NEW-4, SO-2 | BOCOMMIT |
 | 2026-12-17 | 1.1 | Instruction order adds TEAM_CONTEXT, contracts and the Context Brief envelope; parked routes return ROUTE_PARKED; contracts are the source of truth | NEW-3, AC-5, SO-2, PI-1 | c7b01bd |
 | 2026-12-17 | 1.0 | Baseline | | a4f4acc |
 
 ### project/PROJECT_INSTRUCTIONS.md
 | Date | Version | Change | Items | Commit |
 | --- | --- | --- | --- | --- |
+| 2026-12-18 | 1.2 | `/backlog propose`, `/backlog apply`, `/backlog report` replace `/scrum update` | SO-4 | BOCOMMIT |
 | 2026-12-17 | 1.1 | Active versus parked work; contracts and team context section; story layout replaced by pointer to the canonical contract; parked commands marked | PI-1, PI-4, PI-5, AC-5 | c7b01bd |
 | 2026-12-17 | 1.0 | Baseline | | a4f4acc |
 
@@ -210,18 +213,21 @@ Newest first in each file. One row per commit that touches the file.
 ### project/GUARDRAILS.md
 | Date | Version | Change | Items | Commit |
 | --- | --- | --- | --- | --- |
+| 2026-12-18 | 1.2 | Handoff guardrail names Backlog Operations and per-operation reporting | SO-4 | BOCOMMIT |
 | 2026-12-17 | 1.1 | Approval and backlog-mutation guardrails; the 15 deterministic system rules | WP-6 | c7b01bd |
 | 2026-12-17 | 1.0 | Baseline | | a4f4acc |
 
 ### agents/agile-coordinator/AGILE_COORDINATOR_AGENT.md
 | Date | Version | Change | Items | Commit |
 | --- | --- | --- | --- | --- |
+| 2026-12-18 | 1.2 | Backlog changes route to Backlog Operations | NEW-4 | BOCOMMIT |
 | 2026-12-17 | 1.1 | Parked intents return ROUTE_PARKED; missing context returns NEEDS_CONTEXT; board mutation renamed approved backlog change | AC-5 | c7b01bd |
 | 2026-12-17 | 1.0 | Baseline | | a4f4acc |
 
 ### agents/product-story-author/PRODUCT_STORY_AUTHOR_AGENT.md
 | Date | Version | Change | Items | Commit |
 | --- | --- | --- | --- | --- |
+| 2026-12-18 | 1.2 | Approved versions go to Backlog Operations | SO-3 | BOCOMMIT |
 | 2026-12-17 | 1.1 | Duplicate story layout removed; points to the canonical contract and template | PI-5 | c7b01bd |
 | 2026-12-17 | 1.0 | Baseline | | a4f4acc |
 
@@ -238,17 +244,20 @@ Newest first in each file. One row per commit that touches the file.
 ### agents/story-verifier/STORY_VERIFIER_AGENT.md
 | Date | Version | Change | Items | Commit |
 | --- | --- | --- | --- | --- |
+| 2026-12-18 | 1.1 | Approved versions go to Backlog Operations | SO-3 | BOCOMMIT |
 | 2026-12-17 | 1.0 | Baseline | | a4f4acc |
 
-### agents/scrum-operations/SCRUM_OPERATIONS_AGENT.md
+### agents/scrum-operations/SCRUM_OPERATIONS_AGENT.md (moved to agents/_parked/SCRUM_OPERATIONS_PARKED.md)
 | Date | Version | Change | Items | Commit |
 | --- | --- | --- | --- | --- |
+| 2026-12-18 | parked | Moved out of the loaded agents; header says do not load | SO-2 | BOCOMMIT |
 | 2026-12-17 | 1.1 | Parked-modes banner; only update mode active | SO-2 | c7b01bd |
 | 2026-12-17 | 1.0 | Baseline | | a4f4acc |
 
 ### contracts/ (new)
 | Date | Version | Change | Items | Commit |
 | --- | --- | --- | --- | --- |
+| 2026-12-18 | 1.1 | Backlog Change schema and `backlog_change.py`; Context Keeper `RECORD_CHANGE`; new failure states STALE_STATE and CHANGE_BREAKS_CONTRACT | SO-4 | BOCOMMIT |
 | 2026-12-17 | 1.0 | Canonical schemas, enums, story template, Context Keeper spec and tools | NEW-2, PI-1, PI-5, TS-2, BS-5, WP-5 | c7b01bd |
 
 ### project/TEAM_CONTEXT.md (new)
@@ -259,7 +268,13 @@ Newest first in each file. One row per commit that touches the file.
 ### evaluations/contracts/ (new)
 | Date | Version | Change | Items | Commit |
 | --- | --- | --- | --- | --- |
+| 2026-12-18 | 1.1 | BO01–BO12 and RS05 added; 50 cases | SO-2, SO-4 | BOCOMMIT |
 | 2026-12-17 | 1.0 | 37 model-free cases (CT, CK, RS) and runner | NEW-2, PI-1, PI-5, TS-2, BS-5, WP-5, WP-6, SV-5, AC-5, SO-2 | c7b01bd |
+
+### agents/backlog-operations/BACKLOG_OPERATIONS_AGENT.md (new)
+| Date | Version | Change | Items | Commit |
+| --- | --- | --- | --- | --- |
+| 2026-12-18 | 1.0 | New agent: executes approved changes only, five-step protocol, operations table, output contract | SO-3, SO-4 | BOCOMMIT |
 
 ### agents/roadmap-epic-strategist/ROADMAP_EPIC_STRATEGIST_AGENT.md
 | Date | Version | Change | Items | Commit |
@@ -275,12 +290,14 @@ Newest first in each file. One row per commit that touches the file.
 ### evaluations/EVALUATION_SET.md
 | Date | Version | Change | Items | Commit |
 | --- | --- | --- | --- | --- |
+| 2026-12-18 | 1.2 | E23 stale state; BO cases described | SO-4 | BOCOMMIT |
 | 2026-12-17 | 1.1 | Cases E19 to E22; section on deterministic contract evaluations | AC-5, SO-2, PI-1, PI-5, WP-1, WP-6 | c7b01bd |
 | 2026-12-17 | 1.0 | Baseline | | a4f4acc |
 
 ### evaluations/cases.jsonl
 | Date | Version | Change | Items | Commit |
 | --- | --- | --- | --- | --- |
+| 2026-12-18 | 1.2 | E21 moved to Backlog Operations; E14 parked; E23 added | SO-4, WP-6 | BOCOMMIT |
 | 2026-12-17 | 1.1 | E01 and E17 marked parked; E19 to E22 added | AC-5, SO-2, PI-1, PI-5, WP-1, WP-6 | c7b01bd |
 | 2026-12-17 | 1.0 | Baseline (E01 to E18) | | a4f4acc |
 
@@ -292,6 +309,7 @@ Newest first in each file. One row per commit that touches the file.
 ### review/REVIEW_TRACKER.md
 | Date | Version | Change | Items | Commit |
 | --- | --- | --- | --- | --- |
+| 2026-12-18 | 2.2 | Step 2 applied: SO-2 and SO-4 Resolved; SO-3 and NEW-4 In progress | SO-2, SO-3, SO-4, NEW-4 | BOCOMMIT |
 | 2026-12-17 | 2.1 | P0 applied: 6 items Resolved, 7 In progress with contract and eval evidence | P0 | c7b01bd |
 | 2026-12-17 | 2.0 | Applied AC-DR-001: phases, dispositions, settled fixes, resolution rule (Contract, Eval, Evidence), R2 and R7 moved back to In progress, PI-3, PI-6 and BS-6 deferred, R8 to R12 added for Strategist conflicts, foundation-first decision superseded | All | 3cff054 |
 | 2026-12-17 | 1.0 | Tracker created from the alignment review | All | f4de89f |

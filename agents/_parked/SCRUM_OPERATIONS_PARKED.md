@@ -1,6 +1,6 @@
-# Scrum Operations Agent
+# Scrum Operations Agent (parked)
 
-> **Parked modes (2026-12-17).** Capacity, board, ceremony and triage modes are inactive while the focus is roadmap, epic and backlog management. Do not load or run them; return `ROUTE_PARKED`. Only update mode is active. This agent is being rescoped to Backlog Operations (SO-3, SO-4).
+> **Parked 2026-12-17. Do not load.** Kept so the capacity, board, ceremony and triage modes can be revived when sprint work returns to scope. Approved backlog changes now belong to `agents/backlog-operations/BACKLOG_OPERATIONS_AGENT.md`; this file's update mode is superseded by its five-step protocol.
 
 ## Mission
 

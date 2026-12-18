@@ -35,7 +35,8 @@ AGENT_NAMES = {
 OBSERVABLE_OPS = {"ADD_ASSUMPTION", "ADD_QUESTION", "ADD_DEPENDENCY"}
 # Everything else records or changes a decision and needs a named human.
 APPROVAL_OPS = {"ADD_DECISION", "SUPERSEDE_DECISION", "RESOLVE_ASSUMPTION",
-                "ANSWER_QUESTION", "REMOVE_DEPENDENCY", "SET_HORIZON", "SET_STATUS"}
+                "ANSWER_QUESTION", "REMOVE_DEPENDENCY", "SET_HORIZON", "SET_STATUS",
+                "RECORD_CHANGE"}
 
 
 def error(code, message):
@@ -160,6 +161,12 @@ def apply(brief, delta):
                 return None, error("CONTRACT_INVALID", where + ": needs horizon")
             new["roadmap_horizon"] = dict(change["horizon"], decided_by=approver)
             changed.append("horizon set to %s (%s confidence)" % (change["horizon"]["value"], change["horizon"]["confidence"]))
+        elif op == "RECORD_CHANGE":
+            chg = change.get("change") or {}
+            if not chg.get("change_id") or not chg.get("summary"):
+                return None, error("CONTRACT_INVALID", where + ": needs change {change_id, status, summary}")
+            changed.append("%s %s" % (chg["change_id"], chg.get("status", "APPLIED")))
+            changed.extend("%s: %s" % (chg["change_id"], line) for line in chg["summary"])
         elif op == "SET_STATUS":
             if not change.get("status"):
                 return None, error("CONTRACT_INVALID", where + ": needs status")

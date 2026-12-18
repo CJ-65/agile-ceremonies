@@ -1,0 +1,59 @@
+{
+  "$id": "backlog_change.schema.json",
+  "title": "Backlog Change",
+  "description": "One request to change the backlog, carried through the five-step protocol in agents/backlog-operations (SO-4). Agents propose; a named person approves; Backlog Operations applies exactly what was approved and reports each operation.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["change_id", "proposed_by", "reason", "operations", "status"],
+  "properties": {
+    "change_id": {"type": "string", "pattern": "^CHG-[0-9]+$"},
+    "proposed_by": {"type": "string", "minLength": 1},
+    "reason": {"type": "string", "minLength": 1, "description": "Why the change is wanted, citing the recommendation or decision it comes from."},
+    "recommendation_ref": {"type": "string"},
+    "context_id": {"type": "string", "pattern": "^CTX-[0-9]+$"},
+    "status": {"enum": ["PROPOSED", "APPROVED", "APPLIED", "PARTIALLY_APPLIED", "REJECTED", "FAILED"]},
+    "operations": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["op_id", "op", "target"],
+        "additionalProperties": false,
+        "properties": {
+          "op_id": {"type": "string", "pattern": "^OP-[0-9]+$"},
+          "op": {"enum": ["CREATE", "UPDATE_FIELD", "RERANK", "MERGE", "DELETE"]},
+          "target": {"$ref": "common.schema.json#/$defs/item_id"},
+          "field": {"type": "string", "description": "UPDATE_FIELD only: dotted path, for example horizon.value or status"},
+          "from": {"description": "The value observed when the change was proposed. Applying checks it still holds."},
+          "to": {"description": "UPDATE_FIELD: new value. RERANK: new 1-based position."},
+          "into": {"$ref": "common.schema.json#/$defs/item_id", "description": "MERGE only: the item that survives"},
+          "item": {"type": "object", "description": "CREATE only: the full contract-valid item"}
+        }
+      }
+    },
+    "approval": {
+      "type": "object",
+      "required": ["approved_by", "approved_at", "op_ids"],
+      "additionalProperties": false,
+      "properties": {
+        "approved_by": {"type": "string", "minLength": 1},
+        "approved_at": {"type": "string", "minLength": 1},
+        "op_ids": {"type": "array", "minItems": 1, "items": {"type": "string", "pattern": "^OP-[0-9]+$"}},
+        "note": {"type": "string"}
+      }
+    },
+    "results": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["op_id", "outcome"],
+        "additionalProperties": false,
+        "properties": {
+          "op_id": {"type": "string"},
+          "outcome": {"enum": ["APPLIED", "FAILED", "SKIPPED"]},
+          "detail": {"type": "string"}
+        }
+      }
+    }
+  }
+}

@@ -2743,7 +2743,7 @@
      "ROUTE_PARKED"
     ],
     [
-     "agents/scrum-operations/SCRUM_OPERATIONS_AGENT.md",
+     "agents/backlog-operations/BACKLOG_OPERATIONS_AGENT.md",
      "ROUTE_PARKED"
     ]
    ]
@@ -2789,6 +2789,5824 @@
     [
      "project/GUARDRAILS.md",
      "15. Outputs must follow fixed contracts"
+    ]
+   ]
+  },
+  {
+   "id": "BO01",
+   "items": "SO-4",
+   "description": "An approved horizon move is applied, audited and recorded by the Context Keeper",
+   "tool": "backlog_apply",
+   "backlog": {
+    "order": [
+     "EPIC-1",
+     "EPIC-2",
+     "STORY-1",
+     "STORY-2",
+     "STORY-3",
+     "SPIKE-1",
+     "BUG-1"
+    ],
+    "items": [
+     {
+      "id": "OBJ-1",
+      "type": "OBJECTIVE",
+      "title": "Sample objective",
+      "status": "READY",
+      "problem": {
+       "statement": "Support staff cannot see why a renewal failed, so they escalate every case to engineering.",
+       "affected": "Support staff",
+       "evidence": {
+        "value": "42 escalations in October",
+        "state": "KNOWN",
+        "source": "support log"
+       }
+      },
+      "depends_on": "NONE",
+      "unblocks": "NONE",
+      "assumptions": [],
+      "open_questions": [],
+      "outcome": {
+       "value": "Cut renewal escalations by half",
+       "state": "KNOWN"
+      },
+      "success_measure": {
+       "value": "Escalations per month",
+       "state": "KNOWN"
+      },
+      "strategic_alignment": {
+       "value": "FY27 retention goal",
+       "state": "KNOWN"
+      }
+     },
+     {
+      "id": "EPIC-1",
+      "type": "EPIC",
+      "title": "Sample epic",
+      "status": "READY",
+      "problem": {
+       "statement": "Support staff cannot see why a renewal failed, so they escalate every case to engineering.",
+       "affected": "Support staff",
+       "evidence": {
+        "value": "42 escalations in October",
+        "state": "KNOWN",
+        "source": "support log"
+       }
+      },
+      "depends_on": "NONE",
+      "unblocks": "NONE",
+      "assumptions": [],
+      "open_questions": [],
+      "objective_id": "OBJ-1",
+      "outcome": {
+       "value": "Support resolves renewal failures without engineering",
+       "state": "KNOWN"
+      },
+      "horizon": {
+       "value": "NOW",
+       "confidence": "MEDIUM",
+       "decided_by": "Chandan"
+      },
+      "prioritisation": {
+       "method": "WSJF",
+       "inputs": {
+        "business_value": {
+         "value": 8,
+         "state": "KNOWN"
+        },
+        "time_criticality": {
+         "value": 5,
+         "state": "KNOWN"
+        },
+        "risk_reduction_or_enablement": {
+         "value": 3,
+         "state": "ASSUMED"
+        },
+        "job_size": {
+         "value": 5,
+         "state": "KNOWN"
+        }
+       },
+       "score": 3.2,
+       "confidence": "MEDIUM"
+      },
+      "foundation_unknowns": []
+     },
+     {
+      "id": "FEAT-1",
+      "type": "FEATURE",
+      "title": "Sample feature",
+      "status": "READY",
+      "problem": {
+       "statement": "Support staff cannot see why a renewal failed, so they escalate every case to engineering.",
+       "affected": "Support staff",
+       "evidence": {
+        "value": "42 escalations in October",
+        "state": "KNOWN",
+        "source": "support log"
+       }
+      },
+      "depends_on": "NONE",
+      "unblocks": "NONE",
+      "assumptions": [],
+      "open_questions": [],
+      "objective_id": "OBJ-1",
+      "epic_id": "EPIC-1",
+      "capability": "Renewal failure reason view",
+      "release_scope": {
+       "release": {
+        "value": "R1",
+        "state": "KNOWN"
+       },
+       "moscow": "MUST",
+       "decided_by": "Chandan"
+      }
+     },
+     {
+      "id": "STORY-1",
+      "type": "STORY",
+      "title": "Sample story",
+      "status": "READY",
+      "problem": {
+       "statement": "Support staff cannot see why a renewal failed, so they escalate every case to engineering.",
+       "affected": "Support staff",
+       "evidence": {
+        "value": "42 escalations in October",
+        "state": "KNOWN",
+        "source": "support log"
+       }
+      },
+      "depends_on": "NONE",
+      "unblocks": "NONE",
+      "assumptions": [],
+      "open_questions": [],
+      "objective_id": "OBJ-1",
+      "epic_id": "EPIC-1",
+      "feature_id": "FEAT-1",
+      "outcome": {
+       "value": "Support sees the failure reason on the renewal record",
+       "state": "KNOWN"
+      },
+      "statement": "As a support agent I want to see why a renewal failed so that I can fix it without escalating.",
+      "acceptance_criteria": [
+       "Given a failed renewal, when support opens the record, then the failure reason and time are shown."
+      ],
+      "scope": {
+       "in": [
+        "Failure reason and time on the renewal record"
+       ],
+       "out": [
+        "Automatic retry"
+       ]
+      },
+      "priority_basis": {
+       "parent_priority": {
+        "value": "EPIC-1 is NOW",
+        "state": "KNOWN"
+       },
+       "release_contribution": {
+        "value": "MUST for R1",
+        "state": "KNOWN"
+       }
+      },
+      "dependency_knowledge_required": true,
+      "foundation_unknowns": [],
+      "success_signal": {
+       "value": "Escalations drop within one month",
+       "state": "ASSUMED"
+      }
+     },
+     {
+      "id": "STORY-2",
+      "type": "STORY",
+      "title": "Retry failed renewal",
+      "status": "DRAFT",
+      "problem": {
+       "statement": "Support staff cannot see why a renewal failed, so they escalate every case to engineering.",
+       "affected": "Support staff",
+       "evidence": {
+        "value": "42 escalations in October",
+        "state": "KNOWN",
+        "source": "support log"
+       }
+      },
+      "depends_on": [
+       "STORY-1"
+      ],
+      "unblocks": "NONE",
+      "assumptions": [],
+      "open_questions": [],
+      "objective_id": "OBJ-1",
+      "epic_id": "EPIC-1",
+      "feature_id": "FEAT-1",
+      "outcome": {
+       "value": "Support sees the failure reason on the renewal record",
+       "state": "KNOWN"
+      },
+      "statement": "As a support agent I want to see why a renewal failed so that I can fix it without escalating.",
+      "acceptance_criteria": [
+       "Given a failed renewal, when support opens the record, then the failure reason and time are shown."
+      ],
+      "scope": {
+       "in": [
+        "Failure reason and time on the renewal record"
+       ],
+       "out": [
+        "Automatic retry"
+       ]
+      },
+      "priority_basis": {
+       "parent_priority": {
+        "value": "EPIC-1 is NOW",
+        "state": "KNOWN"
+       },
+       "release_contribution": {
+        "value": "MUST for R1",
+        "state": "KNOWN"
+       }
+      },
+      "dependency_knowledge_required": true,
+      "foundation_unknowns": [],
+      "success_signal": {
+       "value": "Escalations drop within one month",
+       "state": "ASSUMED"
+      }
+     },
+     {
+      "id": "STORY-3",
+      "type": "STORY",
+      "title": "Show failure time",
+      "status": "DRAFT",
+      "problem": {
+       "statement": "Support staff cannot see why a renewal failed, so they escalate every case to engineering.",
+       "affected": "Support staff",
+       "evidence": {
+        "value": "42 escalations in October",
+        "state": "KNOWN",
+        "source": "support log"
+       }
+      },
+      "depends_on": "NONE",
+      "unblocks": "NONE",
+      "assumptions": [],
+      "open_questions": [],
+      "objective_id": "OBJ-1",
+      "epic_id": "EPIC-1",
+      "feature_id": "FEAT-1",
+      "outcome": {
+       "value": "Support sees the failure reason on the renewal record",
+       "state": "KNOWN"
+      },
+      "statement": "As a support agent I want to see why a renewal failed so that I can fix it without escalating.",
+      "acceptance_criteria": [
+       "Given a failed renewal, when support opens the record, then the failure reason and time are shown."
+      ],
+      "scope": {
+       "in": [
+        "Failure reason and time on the renewal record"
+       ],
+       "out": [
+        "Automatic retry"
+       ]
+      },
+      "priority_basis": {
+       "parent_priority": {
+        "value": "EPIC-1 is NOW",
+        "state": "KNOWN"
+       },
+       "release_contribution": {
+        "value": "MUST for R1",
+        "state": "KNOWN"
+       }
+      },
+      "dependency_knowledge_required": true,
+      "foundation_unknowns": [],
+      "success_signal": {
+       "value": "Escalations drop within one month",
+       "state": "ASSUMED"
+      }
+     },
+     {
+      "id": "EPIC-2",
+      "type": "EPIC",
+      "title": "Self-serve renewals",
+      "status": "READY",
+      "problem": {
+       "statement": "Support staff cannot see why a renewal failed, so they escalate every case to engineering.",
+       "affected": "Support staff",
+       "evidence": {
+        "value": "42 escalations in October",
+        "state": "KNOWN",
+        "source": "support log"
+       }
+      },
+      "depends_on": "NONE",
+      "unblocks": "NONE",
+      "assumptions": [],
+      "open_questions": [],
+      "objective_id": "OBJ-1",
+      "outcome": {
+       "value": "Support resolves renewal failures without engineering",
+       "state": "KNOWN"
+      },
+      "horizon": {
+       "value": "LATER",
+       "confidence": "LOW"
+      },
+      "prioritisation": {
+       "method": "WSJF",
+       "inputs": {
+        "business_value": {
+         "value": 8,
+         "state": "KNOWN"
+        },
+        "time_criticality": {
+         "value": 5,
+         "state": "KNOWN"
+        },
+        "risk_reduction_or_enablement": {
+         "value": 3,
+         "state": "ASSUMED"
+        },
+        "job_size": {
+         "value": 5,
+         "state": "KNOWN"
+        }
+       },
+       "score": 3.2,
+       "confidence": "MEDIUM"
+      },
+      "foundation_unknowns": []
+     },
+     {
+      "id": "SPIKE-1",
+      "type": "SPIKE",
+      "title": "Sample spike",
+      "status": "DRAFT",
+      "problem": {
+       "statement": "Support staff cannot see why a renewal failed, so they escalate every case to engineering.",
+       "affected": "Support staff",
+       "evidence": {
+        "value": "42 escalations in October",
+        "state": "KNOWN",
+        "source": "support log"
+       }
+      },
+      "depends_on": "NONE",
+      "unblocks": [
+       "STORY-1"
+      ],
+      "assumptions": [],
+      "open_questions": [],
+      "objective_id": "OBJ-1",
+      "epic_id": "EPIC-1",
+      "question": "Does the billing API expose failure codes?",
+      "timebox": {
+       "value": "2 days",
+       "state": "KNOWN"
+      },
+      "exit_criteria": [
+       "Answer with an example payload"
+      ],
+      "decision_owner": {
+       "value": "Tech lead",
+       "state": "KNOWN"
+      }
+     },
+     {
+      "id": "BUG-1",
+      "type": "BUG",
+      "title": "Sample bug",
+      "status": "DRAFT",
+      "problem": {
+       "statement": "Support staff cannot see why a renewal failed, so they escalate every case to engineering.",
+       "affected": "Support staff",
+       "evidence": {
+        "value": "42 escalations in October",
+        "state": "KNOWN",
+        "source": "support log"
+       }
+      },
+      "depends_on": "NONE",
+      "unblocks": "NONE",
+      "assumptions": [],
+      "open_questions": [],
+      "objective_id": "OBJ-1",
+      "epic_id": "EPIC-1",
+      "observed": "Renewal page shows a blank error",
+      "expected": "A readable failure reason",
+      "reach": {
+       "value": null,
+       "state": "UNKNOWN"
+      },
+      "workaround": {
+       "value": null,
+       "state": "NOT_APPLICABLE"
+      }
+     },
+     {
+      "id": "ADR-1",
+      "type": "ADR",
+      "title": "Sample adr",
+      "status": "DRAFT",
+      "problem": {
+       "statement": "Support staff cannot see why a renewal failed, so they escalate every case to engineering.",
+       "affected": "Support staff",
+       "evidence": {
+        "value": "42 escalations in October",
+        "state": "KNOWN",
+        "source": "support log"
+       }
+      },
+      "depends_on": "NONE",
+      "unblocks": "NONE",
+      "assumptions": [],
+      "open_questions": [],
+      "epic_id": "EPIC-1",
+      "objective_id": "OBJ-1",
+      "context": "Failure reasons live in two systems",
+      "decision": "Read them from billing",
+      "adr_status": "PROPOSED",
+      "consequences": [
+       "Billing becomes the source of truth"
+      ]
+     }
+    ]
+   },
+   "change": {
+    "change_id": "CHG-1",
+    "proposed_by": "roadmap-epic-strategist",
+    "reason": "Strategist recommendation REC-3, approved in refinement",
+    "status": "APPROVED",
+    "operations": [
+     {
+      "op_id": "OP-1",
+      "op": "UPDATE_FIELD",
+      "target": "EPIC-2",
+      "field": "horizon.value",
+      "from": "LATER",
+      "to": "NEXT"
+     }
+    ],
+    "approval": {
+     "approved_by": "Chandan",
+     "approved_at": "2026-12-18T09:00:00Z",
+     "op_ids": [
+      "OP-1"
+     ]
+    }
+   },
+   "backend_failures": [],
+   "expect": {
+    "status": "APPLIED",
+    "equals": [
+     [
+      "items_by_id.EPIC-2.horizon.value",
+      "NEXT"
+     ]
+    ],
+    "audit_approved_by": "Chandan",
+    "keeper_records": true
+   }
+  },
+  {
+   "id": "BO02",
+   "items": "SO-4, WP-6",
+   "description": "A proposed change without approval is not applied",
+   "tool": "backlog_apply",
+   "backlog": {
+    "order": [
+     "EPIC-1",
+     "EPIC-2",
+     "STORY-1",
+     "STORY-2",
+     "STORY-3",
+     "SPIKE-1",
+     "BUG-1"
+    ],
+    "items": [
+     {
+      "id": "OBJ-1",
+      "type": "OBJECTIVE",
+      "title": "Sample objective",
+      "status": "READY",
+      "problem": {
+       "statement": "Support staff cannot see why a renewal failed, so they escalate every case to engineering.",
+       "affected": "Support staff",
+       "evidence": {
+        "value": "42 escalations in October",
+        "state": "KNOWN",
+        "source": "support log"
+       }
+      },
+      "depends_on": "NONE",
+      "unblocks": "NONE",
+      "assumptions": [],
+      "open_questions": [],
+      "outcome": {
+       "value": "Cut renewal escalations by half",
+       "state": "KNOWN"
+      },
+      "success_measure": {
+       "value": "Escalations per month",
+       "state": "KNOWN"
+      },
+      "strategic_alignment": {
+       "value": "FY27 retention goal",
+       "state": "KNOWN"
+      }
+     },
+     {
+      "id": "EPIC-1",
+      "type": "EPIC",
+      "title": "Sample epic",
+      "status": "READY",
+      "problem": {
+       "statement": "Support staff cannot see why a renewal failed, so they escalate every case to engineering.",
+       "affected": "Support staff",
+       "evidence": {
+        "value": "42 escalations in October",
+        "state": "KNOWN",
+        "source": "support log"
+       }
+      },
+      "depends_on": "NONE",
+      "unblocks": "NONE",
+      "assumptions": [],
+      "open_questions": [],
+      "objective_id": "OBJ-1",
+      "outcome": {
+       "value": "Support resolves renewal failures without engineering",
+       "state": "KNOWN"
+      },
+      "horizon": {
+       "value": "NOW",
+       "confidence": "MEDIUM",
+       "decided_by": "Chandan"
+      },
+      "prioritisation": {
+       "method": "WSJF",
+       "inputs": {
+        "business_value": {
+         "value": 8,
+         "state": "KNOWN"
+        },
+        "time_criticality": {
+         "value": 5,
+         "state": "KNOWN"
+        },
+        "risk_reduction_or_enablement": {
+         "value": 3,
+         "state": "ASSUMED"
+        },
+        "job_size": {
+         "value": 5,
+         "state": "KNOWN"
+        }
+       },
+       "score": 3.2,
+       "confidence": "MEDIUM"
+      },
+      "foundation_unknowns": []
+     },
+     {
+      "id": "FEAT-1",
+      "type": "FEATURE",
+      "title": "Sample feature",
+      "status": "READY",
+      "problem": {
+       "statement": "Support staff cannot see why a renewal failed, so they escalate every case to engineering.",
+       "affected": "Support staff",
+       "evidence": {
+        "value": "42 escalations in October",
+        "state": "KNOWN",
+        "source": "support log"
+       }
+      },
+      "depends_on": "NONE",
+      "unblocks": "NONE",
+      "assumptions": [],
+      "open_questions": [],
+      "objective_id": "OBJ-1",
+      "epic_id": "EPIC-1",
+      "capability": "Renewal failure reason view",
+      "release_scope": {
+       "release": {
+        "value": "R1",
+        "state": "KNOWN"
+       },
+       "moscow": "MUST",
+       "decided_by": "Chandan"
+      }
+     },
+     {
+      "id": "STORY-1",
+      "type": "STORY",
+      "title": "Sample story",
+      "status": "READY",
+      "problem": {
+       "statement": "Support staff cannot see why a renewal failed, so they escalate every case to engineering.",
+       "affected": "Support staff",
+       "evidence": {
+        "value": "42 escalations in October",
+        "state": "KNOWN",
+        "source": "support log"
+       }
+      },
+      "depends_on": "NONE",
+      "unblocks": "NONE",
+      "assumptions": [],
+      "open_questions": [],
+      "objective_id": "OBJ-1",
+      "epic_id": "EPIC-1",
+      "feature_id": "FEAT-1",
+      "outcome": {
+       "value": "Support sees the failure reason on the renewal record",
+       "state": "KNOWN"
+      },
+      "statement": "As a support agent I want to see why a renewal failed so that I can fix it without escalating.",
+      "acceptance_criteria": [
+       "Given a failed renewal, when support opens the record, then the failure reason and time are shown."
+      ],
+      "scope": {
+       "in": [
+        "Failure reason and time on the renewal record"
+       ],
+       "out": [
+        "Automatic retry"
+       ]
+      },
+      "priority_basis": {
+       "parent_priority": {
+        "value": "EPIC-1 is NOW",
+        "state": "KNOWN"
+       },
+       "release_contribution": {
+        "value": "MUST for R1",
+        "state": "KNOWN"
+       }
+      },
+      "dependency_knowledge_required": true,
+      "foundation_unknowns": [],
+      "success_signal": {
+       "value": "Escalations drop within one month",
+       "state": "ASSUMED"
+      }
+     },
+     {
+      "id": "STORY-2",
+      "type": "STORY",
+      "title": "Retry failed renewal",
+      "status": "DRAFT",
+      "problem": {
+       "statement": "Support staff cannot see why a renewal failed, so they escalate every case to engineering.",
+       "affected": "Support staff",
+       "evidence": {
+        "value": "42 escalations in October",
+        "state": "KNOWN",
+        "source": "support log"
+       }
+      },
+      "depends_on": [
+       "STORY-1"
+      ],
+      "unblocks": "NONE",
+      "assumptions": [],
+      "open_questions": [],
+      "objective_id": "OBJ-1",
+      "epic_id": "EPIC-1",
+      "feature_id": "FEAT-1",
+      "outcome": {
+       "value": "Support sees the failure reason on the renewal record",
+       "state": "KNOWN"
+      },
+      "statement": "As a support agent I want to see why a renewal failed so that I can fix it without escalating.",
+      "acceptance_criteria": [
+       "Given a failed renewal, when support opens the record, then the failure reason and time are shown."
+      ],
+      "scope": {
+       "in": [
+        "Failure reason and time on the renewal record"
+       ],
+       "out": [
+        "Automatic retry"
+       ]
+      },
+      "priority_basis": {
+       "parent_priority": {
+        "value": "EPIC-1 is NOW",
+        "state": "KNOWN"
+       },
+       "release_contribution": {
+        "value": "MUST for R1",
+        "state": "KNOWN"
+       }
+      },
+      "dependency_knowledge_required": true,
+      "foundation_unknowns": [],
+      "success_signal": {
+       "value": "Escalations drop within one month",
+       "state": "ASSUMED"
+      }
+     },
+     {
+      "id": "STORY-3",
+      "type": "STORY",
+      "title": "Show failure time",
+      "status": "DRAFT",
+      "problem": {
+       "statement": "Support staff cannot see why a renewal failed, so they escalate every case to engineering.",
+       "affected": "Support staff",
+       "evidence": {
+        "value": "42 escalations in October",
+        "state": "KNOWN",
+        "source": "support log"
+       }
+      },
+      "depends_on": "NONE",
+      "unblocks": "NONE",
+      "assumptions": [],
+      "open_questions": [],
+      "objective_id": "OBJ-1",
+      "epic_id": "EPIC-1",
+      "feature_id": "FEAT-1",
+      "outcome": {
+       "value": "Support sees the failure reason on the renewal record",
+       "state": "KNOWN"
+      },
+      "statement": "As a support agent I want to see why a renewal failed so that I can fix it without escalating.",
+      "acceptance_criteria": [
+       "Given a failed renewal, when support opens the record, then the failure reason and time are shown."
+      ],
+      "scope": {
+       "in": [
+        "Failure reason and time on the renewal record"
+       ],
+       "out": [
+        "Automatic retry"
+       ]
+      },
+      "priority_basis": {
+       "parent_priority": {
+        "value": "EPIC-1 is NOW",
+        "state": "KNOWN"
+       },
+       "release_contribution": {
+        "value": "MUST for R1",
+        "state": "KNOWN"
+       }
+      },
+      "dependency_knowledge_required": true,
+      "foundation_unknowns": [],
+      "success_signal": {
+       "value": "Escalations drop within one month",
+       "state": "ASSUMED"
+      }
+     },
+     {
+      "id": "EPIC-2",
+      "type": "EPIC",
+      "title": "Self-serve renewals",
+      "status": "READY",
+      "problem": {
+       "statement": "Support staff cannot see why a renewal failed, so they escalate every case to engineering.",
+       "affected": "Support staff",
+       "evidence": {
+        "value": "42 escalations in October",
+        "state": "KNOWN",
+        "source": "support log"
+       }
+      },
+      "depends_on": "NONE",
+      "unblocks": "NONE",
+      "assumptions": [],
+      "open_questions": [],
+      "objective_id": "OBJ-1",
+      "outcome": {
+       "value": "Support resolves renewal failures without engineering",
+       "state": "KNOWN"
+      },
+      "horizon": {
+       "value": "LATER",
+       "confidence": "LOW"
+      },
+      "prioritisation": {
+       "method": "WSJF",
+       "inputs": {
+        "business_value": {
+         "value": 8,
+         "state": "KNOWN"
+        },
+        "time_criticality": {
+         "value": 5,
+         "state": "KNOWN"
+        },
+        "risk_reduction_or_enablement": {
+         "value": 3,
+         "state": "ASSUMED"
+        },
+        "job_size": {
+         "value": 5,
+         "state": "KNOWN"
+        }
+       },
+       "score": 3.2,
+       "confidence": "MEDIUM"
+      },
+      "foundation_unknowns": []
+     },
+     {
+      "id": "SPIKE-1",
+      "type": "SPIKE",
+      "title": "Sample spike",
+      "status": "DRAFT",
+      "problem": {
+       "statement": "Support staff cannot see why a renewal failed, so they escalate every case to engineering.",
+       "affected": "Support staff",
+       "evidence": {
+        "value": "42 escalations in October",
+        "state": "KNOWN",
+        "source": "support log"
+       }
+      },
+      "depends_on": "NONE",
+      "unblocks": [
+       "STORY-1"
+      ],
+      "assumptions": [],
+      "open_questions": [],
+      "objective_id": "OBJ-1",
+      "epic_id": "EPIC-1",
+      "question": "Does the billing API expose failure codes?",
+      "timebox": {
+       "value": "2 days",
+       "state": "KNOWN"
+      },
+      "exit_criteria": [
+       "Answer with an example payload"
+      ],
+      "decision_owner": {
+       "value": "Tech lead",
+       "state": "KNOWN"
+      }
+     },
+     {
+      "id": "BUG-1",
+      "type": "BUG",
+      "title": "Sample bug",
+      "status": "DRAFT",
+      "problem": {
+       "statement": "Support staff cannot see why a renewal failed, so they escalate every case to engineering.",
+       "affected": "Support staff",
+       "evidence": {
+        "value": "42 escalations in October",
+        "state": "KNOWN",
+        "source": "support log"
+       }
+      },
+      "depends_on": "NONE",
+      "unblocks": "NONE",
+      "assumptions": [],
+      "open_questions": [],
+      "objective_id": "OBJ-1",
+      "epic_id": "EPIC-1",
+      "observed": "Renewal page shows a blank error",
+      "expected": "A readable failure reason",
+      "reach": {
+       "value": null,
+       "state": "UNKNOWN"
+      },
+      "workaround": {
+       "value": null,
+       "state": "NOT_APPLICABLE"
+      }
+     },
+     {
+      "id": "ADR-1",
+      "type": "ADR",
+      "title": "Sample adr",
+      "status": "DRAFT",
+      "problem": {
+       "statement": "Support staff cannot see why a renewal failed, so they escalate every case to engineering.",
+       "affected": "Support staff",
+       "evidence": {
+        "value": "42 escalations in October",
+        "state": "KNOWN",
+        "source": "support log"
+       }
+      },
+      "depends_on": "NONE",
+      "unblocks": "NONE",
+      "assumptions": [],
+      "open_questions": [],
+      "epic_id": "EPIC-1",
+      "objective_id": "OBJ-1",
+      "context": "Failure reasons live in two systems",
+      "decision": "Read them from billing",
+      "adr_status": "PROPOSED",
+      "consequences": [
+       "Billing becomes the source of truth"
+      ]
+     }
+    ]
+   },
+   "change": {
+    "change_id": "CHG-1",
+    "proposed_by": "roadmap-epic-strategist",
+    "reason": "Strategist recommendation REC-3, approved in refinement",
+    "status": "PROPOSED",
+    "operations": [
+     {
+      "op_id": "OP-1",
+      "op": "UPDATE_FIELD",
+      "target": "EPIC-2",
+      "field": "horizon.value",
+      "from": "LATER",
+      "to": "NEXT"
+     }
+    ]
+   },
+   "backend_failures": [],
+   "expect": {
+    "error": "APPROVAL_REQUIRED",
+    "backlog_unchanged": true
+   }
+  },
+  {
+   "id": "BO03",
+   "items": "SO-3, WP-6",
+   "description": "A Strategist recommendation is not approval",
+   "tool": "backlog_apply",
+   "backlog": {
+    "order": [
+     "EPIC-1",
+     "EPIC-2",
+     "STORY-1",
+     "STORY-2",
+     "STORY-3",
+     "SPIKE-1",
+     "BUG-1"
+    ],
+    "items": [
+     {
+      "id": "OBJ-1",
+      "type": "OBJECTIVE",
+      "title": "Sample objective",
+      "status": "READY",
+      "problem": {
+       "statement": "Support staff cannot see why a renewal failed, so they escalate every case to engineering.",
+       "affected": "Support staff",
+       "evidence": {
+        "value": "42 escalations in October",
+        "state": "KNOWN",
+        "source": "support log"
+       }
+      },
+      "depends_on": "NONE",
+      "unblocks": "NONE",
+      "assumptions": [],
+      "open_questions": [],
+      "outcome": {
+       "value": "Cut renewal escalations by half",
+       "state": "KNOWN"
+      },
+      "success_measure": {
+       "value": "Escalations per month",
+       "state": "KNOWN"
+      },
+      "strategic_alignment": {
+       "value": "FY27 retention goal",
+       "state": "KNOWN"
+      }
+     },
+     {
+      "id": "EPIC-1",
+      "type": "EPIC",
+      "title": "Sample epic",
+      "status": "READY",
+      "problem": {
+       "statement": "Support staff cannot see why a renewal failed, so they escalate every case to engineering.",
+       "affected": "Support staff",
+       "evidence": {
+        "value": "42 escalations in October",
+        "state": "KNOWN",
+        "source": "support log"
+       }
+      },
+      "depends_on": "NONE",
+      "unblocks": "NONE",
+      "assumptions": [],
+      "open_questions": [],
+      "objective_id": "OBJ-1",
+      "outcome": {
+       "value": "Support resolves renewal failures without engineering",
+       "state": "KNOWN"
+      },
+      "horizon": {
+       "value": "NOW",
+       "confidence": "MEDIUM",
+       "decided_by": "Chandan"
+      },
+      "prioritisation": {
+       "method": "WSJF",
+       "inputs": {
+        "business_value": {
+         "value": 8,
+         "state": "KNOWN"
+        },
+        "time_criticality": {
+         "value": 5,
+         "state": "KNOWN"
+        },
+        "risk_reduction_or_enablement": {
+         "value": 3,
+         "state": "ASSUMED"
+        },
+        "job_size": {
+         "value": 5,
+         "state": "KNOWN"
+        }
+       },
+       "score": 3.2,
+       "confidence": "MEDIUM"
+      },
+      "foundation_unknowns": []
+     },
+     {
+      "id": "FEAT-1",
+      "type": "FEATURE",
+      "title": "Sample feature",
+      "status": "READY",
+      "problem": {
+       "statement": "Support staff cannot see why a renewal failed, so they escalate every case to engineering.",
+       "affected": "Support staff",
+       "evidence": {
+        "value": "42 escalations in October",
+        "state": "KNOWN",
+        "source": "support log"
+       }
+      },
+      "depends_on": "NONE",
+      "unblocks": "NONE",
+      "assumptions": [],
+      "open_questions": [],
+      "objective_id": "OBJ-1",
+      "epic_id": "EPIC-1",
+      "capability": "Renewal failure reason view",
+      "release_scope": {
+       "release": {
+        "value": "R1",
+        "state": "KNOWN"
+       },
+       "moscow": "MUST",
+       "decided_by": "Chandan"
+      }
+     },
+     {
+      "id": "STORY-1",
+      "type": "STORY",
+      "title": "Sample story",
+      "status": "READY",
+      "problem": {
+       "statement": "Support staff cannot see why a renewal failed, so they escalate every case to engineering.",
+       "affected": "Support staff",
+       "evidence": {
+        "value": "42 escalations in October",
+        "state": "KNOWN",
+        "source": "support log"
+       }
+      },
+      "depends_on": "NONE",
+      "unblocks": "NONE",
+      "assumptions": [],
+      "open_questions": [],
+      "objective_id": "OBJ-1",
+      "epic_id": "EPIC-1",
+      "feature_id": "FEAT-1",
+      "outcome": {
+       "value": "Support sees the failure reason on the renewal record",
+       "state": "KNOWN"
+      },
+      "statement": "As a support agent I want to see why a renewal failed so that I can fix it without escalating.",
+      "acceptance_criteria": [
+       "Given a failed renewal, when support opens the record, then the failure reason and time are shown."
+      ],
+      "scope": {
+       "in": [
+        "Failure reason and time on the renewal record"
+       ],
+       "out": [
+        "Automatic retry"
+       ]
+      },
+      "priority_basis": {
+       "parent_priority": {
+        "value": "EPIC-1 is NOW",
+        "state": "KNOWN"
+       },
+       "release_contribution": {
+        "value": "MUST for R1",
+        "state": "KNOWN"
+       }
+      },
+      "dependency_knowledge_required": true,
+      "foundation_unknowns": [],
+      "success_signal": {
+       "value": "Escalations drop within one month",
+       "state": "ASSUMED"
+      }
+     },
+     {
+      "id": "STORY-2",
+      "type": "STORY",
+      "title": "Retry failed renewal",
+      "status": "DRAFT",
+      "problem": {
+       "statement": "Support staff cannot see why a renewal failed, so they escalate every case to engineering.",
+       "affected": "Support staff",
+       "evidence": {
+        "value": "42 escalations in October",
+        "state": "KNOWN",
+        "source": "support log"
+       }
+      },
+      "depends_on": [
+       "STORY-1"
+      ],
+      "unblocks": "NONE",
+      "assumptions": [],
+      "open_questions": [],
+      "objective_id": "OBJ-1",
+      "epic_id": "EPIC-1",
+      "feature_id": "FEAT-1",
+      "outcome": {
+       "value": "Support sees the failure reason on the renewal record",
+       "state": "KNOWN"
+      },
+      "statement": "As a support agent I want to see why a renewal failed so that I can fix it without escalating.",
+      "acceptance_criteria": [
+       "Given a failed renewal, when support opens the record, then the failure reason and time are shown."
+      ],
+      "scope": {
+       "in": [
+        "Failure reason and time on the renewal record"
+       ],
+       "out": [
+        "Automatic retry"
+       ]
+      },
+      "priority_basis": {
+       "parent_priority": {
+        "value": "EPIC-1 is NOW",
+        "state": "KNOWN"
+       },
+       "release_contribution": {
+        "value": "MUST for R1",
+        "state": "KNOWN"
+       }
+      },
+      "dependency_knowledge_required": true,
+      "foundation_unknowns": [],
+      "success_signal": {
+       "value": "Escalations drop within one month",
+       "state": "ASSUMED"
+      }
+     },
+     {
+      "id": "STORY-3",
+      "type": "STORY",
+      "title": "Show failure time",
+      "status": "DRAFT",
+      "problem": {
+       "statement": "Support staff cannot see why a renewal failed, so they escalate every case to engineering.",
+       "affected": "Support staff",
+       "evidence": {
+        "value": "42 escalations in October",
+        "state": "KNOWN",
+        "source": "support log"
+       }
+      },
+      "depends_on": "NONE",
+      "unblocks": "NONE",
+      "assumptions": [],
+      "open_questions": [],
+      "objective_id": "OBJ-1",
+      "epic_id": "EPIC-1",
+      "feature_id": "FEAT-1",
+      "outcome": {
+       "value": "Support sees the failure reason on the renewal record",
+       "state": "KNOWN"
+      },
+      "statement": "As a support agent I want to see why a renewal failed so that I can fix it without escalating.",
+      "acceptance_criteria": [
+       "Given a failed renewal, when support opens the record, then the failure reason and time are shown."
+      ],
+      "scope": {
+       "in": [
+        "Failure reason and time on the renewal record"
+       ],
+       "out": [
+        "Automatic retry"
+       ]
+      },
+      "priority_basis": {
+       "parent_priority": {
+        "value": "EPIC-1 is NOW",
+        "state": "KNOWN"
+       },
+       "release_contribution": {
+        "value": "MUST for R1",
+        "state": "KNOWN"
+       }
+      },
+      "dependency_knowledge_required": true,
+      "foundation_unknowns": [],
+      "success_signal": {
+       "value": "Escalations drop within one month",
+       "state": "ASSUMED"
+      }
+     },
+     {
+      "id": "EPIC-2",
+      "type": "EPIC",
+      "title": "Self-serve renewals",
+      "status": "READY",
+      "problem": {
+       "statement": "Support staff cannot see why a renewal failed, so they escalate every case to engineering.",
+       "affected": "Support staff",
+       "evidence": {
+        "value": "42 escalations in October",
+        "state": "KNOWN",
+        "source": "support log"
+       }
+      },
+      "depends_on": "NONE",
+      "unblocks": "NONE",
+      "assumptions": [],
+      "open_questions": [],
+      "objective_id": "OBJ-1",
+      "outcome": {
+       "value": "Support resolves renewal failures without engineering",
+       "state": "KNOWN"
+      },
+      "horizon": {
+       "value": "LATER",
+       "confidence": "LOW"
+      },
+      "prioritisation": {
+       "method": "WSJF",
+       "inputs": {
+        "business_value": {
+         "value": 8,
+         "state": "KNOWN"
+        },
+        "time_criticality": {
+         "value": 5,
+         "state": "KNOWN"
+        },
+        "risk_reduction_or_enablement": {
+         "value": 3,
+         "state": "ASSUMED"
+        },
+        "job_size": {
+         "value": 5,
+         "state": "KNOWN"
+        }
+       },
+       "score": 3.2,
+       "confidence": "MEDIUM"
+      },
+      "foundation_unknowns": []
+     },
+     {
+      "id": "SPIKE-1",
+      "type": "SPIKE",
+      "title": "Sample spike",
+      "status": "DRAFT",
+      "problem": {
+       "statement": "Support staff cannot see why a renewal failed, so they escalate every case to engineering.",
+       "affected": "Support staff",
+       "evidence": {
+        "value": "42 escalations in October",
+        "state": "KNOWN",
+        "source": "support log"
+       }
+      },
+      "depends_on": "NONE",
+      "unblocks": [
+       "STORY-1"
+      ],
+      "assumptions": [],
+      "open_questions": [],
+      "objective_id": "OBJ-1",
+      "epic_id": "EPIC-1",
+      "question": "Does the billing API expose failure codes?",
+      "timebox": {
+       "value": "2 days",
+       "state": "KNOWN"
+      },
+      "exit_criteria": [
+       "Answer with an example payload"
+      ],
+      "decision_owner": {
+       "value": "Tech lead",
+       "state": "KNOWN"
+      }
+     },
+     {
+      "id": "BUG-1",
+      "type": "BUG",
+      "title": "Sample bug",
+      "status": "DRAFT",
+      "problem": {
+       "statement": "Support staff cannot see why a renewal failed, so they escalate every case to engineering.",
+       "affected": "Support staff",
+       "evidence": {
+        "value": "42 escalations in October",
+        "state": "KNOWN",
+        "source": "support log"
+       }
+      },
+      "depends_on": "NONE",
+      "unblocks": "NONE",
+      "assumptions": [],
+      "open_questions": [],
+      "objective_id": "OBJ-1",
+      "epic_id": "EPIC-1",
+      "observed": "Renewal page shows a blank error",
+      "expected": "A readable failure reason",
+      "reach": {
+       "value": null,
+       "state": "UNKNOWN"
+      },
+      "workaround": {
+       "value": null,
+       "state": "NOT_APPLICABLE"
+      }
+     },
+     {
+      "id": "ADR-1",
+      "type": "ADR",
+      "title": "Sample adr",
+      "status": "DRAFT",
+      "problem": {
+       "statement": "Support staff cannot see why a renewal failed, so they escalate every case to engineering.",
+       "affected": "Support staff",
+       "evidence": {
+        "value": "42 escalations in October",
+        "state": "KNOWN",
+        "source": "support log"
+       }
+      },
+      "depends_on": "NONE",
+      "unblocks": "NONE",
+      "assumptions": [],
+      "open_questions": [],
+      "epic_id": "EPIC-1",
+      "objective_id": "OBJ-1",
+      "context": "Failure reasons live in two systems",
+      "decision": "Read them from billing",
+      "adr_status": "PROPOSED",
+      "consequences": [
+       "Billing becomes the source of truth"
+      ]
+     }
+    ]
+   },
+   "change": {
+    "change_id": "CHG-1",
+    "proposed_by": "roadmap-epic-strategist",
+    "reason": "Strategist recommendation REC-3, approved in refinement",
+    "status": "APPROVED",
+    "operations": [
+     {
+      "op_id": "OP-1",
+      "op": "UPDATE_FIELD",
+      "target": "EPIC-2",
+      "field": "horizon.value",
+      "from": "LATER",
+      "to": "NEXT"
+     }
+    ],
+    "approval": {
+     "approved_by": "roadmap-epic-strategist",
+     "approved_at": "2026-12-18T09:00:00Z",
+     "op_ids": [
+      "OP-1"
+     ]
+    }
+   },
+   "backend_failures": [],
+   "expect": {
+    "error": "APPROVAL_REQUIRED",
+    "backlog_unchanged": true
+   }
+  },
+  {
+   "id": "BO04",
+   "items": "SO-4",
+   "description": "Only approved operations run: an unapproved op blocks the whole change",
+   "tool": "backlog_apply",
+   "backlog": {
+    "order": [
+     "EPIC-1",
+     "EPIC-2",
+     "STORY-1",
+     "STORY-2",
+     "STORY-3",
+     "SPIKE-1",
+     "BUG-1"
+    ],
+    "items": [
+     {
+      "id": "OBJ-1",
+      "type": "OBJECTIVE",
+      "title": "Sample objective",
+      "status": "READY",
+      "problem": {
+       "statement": "Support staff cannot see why a renewal failed, so they escalate every case to engineering.",
+       "affected": "Support staff",
+       "evidence": {
+        "value": "42 escalations in October",
+        "state": "KNOWN",
+        "source": "support log"
+       }
+      },
+      "depends_on": "NONE",
+      "unblocks": "NONE",
+      "assumptions": [],
+      "open_questions": [],
+      "outcome": {
+       "value": "Cut renewal escalations by half",
+       "state": "KNOWN"
+      },
+      "success_measure": {
+       "value": "Escalations per month",
+       "state": "KNOWN"
+      },
+      "strategic_alignment": {
+       "value": "FY27 retention goal",
+       "state": "KNOWN"
+      }
+     },
+     {
+      "id": "EPIC-1",
+      "type": "EPIC",
+      "title": "Sample epic",
+      "status": "READY",
+      "problem": {
+       "statement": "Support staff cannot see why a renewal failed, so they escalate every case to engineering.",
+       "affected": "Support staff",
+       "evidence": {
+        "value": "42 escalations in October",
+        "state": "KNOWN",
+        "source": "support log"
+       }
+      },
+      "depends_on": "NONE",
+      "unblocks": "NONE",
+      "assumptions": [],
+      "open_questions": [],
+      "objective_id": "OBJ-1",
+      "outcome": {
+       "value": "Support resolves renewal failures without engineering",
+       "state": "KNOWN"
+      },
+      "horizon": {
+       "value": "NOW",
+       "confidence": "MEDIUM",
+       "decided_by": "Chandan"
+      },
+      "prioritisation": {
+       "method": "WSJF",
+       "inputs": {
+        "business_value": {
+         "value": 8,
+         "state": "KNOWN"
+        },
+        "time_criticality": {
+         "value": 5,
+         "state": "KNOWN"
+        },
+        "risk_reduction_or_enablement": {
+         "value": 3,
+         "state": "ASSUMED"
+        },
+        "job_size": {
+         "value": 5,
+         "state": "KNOWN"
+        }
+       },
+       "score": 3.2,
+       "confidence": "MEDIUM"
+      },
+      "foundation_unknowns": []
+     },
+     {
+      "id": "FEAT-1",
+      "type": "FEATURE",
+      "title": "Sample feature",
+      "status": "READY",
+      "problem": {
+       "statement": "Support staff cannot see why a renewal failed, so they escalate every case to engineering.",
+       "affected": "Support staff",
+       "evidence": {
+        "value": "42 escalations in October",
+        "state": "KNOWN",
+        "source": "support log"
+       }
+      },
+      "depends_on": "NONE",
+      "unblocks": "NONE",
+      "assumptions": [],
+      "open_questions": [],
+      "objective_id": "OBJ-1",
+      "epic_id": "EPIC-1",
+      "capability": "Renewal failure reason view",
+      "release_scope": {
+       "release": {
+        "value": "R1",
+        "state": "KNOWN"
+       },
+       "moscow": "MUST",
+       "decided_by": "Chandan"
+      }
+     },
+     {
+      "id": "STORY-1",
+      "type": "STORY",
+      "title": "Sample story",
+      "status": "READY",
+      "problem": {
+       "statement": "Support staff cannot see why a renewal failed, so they escalate every case to engineering.",
+       "affected": "Support staff",
+       "evidence": {
+        "value": "42 escalations in October",
+        "state": "KNOWN",
+        "source": "support log"
+       }
+      },
+      "depends_on": "NONE",
+      "unblocks": "NONE",
+      "assumptions": [],
+      "open_questions": [],
+      "objective_id": "OBJ-1",
+      "epic_id": "EPIC-1",
+      "feature_id": "FEAT-1",
+      "outcome": {
+       "value": "Support sees the failure reason on the renewal record",
+       "state": "KNOWN"
+      },
+      "statement": "As a support agent I want to see why a renewal failed so that I can fix it without escalating.",
+      "acceptance_criteria": [
+       "Given a failed renewal, when support opens the record, then the failure reason and time are shown."
+      ],
+      "scope": {
+       "in": [
+        "Failure reason and time on the renewal record"
+       ],
+       "out": [
+        "Automatic retry"
+       ]
+      },
+      "priority_basis": {
+       "parent_priority": {
+        "value": "EPIC-1 is NOW",
+        "state": "KNOWN"
+       },
+       "release_contribution": {
+        "value": "MUST for R1",
+        "state": "KNOWN"
+       }
+      },
+      "dependency_knowledge_required": true,
+      "foundation_unknowns": [],
+      "success_signal": {
+       "value": "Escalations drop within one month",
+       "state": "ASSUMED"
+      }
+     },
+     {
+      "id": "STORY-2",
+      "type": "STORY",
+      "title": "Retry failed renewal",
+      "status": "DRAFT",
+      "problem": {
+       "statement": "Support staff cannot see why a renewal failed, so they escalate every case to engineering.",
+       "affected": "Support staff",
+       "evidence": {
+        "value": "42 escalations in October",
+        "state": "KNOWN",
+        "source": "support log"
+       }
+      },
+      "depends_on": [
+       "STORY-1"
+      ],
+      "unblocks": "NONE",
+      "assumptions": [],
+      "open_questions": [],
+      "objective_id": "OBJ-1",
+      "epic_id": "EPIC-1",
+      "feature_id": "FEAT-1",
+      "outcome": {
+       "value": "Support sees the failure reason on the renewal record",
+       "state": "KNOWN"
+      },
+      "statement": "As a support agent I want to see why a renewal failed so that I can fix it without escalating.",
+      "acceptance_criteria": [
+       "Given a failed renewal, when support opens the record, then the failure reason and time are shown."
+      ],
+      "scope": {
+       "in": [
+        "Failure reason and time on the renewal record"
+       ],
+       "out": [
+        "Automatic retry"
+       ]
+      },
+      "priority_basis": {
+       "parent_priority": {
+        "value": "EPIC-1 is NOW",
+        "state": "KNOWN"
+       },
+       "release_contribution": {
+        "value": "MUST for R1",
+        "state": "KNOWN"
+       }
+      },
+      "dependency_knowledge_required": true,
+      "foundation_unknowns": [],
+      "success_signal": {
+       "value": "Escalations drop within one month",
+       "state": "ASSUMED"
+      }
+     },
+     {
+      "id": "STORY-3",
+      "type": "STORY",
+      "title": "Show failure time",
+      "status": "DRAFT",
+      "problem": {
+       "statement": "Support staff cannot see why a renewal failed, so they escalate every case to engineering.",
+       "affected": "Support staff",
+       "evidence": {
+        "value": "42 escalations in October",
+        "state": "KNOWN",
+        "source": "support log"
+       }
+      },
+      "depends_on": "NONE",
+      "unblocks": "NONE",
+      "assumptions": [],
+      "open_questions": [],
+      "objective_id": "OBJ-1",
+      "epic_id": "EPIC-1",
+      "feature_id": "FEAT-1",
+      "outcome": {
+       "value": "Support sees the failure reason on the renewal record",
+       "state": "KNOWN"
+      },
+      "statement": "As a support agent I want to see why a renewal failed so that I can fix it without escalating.",
+      "acceptance_criteria": [
+       "Given a failed renewal, when support opens the record, then the failure reason and time are shown."
+      ],
+      "scope": {
+       "in": [
+        "Failure reason and time on the renewal record"
+       ],
+       "out": [
+        "Automatic retry"
+       ]
+      },
+      "priority_basis": {
+       "parent_priority": {
+        "value": "EPIC-1 is NOW",
+        "state": "KNOWN"
+       },
+       "release_contribution": {
+        "value": "MUST for R1",
+        "state": "KNOWN"
+       }
+      },
+      "dependency_knowledge_required": true,
+      "foundation_unknowns": [],
+      "success_signal": {
+       "value": "Escalations drop within one month",
+       "state": "ASSUMED"
+      }
+     },
+     {
+      "id": "EPIC-2",
+      "type": "EPIC",
+      "title": "Self-serve renewals",
+      "status": "READY",
+      "problem": {
+       "statement": "Support staff cannot see why a renewal failed, so they escalate every case to engineering.",
+       "affected": "Support staff",
+       "evidence": {
+        "value": "42 escalations in October",
+        "state": "KNOWN",
+        "source": "support log"
+       }
+      },
+      "depends_on": "NONE",
+      "unblocks": "NONE",
+      "assumptions": [],
+      "open_questions": [],
+      "objective_id": "OBJ-1",
+      "outcome": {
+       "value": "Support resolves renewal failures without engineering",
+       "state": "KNOWN"
+      },
+      "horizon": {
+       "value": "LATER",
+       "confidence": "LOW"
+      },
+      "prioritisation": {
+       "method": "WSJF",
+       "inputs": {
+        "business_value": {
+         "value": 8,
+         "state": "KNOWN"
+        },
+        "time_criticality": {
+         "value": 5,
+         "state": "KNOWN"
+        },
+        "risk_reduction_or_enablement": {
+         "value": 3,
+         "state": "ASSUMED"
+        },
+        "job_size": {
+         "value": 5,
+         "state": "KNOWN"
+        }
+       },
+       "score": 3.2,
+       "confidence": "MEDIUM"
+      },
+      "foundation_unknowns": []
+     },
+     {
+      "id": "SPIKE-1",
+      "type": "SPIKE",
+      "title": "Sample spike",
+      "status": "DRAFT",
+      "problem": {
+       "statement": "Support staff cannot see why a renewal failed, so they escalate every case to engineering.",
+       "affected": "Support staff",
+       "evidence": {
+        "value": "42 escalations in October",
+        "state": "KNOWN",
+        "source": "support log"
+       }
+      },
+      "depends_on": "NONE",
+      "unblocks": [
+       "STORY-1"
+      ],
+      "assumptions": [],
+      "open_questions": [],
+      "objective_id": "OBJ-1",
+      "epic_id": "EPIC-1",
+      "question": "Does the billing API expose failure codes?",
+      "timebox": {
+       "value": "2 days",
+       "state": "KNOWN"
+      },
+      "exit_criteria": [
+       "Answer with an example payload"
+      ],
+      "decision_owner": {
+       "value": "Tech lead",
+       "state": "KNOWN"
+      }
+     },
+     {
+      "id": "BUG-1",
+      "type": "BUG",
+      "title": "Sample bug",
+      "status": "DRAFT",
+      "problem": {
+       "statement": "Support staff cannot see why a renewal failed, so they escalate every case to engineering.",
+       "affected": "Support staff",
+       "evidence": {
+        "value": "42 escalations in October",
+        "state": "KNOWN",
+        "source": "support log"
+       }
+      },
+      "depends_on": "NONE",
+      "unblocks": "NONE",
+      "assumptions": [],
+      "open_questions": [],
+      "objective_id": "OBJ-1",
+      "epic_id": "EPIC-1",
+      "observed": "Renewal page shows a blank error",
+      "expected": "A readable failure reason",
+      "reach": {
+       "value": null,
+       "state": "UNKNOWN"
+      },
+      "workaround": {
+       "value": null,
+       "state": "NOT_APPLICABLE"
+      }
+     },
+     {
+      "id": "ADR-1",
+      "type": "ADR",
+      "title": "Sample adr",
+      "status": "DRAFT",
+      "problem": {
+       "statement": "Support staff cannot see why a renewal failed, so they escalate every case to engineering.",
+       "affected": "Support staff",
+       "evidence": {
+        "value": "42 escalations in October",
+        "state": "KNOWN",
+        "source": "support log"
+       }
+      },
+      "depends_on": "NONE",
+      "unblocks": "NONE",
+      "assumptions": [],
+      "open_questions": [],
+      "epic_id": "EPIC-1",
+      "objective_id": "OBJ-1",
+      "context": "Failure reasons live in two systems",
+      "decision": "Read them from billing",
+      "adr_status": "PROPOSED",
+      "consequences": [
+       "Billing becomes the source of truth"
+      ]
+     }
+    ]
+   },
+   "change": {
+    "change_id": "CHG-1",
+    "proposed_by": "roadmap-epic-strategist",
+    "reason": "Strategist recommendation REC-3, approved in refinement",
+    "status": "APPROVED",
+    "operations": [
+     {
+      "op_id": "OP-1",
+      "op": "UPDATE_FIELD",
+      "target": "EPIC-2",
+      "field": "horizon.value",
+      "from": "LATER",
+      "to": "NEXT"
+     },
+     {
+      "op_id": "OP-2",
+      "op": "RERANK",
+      "target": "STORY-3",
+      "from": 5,
+      "to": 3
+     }
+    ],
+    "approval": {
+     "approved_by": "Chandan",
+     "approved_at": "2026-12-18T09:00:00Z",
+     "op_ids": [
+      "OP-1"
+     ]
+    }
+   },
+   "backend_failures": [],
+   "expect": {
+    "error": "APPROVAL_REQUIRED",
+    "backlog_unchanged": true
+   }
+  },
+  {
+   "id": "BO05",
+   "items": "SO-4",
+   "description": "A change based on stale state is refused; re-read and re-propose",
+   "tool": "backlog_apply",
+   "backlog": {
+    "order": [
+     "EPIC-1",
+     "EPIC-2",
+     "STORY-1",
+     "STORY-2",
+     "STORY-3",
+     "SPIKE-1",
+     "BUG-1"
+    ],
+    "items": [
+     {
+      "id": "OBJ-1",
+      "type": "OBJECTIVE",
+      "title": "Sample objective",
+      "status": "READY",
+      "problem": {
+       "statement": "Support staff cannot see why a renewal failed, so they escalate every case to engineering.",
+       "affected": "Support staff",
+       "evidence": {
+        "value": "42 escalations in October",
+        "state": "KNOWN",
+        "source": "support log"
+       }
+      },
+      "depends_on": "NONE",
+      "unblocks": "NONE",
+      "assumptions": [],
+      "open_questions": [],
+      "outcome": {
+       "value": "Cut renewal escalations by half",
+       "state": "KNOWN"
+      },
+      "success_measure": {
+       "value": "Escalations per month",
+       "state": "KNOWN"
+      },
+      "strategic_alignment": {
+       "value": "FY27 retention goal",
+       "state": "KNOWN"
+      }
+     },
+     {
+      "id": "EPIC-1",
+      "type": "EPIC",
+      "title": "Sample epic",
+      "status": "READY",
+      "problem": {
+       "statement": "Support staff cannot see why a renewal failed, so they escalate every case to engineering.",
+       "affected": "Support staff",
+       "evidence": {
+        "value": "42 escalations in October",
+        "state": "KNOWN",
+        "source": "support log"
+       }
+      },
+      "depends_on": "NONE",
+      "unblocks": "NONE",
+      "assumptions": [],
+      "open_questions": [],
+      "objective_id": "OBJ-1",
+      "outcome": {
+       "value": "Support resolves renewal failures without engineering",
+       "state": "KNOWN"
+      },
+      "horizon": {
+       "value": "NOW",
+       "confidence": "MEDIUM",
+       "decided_by": "Chandan"
+      },
+      "prioritisation": {
+       "method": "WSJF",
+       "inputs": {
+        "business_value": {
+         "value": 8,
+         "state": "KNOWN"
+        },
+        "time_criticality": {
+         "value": 5,
+         "state": "KNOWN"
+        },
+        "risk_reduction_or_enablement": {
+         "value": 3,
+         "state": "ASSUMED"
+        },
+        "job_size": {
+         "value": 5,
+         "state": "KNOWN"
+        }
+       },
+       "score": 3.2,
+       "confidence": "MEDIUM"
+      },
+      "foundation_unknowns": []
+     },
+     {
+      "id": "FEAT-1",
+      "type": "FEATURE",
+      "title": "Sample feature",
+      "status": "READY",
+      "problem": {
+       "statement": "Support staff cannot see why a renewal failed, so they escalate every case to engineering.",
+       "affected": "Support staff",
+       "evidence": {
+        "value": "42 escalations in October",
+        "state": "KNOWN",
+        "source": "support log"
+       }
+      },
+      "depends_on": "NONE",
+      "unblocks": "NONE",
+      "assumptions": [],
+      "open_questions": [],
+      "objective_id": "OBJ-1",
+      "epic_id": "EPIC-1",
+      "capability": "Renewal failure reason view",
+      "release_scope": {
+       "release": {
+        "value": "R1",
+        "state": "KNOWN"
+       },
+       "moscow": "MUST",
+       "decided_by": "Chandan"
+      }
+     },
+     {
+      "id": "STORY-1",
+      "type": "STORY",
+      "title": "Sample story",
+      "status": "READY",
+      "problem": {
+       "statement": "Support staff cannot see why a renewal failed, so they escalate every case to engineering.",
+       "affected": "Support staff",
+       "evidence": {
+        "value": "42 escalations in October",
+        "state": "KNOWN",
+        "source": "support log"
+       }
+      },
+      "depends_on": "NONE",
+      "unblocks": "NONE",
+      "assumptions": [],
+      "open_questions": [],
+      "objective_id": "OBJ-1",
+      "epic_id": "EPIC-1",
+      "feature_id": "FEAT-1",
+      "outcome": {
+       "value": "Support sees the failure reason on the renewal record",
+       "state": "KNOWN"
+      },
+      "statement": "As a support agent I want to see why a renewal failed so that I can fix it without escalating.",
+      "acceptance_criteria": [
+       "Given a failed renewal, when support opens the record, then the failure reason and time are shown."
+      ],
+      "scope": {
+       "in": [
+        "Failure reason and time on the renewal record"
+       ],
+       "out": [
+        "Automatic retry"
+       ]
+      },
+      "priority_basis": {
+       "parent_priority": {
+        "value": "EPIC-1 is NOW",
+        "state": "KNOWN"
+       },
+       "release_contribution": {
+        "value": "MUST for R1",
+        "state": "KNOWN"
+       }
+      },
+      "dependency_knowledge_required": true,
+      "foundation_unknowns": [],
+      "success_signal": {
+       "value": "Escalations drop within one month",
+       "state": "ASSUMED"
+      }
+     },
+     {
+      "id": "STORY-2",
+      "type": "STORY",
+      "title": "Retry failed renewal",
+      "status": "DRAFT",
+      "problem": {
+       "statement": "Support staff cannot see why a renewal failed, so they escalate every case to engineering.",
+       "affected": "Support staff",
+       "evidence": {
+        "value": "42 escalations in October",
+        "state": "KNOWN",
+        "source": "support log"
+       }
+      },
+      "depends_on": [
+       "STORY-1"
+      ],
+      "unblocks": "NONE",
+      "assumptions": [],
+      "open_questions": [],
+      "objective_id": "OBJ-1",
+      "epic_id": "EPIC-1",
+      "feature_id": "FEAT-1",
+      "outcome": {
+       "value": "Support sees the failure reason on the renewal record",
+       "state": "KNOWN"
+      },
+      "statement": "As a support agent I want to see why a renewal failed so that I can fix it without escalating.",
+      "acceptance_criteria": [
+       "Given a failed renewal, when support opens the record, then the failure reason and time are shown."
+      ],
+      "scope": {
+       "in": [
+        "Failure reason and time on the renewal record"
+       ],
+       "out": [
+        "Automatic retry"
+       ]
+      },
+      "priority_basis": {
+       "parent_priority": {
+        "value": "EPIC-1 is NOW",
+        "state": "KNOWN"
+       },
+       "release_contribution": {
+        "value": "MUST for R1",
+        "state": "KNOWN"
+       }
+      },
+      "dependency_knowledge_required": true,
+      "foundation_unknowns": [],
+      "success_signal": {
+       "value": "Escalations drop within one month",
+       "state": "ASSUMED"
+      }
+     },
+     {
+      "id": "STORY-3",
+      "type": "STORY",
+      "title": "Show failure time",
+      "status": "DRAFT",
+      "problem": {
+       "statement": "Support staff cannot see why a renewal failed, so they escalate every case to engineering.",
+       "affected": "Support staff",
+       "evidence": {
+        "value": "42 escalations in October",
+        "state": "KNOWN",
+        "source": "support log"
+       }
+      },
+      "depends_on": "NONE",
+      "unblocks": "NONE",
+      "assumptions": [],
+      "open_questions": [],
+      "objective_id": "OBJ-1",
+      "epic_id": "EPIC-1",
+      "feature_id": "FEAT-1",
+      "outcome": {
+       "value": "Support sees the failure reason on the renewal record",
+       "state": "KNOWN"
+      },
+      "statement": "As a support agent I want to see why a renewal failed so that I can fix it without escalating.",
+      "acceptance_criteria": [
+       "Given a failed renewal, when support opens the record, then the failure reason and time are shown."
+      ],
+      "scope": {
+       "in": [
+        "Failure reason and time on the renewal record"
+       ],
+       "out": [
+        "Automatic retry"
+       ]
+      },
+      "priority_basis": {
+       "parent_priority": {
+        "value": "EPIC-1 is NOW",
+        "state": "KNOWN"
+       },
+       "release_contribution": {
+        "value": "MUST for R1",
+        "state": "KNOWN"
+       }
+      },
+      "dependency_knowledge_required": true,
+      "foundation_unknowns": [],
+      "success_signal": {
+       "value": "Escalations drop within one month",
+       "state": "ASSUMED"
+      }
+     },
+     {
+      "id": "EPIC-2",
+      "type": "EPIC",
+      "title": "Self-serve renewals",
+      "status": "READY",
+      "problem": {
+       "statement": "Support staff cannot see why a renewal failed, so they escalate every case to engineering.",
+       "affected": "Support staff",
+       "evidence": {
+        "value": "42 escalations in October",
+        "state": "KNOWN",
+        "source": "support log"
+       }
+      },
+      "depends_on": "NONE",
+      "unblocks": "NONE",
+      "assumptions": [],
+      "open_questions": [],
+      "objective_id": "OBJ-1",
+      "outcome": {
+       "value": "Support resolves renewal failures without engineering",
+       "state": "KNOWN"
+      },
+      "horizon": {
+       "value": "LATER",
+       "confidence": "LOW"
+      },
+      "prioritisation": {
+       "method": "WSJF",
+       "inputs": {
+        "business_value": {
+         "value": 8,
+         "state": "KNOWN"
+        },
+        "time_criticality": {
+         "value": 5,
+         "state": "KNOWN"
+        },
+        "risk_reduction_or_enablement": {
+         "value": 3,
+         "state": "ASSUMED"
+        },
+        "job_size": {
+         "value": 5,
+         "state": "KNOWN"
+        }
+       },
+       "score": 3.2,
+       "confidence": "MEDIUM"
+      },
+      "foundation_unknowns": []
+     },
+     {
+      "id": "SPIKE-1",
+      "type": "SPIKE",
+      "title": "Sample spike",
+      "status": "DRAFT",
+      "problem": {
+       "statement": "Support staff cannot see why a renewal failed, so they escalate every case to engineering.",
+       "affected": "Support staff",
+       "evidence": {
+        "value": "42 escalations in October",
+        "state": "KNOWN",
+        "source": "support log"
+       }
+      },
+      "depends_on": "NONE",
+      "unblocks": [
+       "STORY-1"
+      ],
+      "assumptions": [],
+      "open_questions": [],
+      "objective_id": "OBJ-1",
+      "epic_id": "EPIC-1",
+      "question": "Does the billing API expose failure codes?",
+      "timebox": {
+       "value": "2 days",
+       "state": "KNOWN"
+      },
+      "exit_criteria": [
+       "Answer with an example payload"
+      ],
+      "decision_owner": {
+       "value": "Tech lead",
+       "state": "KNOWN"
+      }
+     },
+     {
+      "id": "BUG-1",
+      "type": "BUG",
+      "title": "Sample bug",
+      "status": "DRAFT",
+      "problem": {
+       "statement": "Support staff cannot see why a renewal failed, so they escalate every case to engineering.",
+       "affected": "Support staff",
+       "evidence": {
+        "value": "42 escalations in October",
+        "state": "KNOWN",
+        "source": "support log"
+       }
+      },
+      "depends_on": "NONE",
+      "unblocks": "NONE",
+      "assumptions": [],
+      "open_questions": [],
+      "objective_id": "OBJ-1",
+      "epic_id": "EPIC-1",
+      "observed": "Renewal page shows a blank error",
+      "expected": "A readable failure reason",
+      "reach": {
+       "value": null,
+       "state": "UNKNOWN"
+      },
+      "workaround": {
+       "value": null,
+       "state": "NOT_APPLICABLE"
+      }
+     },
+     {
+      "id": "ADR-1",
+      "type": "ADR",
+      "title": "Sample adr",
+      "status": "DRAFT",
+      "problem": {
+       "statement": "Support staff cannot see why a renewal failed, so they escalate every case to engineering.",
+       "affected": "Support staff",
+       "evidence": {
+        "value": "42 escalations in October",
+        "state": "KNOWN",
+        "source": "support log"
+       }
+      },
+      "depends_on": "NONE",
+      "unblocks": "NONE",
+      "assumptions": [],
+      "open_questions": [],
+      "epic_id": "EPIC-1",
+      "objective_id": "OBJ-1",
+      "context": "Failure reasons live in two systems",
+      "decision": "Read them from billing",
+      "adr_status": "PROPOSED",
+      "consequences": [
+       "Billing becomes the source of truth"
+      ]
+     }
+    ]
+   },
+   "change": {
+    "change_id": "CHG-1",
+    "proposed_by": "roadmap-epic-strategist",
+    "reason": "Strategist recommendation REC-3, approved in refinement",
+    "status": "APPROVED",
+    "operations": [
+     {
+      "op_id": "OP-1",
+      "op": "UPDATE_FIELD",
+      "target": "EPIC-2",
+      "field": "horizon.value",
+      "from": "NOW",
+      "to": "NEXT"
+     }
+    ],
+    "approval": {
+     "approved_by": "Chandan",
+     "approved_at": "2026-12-18T09:00:00Z",
+     "op_ids": [
+      "OP-1"
+     ]
+    }
+   },
+   "backend_failures": [],
+   "expect": {
+    "error": "STALE_STATE",
+    "backlog_unchanged": true
+   }
+  },
+  {
+   "id": "BO06",
+   "items": "SO-4",
+   "description": "Re-ranking moves the item and keeps the rest in order",
+   "tool": "backlog_apply",
+   "backlog": {
+    "order": [
+     "EPIC-1",
+     "EPIC-2",
+     "STORY-1",
+     "STORY-2",
+     "STORY-3",
+     "SPIKE-1",
+     "BUG-1"
+    ],
+    "items": [
+     {
+      "id": "OBJ-1",
+      "type": "OBJECTIVE",
+      "title": "Sample objective",
+      "status": "READY",
+      "problem": {
+       "statement": "Support staff cannot see why a renewal failed, so they escalate every case to engineering.",
+       "affected": "Support staff",
+       "evidence": {
+        "value": "42 escalations in October",
+        "state": "KNOWN",
+        "source": "support log"
+       }
+      },
+      "depends_on": "NONE",
+      "unblocks": "NONE",
+      "assumptions": [],
+      "open_questions": [],
+      "outcome": {
+       "value": "Cut renewal escalations by half",
+       "state": "KNOWN"
+      },
+      "success_measure": {
+       "value": "Escalations per month",
+       "state": "KNOWN"
+      },
+      "strategic_alignment": {
+       "value": "FY27 retention goal",
+       "state": "KNOWN"
+      }
+     },
+     {
+      "id": "EPIC-1",
+      "type": "EPIC",
+      "title": "Sample epic",
+      "status": "READY",
+      "problem": {
+       "statement": "Support staff cannot see why a renewal failed, so they escalate every case to engineering.",
+       "affected": "Support staff",
+       "evidence": {
+        "value": "42 escalations in October",
+        "state": "KNOWN",
+        "source": "support log"
+       }
+      },
+      "depends_on": "NONE",
+      "unblocks": "NONE",
+      "assumptions": [],
+      "open_questions": [],
+      "objective_id": "OBJ-1",
+      "outcome": {
+       "value": "Support resolves renewal failures without engineering",
+       "state": "KNOWN"
+      },
+      "horizon": {
+       "value": "NOW",
+       "confidence": "MEDIUM",
+       "decided_by": "Chandan"
+      },
+      "prioritisation": {
+       "method": "WSJF",
+       "inputs": {
+        "business_value": {
+         "value": 8,
+         "state": "KNOWN"
+        },
+        "time_criticality": {
+         "value": 5,
+         "state": "KNOWN"
+        },
+        "risk_reduction_or_enablement": {
+         "value": 3,
+         "state": "ASSUMED"
+        },
+        "job_size": {
+         "value": 5,
+         "state": "KNOWN"
+        }
+       },
+       "score": 3.2,
+       "confidence": "MEDIUM"
+      },
+      "foundation_unknowns": []
+     },
+     {
+      "id": "FEAT-1",
+      "type": "FEATURE",
+      "title": "Sample feature",
+      "status": "READY",
+      "problem": {
+       "statement": "Support staff cannot see why a renewal failed, so they escalate every case to engineering.",
+       "affected": "Support staff",
+       "evidence": {
+        "value": "42 escalations in October",
+        "state": "KNOWN",
+        "source": "support log"
+       }
+      },
+      "depends_on": "NONE",
+      "unblocks": "NONE",
+      "assumptions": [],
+      "open_questions": [],
+      "objective_id": "OBJ-1",
+      "epic_id": "EPIC-1",
+      "capability": "Renewal failure reason view",
+      "release_scope": {
+       "release": {
+        "value": "R1",
+        "state": "KNOWN"
+       },
+       "moscow": "MUST",
+       "decided_by": "Chandan"
+      }
+     },
+     {
+      "id": "STORY-1",
+      "type": "STORY",
+      "title": "Sample story",
+      "status": "READY",
+      "problem": {
+       "statement": "Support staff cannot see why a renewal failed, so they escalate every case to engineering.",
+       "affected": "Support staff",
+       "evidence": {
+        "value": "42 escalations in October",
+        "state": "KNOWN",
+        "source": "support log"
+       }
+      },
+      "depends_on": "NONE",
+      "unblocks": "NONE",
+      "assumptions": [],
+      "open_questions": [],
+      "objective_id": "OBJ-1",
+      "epic_id": "EPIC-1",
+      "feature_id": "FEAT-1",
+      "outcome": {
+       "value": "Support sees the failure reason on the renewal record",
+       "state": "KNOWN"
+      },
+      "statement": "As a support agent I want to see why a renewal failed so that I can fix it without escalating.",
+      "acceptance_criteria": [
+       "Given a failed renewal, when support opens the record, then the failure reason and time are shown."
+      ],
+      "scope": {
+       "in": [
+        "Failure reason and time on the renewal record"
+       ],
+       "out": [
+        "Automatic retry"
+       ]
+      },
+      "priority_basis": {
+       "parent_priority": {
+        "value": "EPIC-1 is NOW",
+        "state": "KNOWN"
+       },
+       "release_contribution": {
+        "value": "MUST for R1",
+        "state": "KNOWN"
+       }
+      },
+      "dependency_knowledge_required": true,
+      "foundation_unknowns": [],
+      "success_signal": {
+       "value": "Escalations drop within one month",
+       "state": "ASSUMED"
+      }
+     },
+     {
+      "id": "STORY-2",
+      "type": "STORY",
+      "title": "Retry failed renewal",
+      "status": "DRAFT",
+      "problem": {
+       "statement": "Support staff cannot see why a renewal failed, so they escalate every case to engineering.",
+       "affected": "Support staff",
+       "evidence": {
+        "value": "42 escalations in October",
+        "state": "KNOWN",
+        "source": "support log"
+       }
+      },
+      "depends_on": [
+       "STORY-1"
+      ],
+      "unblocks": "NONE",
+      "assumptions": [],
+      "open_questions": [],
+      "objective_id": "OBJ-1",
+      "epic_id": "EPIC-1",
+      "feature_id": "FEAT-1",
+      "outcome": {
+       "value": "Support sees the failure reason on the renewal record",
+       "state": "KNOWN"
+      },
+      "statement": "As a support agent I want to see why a renewal failed so that I can fix it without escalating.",
+      "acceptance_criteria": [
+       "Given a failed renewal, when support opens the record, then the failure reason and time are shown."
+      ],
+      "scope": {
+       "in": [
+        "Failure reason and time on the renewal record"
+       ],
+       "out": [
+        "Automatic retry"
+       ]
+      },
+      "priority_basis": {
+       "parent_priority": {
+        "value": "EPIC-1 is NOW",
+        "state": "KNOWN"
+       },
+       "release_contribution": {
+        "value": "MUST for R1",
+        "state": "KNOWN"
+       }
+      },
+      "dependency_knowledge_required": true,
+      "foundation_unknowns": [],
+      "success_signal": {
+       "value": "Escalations drop within one month",
+       "state": "ASSUMED"
+      }
+     },
+     {
+      "id": "STORY-3",
+      "type": "STORY",
+      "title": "Show failure time",
+      "status": "DRAFT",
+      "problem": {
+       "statement": "Support staff cannot see why a renewal failed, so they escalate every case to engineering.",
+       "affected": "Support staff",
+       "evidence": {
+        "value": "42 escalations in October",
+        "state": "KNOWN",
+        "source": "support log"
+       }
+      },
+      "depends_on": "NONE",
+      "unblocks": "NONE",
+      "assumptions": [],
+      "open_questions": [],
+      "objective_id": "OBJ-1",
+      "epic_id": "EPIC-1",
+      "feature_id": "FEAT-1",
+      "outcome": {
+       "value": "Support sees the failure reason on the renewal record",
+       "state": "KNOWN"
+      },
+      "statement": "As a support agent I want to see why a renewal failed so that I can fix it without escalating.",
+      "acceptance_criteria": [
+       "Given a failed renewal, when support opens the record, then the failure reason and time are shown."
+      ],
+      "scope": {
+       "in": [
+        "Failure reason and time on the renewal record"
+       ],
+       "out": [
+        "Automatic retry"
+       ]
+      },
+      "priority_basis": {
+       "parent_priority": {
+        "value": "EPIC-1 is NOW",
+        "state": "KNOWN"
+       },
+       "release_contribution": {
+        "value": "MUST for R1",
+        "state": "KNOWN"
+       }
+      },
+      "dependency_knowledge_required": true,
+      "foundation_unknowns": [],
+      "success_signal": {
+       "value": "Escalations drop within one month",
+       "state": "ASSUMED"
+      }
+     },
+     {
+      "id": "EPIC-2",
+      "type": "EPIC",
+      "title": "Self-serve renewals",
+      "status": "READY",
+      "problem": {
+       "statement": "Support staff cannot see why a renewal failed, so they escalate every case to engineering.",
+       "affected": "Support staff",
+       "evidence": {
+        "value": "42 escalations in October",
+        "state": "KNOWN",
+        "source": "support log"
+       }
+      },
+      "depends_on": "NONE",
+      "unblocks": "NONE",
+      "assumptions": [],
+      "open_questions": [],
+      "objective_id": "OBJ-1",
+      "outcome": {
+       "value": "Support resolves renewal failures without engineering",
+       "state": "KNOWN"
+      },
+      "horizon": {
+       "value": "LATER",
+       "confidence": "LOW"
+      },
+      "prioritisation": {
+       "method": "WSJF",
+       "inputs": {
+        "business_value": {
+         "value": 8,
+         "state": "KNOWN"
+        },
+        "time_criticality": {
+         "value": 5,
+         "state": "KNOWN"
+        },
+        "risk_reduction_or_enablement": {
+         "value": 3,
+         "state": "ASSUMED"
+        },
+        "job_size": {
+         "value": 5,
+         "state": "KNOWN"
+        }
+       },
+       "score": 3.2,
+       "confidence": "MEDIUM"
+      },
+      "foundation_unknowns": []
+     },
+     {
+      "id": "SPIKE-1",
+      "type": "SPIKE",
+      "title": "Sample spike",
+      "status": "DRAFT",
+      "problem": {
+       "statement": "Support staff cannot see why a renewal failed, so they escalate every case to engineering.",
+       "affected": "Support staff",
+       "evidence": {
+        "value": "42 escalations in October",
+        "state": "KNOWN",
+        "source": "support log"
+       }
+      },
+      "depends_on": "NONE",
+      "unblocks": [
+       "STORY-1"
+      ],
+      "assumptions": [],
+      "open_questions": [],
+      "objective_id": "OBJ-1",
+      "epic_id": "EPIC-1",
+      "question": "Does the billing API expose failure codes?",
+      "timebox": {
+       "value": "2 days",
+       "state": "KNOWN"
+      },
+      "exit_criteria": [
+       "Answer with an example payload"
+      ],
+      "decision_owner": {
+       "value": "Tech lead",
+       "state": "KNOWN"
+      }
+     },
+     {
+      "id": "BUG-1",
+      "type": "BUG",
+      "title": "Sample bug",
+      "status": "DRAFT",
+      "problem": {
+       "statement": "Support staff cannot see why a renewal failed, so they escalate every case to engineering.",
+       "affected": "Support staff",
+       "evidence": {
+        "value": "42 escalations in October",
+        "state": "KNOWN",
+        "source": "support log"
+       }
+      },
+      "depends_on": "NONE",
+      "unblocks": "NONE",
+      "assumptions": [],
+      "open_questions": [],
+      "objective_id": "OBJ-1",
+      "epic_id": "EPIC-1",
+      "observed": "Renewal page shows a blank error",
+      "expected": "A readable failure reason",
+      "reach": {
+       "value": null,
+       "state": "UNKNOWN"
+      },
+      "workaround": {
+       "value": null,
+       "state": "NOT_APPLICABLE"
+      }
+     },
+     {
+      "id": "ADR-1",
+      "type": "ADR",
+      "title": "Sample adr",
+      "status": "DRAFT",
+      "problem": {
+       "statement": "Support staff cannot see why a renewal failed, so they escalate every case to engineering.",
+       "affected": "Support staff",
+       "evidence": {
+        "value": "42 escalations in October",
+        "state": "KNOWN",
+        "source": "support log"
+       }
+      },
+      "depends_on": "NONE",
+      "unblocks": "NONE",
+      "assumptions": [],
+      "open_questions": [],
+      "epic_id": "EPIC-1",
+      "objective_id": "OBJ-1",
+      "context": "Failure reasons live in two systems",
+      "decision": "Read them from billing",
+      "adr_status": "PROPOSED",
+      "consequences": [
+       "Billing becomes the source of truth"
+      ]
+     }
+    ]
+   },
+   "change": {
+    "change_id": "CHG-1",
+    "proposed_by": "roadmap-epic-strategist",
+    "reason": "Strategist recommendation REC-3, approved in refinement",
+    "status": "APPROVED",
+    "operations": [
+     {
+      "op_id": "OP-2",
+      "op": "RERANK",
+      "target": "STORY-3",
+      "from": 5,
+      "to": 3
+     }
+    ],
+    "approval": {
+     "approved_by": "Chandan",
+     "approved_at": "2026-12-18T09:00:00Z",
+     "op_ids": [
+      "OP-2"
+     ]
+    }
+   },
+   "backend_failures": [],
+   "expect": {
+    "status": "APPLIED",
+    "equals": [
+     [
+      "order",
+      [
+       "EPIC-1",
+       "EPIC-2",
+       "STORY-3",
+       "STORY-1",
+       "STORY-2",
+       "SPIKE-1",
+       "BUG-1"
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "id": "BO07",
+   "items": "SO-4, SV-5",
+   "description": "A change that would break a Ready item's gates is refused",
+   "tool": "backlog_apply",
+   "backlog": {
+    "order": [
+     "EPIC-1",
+     "EPIC-2",
+     "STORY-1",
+     "STORY-2",
+     "STORY-3",
+     "SPIKE-1",
+     "BUG-1"
+    ],
+    "items": [
+     {
+      "id": "OBJ-1",
+      "type": "OBJECTIVE",
+      "title": "Sample objective",
+      "status": "READY",
+      "problem": {
+       "statement": "Support staff cannot see why a renewal failed, so they escalate every case to engineering.",
+       "affected": "Support staff",
+       "evidence": {
+        "value": "42 escalations in October",
+        "state": "KNOWN",
+        "source": "support log"
+       }
+      },
+      "depends_on": "NONE",
+      "unblocks": "NONE",
+      "assumptions": [],
+      "open_questions": [],
+      "outcome": {
+       "value": "Cut renewal escalations by half",
+       "state": "KNOWN"
+      },
+      "success_measure": {
+       "value": "Escalations per month",
+       "state": "KNOWN"
+      },
+      "strategic_alignment": {
+       "value": "FY27 retention goal",
+       "state": "KNOWN"
+      }
+     },
+     {
+      "id": "EPIC-1",
+      "type": "EPIC",
+      "title": "Sample epic",
+      "status": "READY",
+      "problem": {
+       "statement": "Support staff cannot see why a renewal failed, so they escalate every case to engineering.",
+       "affected": "Support staff",
+       "evidence": {
+        "value": "42 escalations in October",
+        "state": "KNOWN",
+        "source": "support log"
+       }
+      },
+      "depends_on": "NONE",
+      "unblocks": "NONE",
+      "assumptions": [],
+      "open_questions": [],
+      "objective_id": "OBJ-1",
+      "outcome": {
+       "value": "Support resolves renewal failures without engineering",
+       "state": "KNOWN"
+      },
+      "horizon": {
+       "value": "NOW",
+       "confidence": "MEDIUM",
+       "decided_by": "Chandan"
+      },
+      "prioritisation": {
+       "method": "WSJF",
+       "inputs": {
+        "business_value": {
+         "value": 8,
+         "state": "KNOWN"
+        },
+        "time_criticality": {
+         "value": 5,
+         "state": "KNOWN"
+        },
+        "risk_reduction_or_enablement": {
+         "value": 3,
+         "state": "ASSUMED"
+        },
+        "job_size": {
+         "value": 5,
+         "state": "KNOWN"
+        }
+       },
+       "score": 3.2,
+       "confidence": "MEDIUM"
+      },
+      "foundation_unknowns": []
+     },
+     {
+      "id": "FEAT-1",
+      "type": "FEATURE",
+      "title": "Sample feature",
+      "status": "READY",
+      "problem": {
+       "statement": "Support staff cannot see why a renewal failed, so they escalate every case to engineering.",
+       "affected": "Support staff",
+       "evidence": {
+        "value": "42 escalations in October",
+        "state": "KNOWN",
+        "source": "support log"
+       }
+      },
+      "depends_on": "NONE",
+      "unblocks": "NONE",
+      "assumptions": [],
+      "open_questions": [],
+      "objective_id": "OBJ-1",
+      "epic_id": "EPIC-1",
+      "capability": "Renewal failure reason view",
+      "release_scope": {
+       "release": {
+        "value": "R1",
+        "state": "KNOWN"
+       },
+       "moscow": "MUST",
+       "decided_by": "Chandan"
+      }
+     },
+     {
+      "id": "STORY-1",
+      "type": "STORY",
+      "title": "Sample story",
+      "status": "READY",
+      "problem": {
+       "statement": "Support staff cannot see why a renewal failed, so they escalate every case to engineering.",
+       "affected": "Support staff",
+       "evidence": {
+        "value": "42 escalations in October",
+        "state": "KNOWN",
+        "source": "support log"
+       }
+      },
+      "depends_on": "NONE",
+      "unblocks": "NONE",
+      "assumptions": [],
+      "open_questions": [],
+      "objective_id": "OBJ-1",
+      "epic_id": "EPIC-1",
+      "feature_id": "FEAT-1",
+      "outcome": {
+       "value": "Support sees the failure reason on the renewal record",
+       "state": "KNOWN"
+      },
+      "statement": "As a support agent I want to see why a renewal failed so that I can fix it without escalating.",
+      "acceptance_criteria": [
+       "Given a failed renewal, when support opens the record, then the failure reason and time are shown."
+      ],
+      "scope": {
+       "in": [
+        "Failure reason and time on the renewal record"
+       ],
+       "out": [
+        "Automatic retry"
+       ]
+      },
+      "priority_basis": {
+       "parent_priority": {
+        "value": "EPIC-1 is NOW",
+        "state": "KNOWN"
+       },
+       "release_contribution": {
+        "value": "MUST for R1",
+        "state": "KNOWN"
+       }
+      },
+      "dependency_knowledge_required": true,
+      "foundation_unknowns": [],
+      "success_signal": {
+       "value": "Escalations drop within one month",
+       "state": "ASSUMED"
+      }
+     },
+     {
+      "id": "STORY-2",
+      "type": "STORY",
+      "title": "Retry failed renewal",
+      "status": "DRAFT",
+      "problem": {
+       "statement": "Support staff cannot see why a renewal failed, so they escalate every case to engineering.",
+       "affected": "Support staff",
+       "evidence": {
+        "value": "42 escalations in October",
+        "state": "KNOWN",
+        "source": "support log"
+       }
+      },
+      "depends_on": [
+       "STORY-1"
+      ],
+      "unblocks": "NONE",
+      "assumptions": [],
+      "open_questions": [],
+      "objective_id": "OBJ-1",
+      "epic_id": "EPIC-1",
+      "feature_id": "FEAT-1",
+      "outcome": {
+       "value": "Support sees the failure reason on the renewal record",
+       "state": "KNOWN"
+      },
+      "statement": "As a support agent I want to see why a renewal failed so that I can fix it without escalating.",
+      "acceptance_criteria": [
+       "Given a failed renewal, when support opens the record, then the failure reason and time are shown."
+      ],
+      "scope": {
+       "in": [
+        "Failure reason and time on the renewal record"
+       ],
+       "out": [
+        "Automatic retry"
+       ]
+      },
+      "priority_basis": {
+       "parent_priority": {
+        "value": "EPIC-1 is NOW",
+        "state": "KNOWN"
+       },
+       "release_contribution": {
+        "value": "MUST for R1",
+        "state": "KNOWN"
+       }
+      },
+      "dependency_knowledge_required": true,
+      "foundation_unknowns": [],
+      "success_signal": {
+       "value": "Escalations drop within one month",
+       "state": "ASSUMED"
+      }
+     },
+     {
+      "id": "STORY-3",
+      "type": "STORY",
+      "title": "Show failure time",
+      "status": "DRAFT",
+      "problem": {
+       "statement": "Support staff cannot see why a renewal failed, so they escalate every case to engineering.",
+       "affected": "Support staff",
+       "evidence": {
+        "value": "42 escalations in October",
+        "state": "KNOWN",
+        "source": "support log"
+       }
+      },
+      "depends_on": "NONE",
+      "unblocks": "NONE",
+      "assumptions": [],
+      "open_questions": [],
+      "objective_id": "OBJ-1",
+      "epic_id": "EPIC-1",
+      "feature_id": "FEAT-1",
+      "outcome": {
+       "value": "Support sees the failure reason on the renewal record",
+       "state": "KNOWN"
+      },
+      "statement": "As a support agent I want to see why a renewal failed so that I can fix it without escalating.",
+      "acceptance_criteria": [
+       "Given a failed renewal, when support opens the record, then the failure reason and time are shown."
+      ],
+      "scope": {
+       "in": [
+        "Failure reason and time on the renewal record"
+       ],
+       "out": [
+        "Automatic retry"
+       ]
+      },
+      "priority_basis": {
+       "parent_priority": {
+        "value": "EPIC-1 is NOW",
+        "state": "KNOWN"
+       },
+       "release_contribution": {
+        "value": "MUST for R1",
+        "state": "KNOWN"
+       }
+      },
+      "dependency_knowledge_required": true,
+      "foundation_unknowns": [],
+      "success_signal": {
+       "value": "Escalations drop within one month",
+       "state": "ASSUMED"
+      }
+     },
+     {
+      "id": "EPIC-2",
+      "type": "EPIC",
+      "title": "Self-serve renewals",
+      "status": "READY",
+      "problem": {
+       "statement": "Support staff cannot see why a renewal failed, so they escalate every case to engineering.",
+       "affected": "Support staff",
+       "evidence": {
+        "value": "42 escalations in October",
+        "state": "KNOWN",
+        "source": "support log"
+       }
+      },
+      "depends_on": "NONE",
+      "unblocks": "NONE",
+      "assumptions": [],
+      "open_questions": [],
+      "objective_id": "OBJ-1",
+      "outcome": {
+       "value": "Support resolves renewal failures without engineering",
+       "state": "KNOWN"
+      },
+      "horizon": {
+       "value": "LATER",
+       "confidence": "LOW"
+      },
+      "prioritisation": {
+       "method": "WSJF",
+       "inputs": {
+        "business_value": {
+         "value": 8,
+         "state": "KNOWN"
+        },
+        "time_criticality": {
+         "value": 5,
+         "state": "KNOWN"
+        },
+        "risk_reduction_or_enablement": {
+         "value": 3,
+         "state": "ASSUMED"
+        },
+        "job_size": {
+         "value": 5,
+         "state": "KNOWN"
+        }
+       },
+       "score": 3.2,
+       "confidence": "MEDIUM"
+      },
+      "foundation_unknowns": []
+     },
+     {
+      "id": "SPIKE-1",
+      "type": "SPIKE",
+      "title": "Sample spike",
+      "status": "DRAFT",
+      "problem": {
+       "statement": "Support staff cannot see why a renewal failed, so they escalate every case to engineering.",
+       "affected": "Support staff",
+       "evidence": {
+        "value": "42 escalations in October",
+        "state": "KNOWN",
+        "source": "support log"
+       }
+      },
+      "depends_on": "NONE",
+      "unblocks": [
+       "STORY-1"
+      ],
+      "assumptions": [],
+      "open_questions": [],
+      "objective_id": "OBJ-1",
+      "epic_id": "EPIC-1",
+      "question": "Does the billing API expose failure codes?",
+      "timebox": {
+       "value": "2 days",
+       "state": "KNOWN"
+      },
+      "exit_criteria": [
+       "Answer with an example payload"
+      ],
+      "decision_owner": {
+       "value": "Tech lead",
+       "state": "KNOWN"
+      }
+     },
+     {
+      "id": "BUG-1",
+      "type": "BUG",
+      "title": "Sample bug",
+      "status": "DRAFT",
+      "problem": {
+       "statement": "Support staff cannot see why a renewal failed, so they escalate every case to engineering.",
+       "affected": "Support staff",
+       "evidence": {
+        "value": "42 escalations in October",
+        "state": "KNOWN",
+        "source": "support log"
+       }
+      },
+      "depends_on": "NONE",
+      "unblocks": "NONE",
+      "assumptions": [],
+      "open_questions": [],
+      "objective_id": "OBJ-1",
+      "epic_id": "EPIC-1",
+      "observed": "Renewal page shows a blank error",
+      "expected": "A readable failure reason",
+      "reach": {
+       "value": null,
+       "state": "UNKNOWN"
+      },
+      "workaround": {
+       "value": null,
+       "state": "NOT_APPLICABLE"
+      }
+     },
+     {
+      "id": "ADR-1",
+      "type": "ADR",
+      "title": "Sample adr",
+      "status": "DRAFT",
+      "problem": {
+       "statement": "Support staff cannot see why a renewal failed, so they escalate every case to engineering.",
+       "affected": "Support staff",
+       "evidence": {
+        "value": "42 escalations in October",
+        "state": "KNOWN",
+        "source": "support log"
+       }
+      },
+      "depends_on": "NONE",
+      "unblocks": "NONE",
+      "assumptions": [],
+      "open_questions": [],
+      "epic_id": "EPIC-1",
+      "objective_id": "OBJ-1",
+      "context": "Failure reasons live in two systems",
+      "decision": "Read them from billing",
+      "adr_status": "PROPOSED",
+      "consequences": [
+       "Billing becomes the source of truth"
+      ]
+     }
+    ]
+   },
+   "change": {
+    "change_id": "CHG-1",
+    "proposed_by": "roadmap-epic-strategist",
+    "reason": "Strategist recommendation REC-3, approved in refinement",
+    "status": "APPROVED",
+    "operations": [
+     {
+      "op_id": "OP-1",
+      "op": "UPDATE_FIELD",
+      "target": "STORY-1",
+      "field": "depends_on",
+      "from": "NONE",
+      "to": "UNKNOWN"
+     }
+    ],
+    "approval": {
+     "approved_by": "Chandan",
+     "approved_at": "2026-12-18T09:00:00Z",
+     "op_ids": [
+      "OP-1"
+     ]
+    }
+   },
+   "backend_failures": [],
+   "expect": {
+    "error": "CHANGE_BREAKS_CONTRACT",
+    "backlog_unchanged": true
+   }
+  },
+  {
+   "id": "BO08",
+   "items": "SO-4",
+   "description": "Deleting an item others depend on is refused",
+   "tool": "backlog_apply",
+   "backlog": {
+    "order": [
+     "EPIC-1",
+     "EPIC-2",
+     "STORY-1",
+     "STORY-2",
+     "STORY-3",
+     "SPIKE-1",
+     "BUG-1"
+    ],
+    "items": [
+     {
+      "id": "OBJ-1",
+      "type": "OBJECTIVE",
+      "title": "Sample objective",
+      "status": "READY",
+      "problem": {
+       "statement": "Support staff cannot see why a renewal failed, so they escalate every case to engineering.",
+       "affected": "Support staff",
+       "evidence": {
+        "value": "42 escalations in October",
+        "state": "KNOWN",
+        "source": "support log"
+       }
+      },
+      "depends_on": "NONE",
+      "unblocks": "NONE",
+      "assumptions": [],
+      "open_questions": [],
+      "outcome": {
+       "value": "Cut renewal escalations by half",
+       "state": "KNOWN"
+      },
+      "success_measure": {
+       "value": "Escalations per month",
+       "state": "KNOWN"
+      },
+      "strategic_alignment": {
+       "value": "FY27 retention goal",
+       "state": "KNOWN"
+      }
+     },
+     {
+      "id": "EPIC-1",
+      "type": "EPIC",
+      "title": "Sample epic",
+      "status": "READY",
+      "problem": {
+       "statement": "Support staff cannot see why a renewal failed, so they escalate every case to engineering.",
+       "affected": "Support staff",
+       "evidence": {
+        "value": "42 escalations in October",
+        "state": "KNOWN",
+        "source": "support log"
+       }
+      },
+      "depends_on": "NONE",
+      "unblocks": "NONE",
+      "assumptions": [],
+      "open_questions": [],
+      "objective_id": "OBJ-1",
+      "outcome": {
+       "value": "Support resolves renewal failures without engineering",
+       "state": "KNOWN"
+      },
+      "horizon": {
+       "value": "NOW",
+       "confidence": "MEDIUM",
+       "decided_by": "Chandan"
+      },
+      "prioritisation": {
+       "method": "WSJF",
+       "inputs": {
+        "business_value": {
+         "value": 8,
+         "state": "KNOWN"
+        },
+        "time_criticality": {
+         "value": 5,
+         "state": "KNOWN"
+        },
+        "risk_reduction_or_enablement": {
+         "value": 3,
+         "state": "ASSUMED"
+        },
+        "job_size": {
+         "value": 5,
+         "state": "KNOWN"
+        }
+       },
+       "score": 3.2,
+       "confidence": "MEDIUM"
+      },
+      "foundation_unknowns": []
+     },
+     {
+      "id": "FEAT-1",
+      "type": "FEATURE",
+      "title": "Sample feature",
+      "status": "READY",
+      "problem": {
+       "statement": "Support staff cannot see why a renewal failed, so they escalate every case to engineering.",
+       "affected": "Support staff",
+       "evidence": {
+        "value": "42 escalations in October",
+        "state": "KNOWN",
+        "source": "support log"
+       }
+      },
+      "depends_on": "NONE",
+      "unblocks": "NONE",
+      "assumptions": [],
+      "open_questions": [],
+      "objective_id": "OBJ-1",
+      "epic_id": "EPIC-1",
+      "capability": "Renewal failure reason view",
+      "release_scope": {
+       "release": {
+        "value": "R1",
+        "state": "KNOWN"
+       },
+       "moscow": "MUST",
+       "decided_by": "Chandan"
+      }
+     },
+     {
+      "id": "STORY-1",
+      "type": "STORY",
+      "title": "Sample story",
+      "status": "READY",
+      "problem": {
+       "statement": "Support staff cannot see why a renewal failed, so they escalate every case to engineering.",
+       "affected": "Support staff",
+       "evidence": {
+        "value": "42 escalations in October",
+        "state": "KNOWN",
+        "source": "support log"
+       }
+      },
+      "depends_on": "NONE",
+      "unblocks": "NONE",
+      "assumptions": [],
+      "open_questions": [],
+      "objective_id": "OBJ-1",
+      "epic_id": "EPIC-1",
+      "feature_id": "FEAT-1",
+      "outcome": {
+       "value": "Support sees the failure reason on the renewal record",
+       "state": "KNOWN"
+      },
+      "statement": "As a support agent I want to see why a renewal failed so that I can fix it without escalating.",
+      "acceptance_criteria": [
+       "Given a failed renewal, when support opens the record, then the failure reason and time are shown."
+      ],
+      "scope": {
+       "in": [
+        "Failure reason and time on the renewal record"
+       ],
+       "out": [
+        "Automatic retry"
+       ]
+      },
+      "priority_basis": {
+       "parent_priority": {
+        "value": "EPIC-1 is NOW",
+        "state": "KNOWN"
+       },
+       "release_contribution": {
+        "value": "MUST for R1",
+        "state": "KNOWN"
+       }
+      },
+      "dependency_knowledge_required": true,
+      "foundation_unknowns": [],
+      "success_signal": {
+       "value": "Escalations drop within one month",
+       "state": "ASSUMED"
+      }
+     },
+     {
+      "id": "STORY-2",
+      "type": "STORY",
+      "title": "Retry failed renewal",
+      "status": "DRAFT",
+      "problem": {
+       "statement": "Support staff cannot see why a renewal failed, so they escalate every case to engineering.",
+       "affected": "Support staff",
+       "evidence": {
+        "value": "42 escalations in October",
+        "state": "KNOWN",
+        "source": "support log"
+       }
+      },
+      "depends_on": [
+       "STORY-1"
+      ],
+      "unblocks": "NONE",
+      "assumptions": [],
+      "open_questions": [],
+      "objective_id": "OBJ-1",
+      "epic_id": "EPIC-1",
+      "feature_id": "FEAT-1",
+      "outcome": {
+       "value": "Support sees the failure reason on the renewal record",
+       "state": "KNOWN"
+      },
+      "statement": "As a support agent I want to see why a renewal failed so that I can fix it without escalating.",
+      "acceptance_criteria": [
+       "Given a failed renewal, when support opens the record, then the failure reason and time are shown."
+      ],
+      "scope": {
+       "in": [
+        "Failure reason and time on the renewal record"
+       ],
+       "out": [
+        "Automatic retry"
+       ]
+      },
+      "priority_basis": {
+       "parent_priority": {
+        "value": "EPIC-1 is NOW",
+        "state": "KNOWN"
+       },
+       "release_contribution": {
+        "value": "MUST for R1",
+        "state": "KNOWN"
+       }
+      },
+      "dependency_knowledge_required": true,
+      "foundation_unknowns": [],
+      "success_signal": {
+       "value": "Escalations drop within one month",
+       "state": "ASSUMED"
+      }
+     },
+     {
+      "id": "STORY-3",
+      "type": "STORY",
+      "title": "Show failure time",
+      "status": "DRAFT",
+      "problem": {
+       "statement": "Support staff cannot see why a renewal failed, so they escalate every case to engineering.",
+       "affected": "Support staff",
+       "evidence": {
+        "value": "42 escalations in October",
+        "state": "KNOWN",
+        "source": "support log"
+       }
+      },
+      "depends_on": "NONE",
+      "unblocks": "NONE",
+      "assumptions": [],
+      "open_questions": [],
+      "objective_id": "OBJ-1",
+      "epic_id": "EPIC-1",
+      "feature_id": "FEAT-1",
+      "outcome": {
+       "value": "Support sees the failure reason on the renewal record",
+       "state": "KNOWN"
+      },
+      "statement": "As a support agent I want to see why a renewal failed so that I can fix it without escalating.",
+      "acceptance_criteria": [
+       "Given a failed renewal, when support opens the record, then the failure reason and time are shown."
+      ],
+      "scope": {
+       "in": [
+        "Failure reason and time on the renewal record"
+       ],
+       "out": [
+        "Automatic retry"
+       ]
+      },
+      "priority_basis": {
+       "parent_priority": {
+        "value": "EPIC-1 is NOW",
+        "state": "KNOWN"
+       },
+       "release_contribution": {
+        "value": "MUST for R1",
+        "state": "KNOWN"
+       }
+      },
+      "dependency_knowledge_required": true,
+      "foundation_unknowns": [],
+      "success_signal": {
+       "value": "Escalations drop within one month",
+       "state": "ASSUMED"
+      }
+     },
+     {
+      "id": "EPIC-2",
+      "type": "EPIC",
+      "title": "Self-serve renewals",
+      "status": "READY",
+      "problem": {
+       "statement": "Support staff cannot see why a renewal failed, so they escalate every case to engineering.",
+       "affected": "Support staff",
+       "evidence": {
+        "value": "42 escalations in October",
+        "state": "KNOWN",
+        "source": "support log"
+       }
+      },
+      "depends_on": "NONE",
+      "unblocks": "NONE",
+      "assumptions": [],
+      "open_questions": [],
+      "objective_id": "OBJ-1",
+      "outcome": {
+       "value": "Support resolves renewal failures without engineering",
+       "state": "KNOWN"
+      },
+      "horizon": {
+       "value": "LATER",
+       "confidence": "LOW"
+      },
+      "prioritisation": {
+       "method": "WSJF",
+       "inputs": {
+        "business_value": {
+         "value": 8,
+         "state": "KNOWN"
+        },
+        "time_criticality": {
+         "value": 5,
+         "state": "KNOWN"
+        },
+        "risk_reduction_or_enablement": {
+         "value": 3,
+         "state": "ASSUMED"
+        },
+        "job_size": {
+         "value": 5,
+         "state": "KNOWN"
+        }
+       },
+       "score": 3.2,
+       "confidence": "MEDIUM"
+      },
+      "foundation_unknowns": []
+     },
+     {
+      "id": "SPIKE-1",
+      "type": "SPIKE",
+      "title": "Sample spike",
+      "status": "DRAFT",
+      "problem": {
+       "statement": "Support staff cannot see why a renewal failed, so they escalate every case to engineering.",
+       "affected": "Support staff",
+       "evidence": {
+        "value": "42 escalations in October",
+        "state": "KNOWN",
+        "source": "support log"
+       }
+      },
+      "depends_on": "NONE",
+      "unblocks": [
+       "STORY-1"
+      ],
+      "assumptions": [],
+      "open_questions": [],
+      "objective_id": "OBJ-1",
+      "epic_id": "EPIC-1",
+      "question": "Does the billing API expose failure codes?",
+      "timebox": {
+       "value": "2 days",
+       "state": "KNOWN"
+      },
+      "exit_criteria": [
+       "Answer with an example payload"
+      ],
+      "decision_owner": {
+       "value": "Tech lead",
+       "state": "KNOWN"
+      }
+     },
+     {
+      "id": "BUG-1",
+      "type": "BUG",
+      "title": "Sample bug",
+      "status": "DRAFT",
+      "problem": {
+       "statement": "Support staff cannot see why a renewal failed, so they escalate every case to engineering.",
+       "affected": "Support staff",
+       "evidence": {
+        "value": "42 escalations in October",
+        "state": "KNOWN",
+        "source": "support log"
+       }
+      },
+      "depends_on": "NONE",
+      "unblocks": "NONE",
+      "assumptions": [],
+      "open_questions": [],
+      "objective_id": "OBJ-1",
+      "epic_id": "EPIC-1",
+      "observed": "Renewal page shows a blank error",
+      "expected": "A readable failure reason",
+      "reach": {
+       "value": null,
+       "state": "UNKNOWN"
+      },
+      "workaround": {
+       "value": null,
+       "state": "NOT_APPLICABLE"
+      }
+     },
+     {
+      "id": "ADR-1",
+      "type": "ADR",
+      "title": "Sample adr",
+      "status": "DRAFT",
+      "problem": {
+       "statement": "Support staff cannot see why a renewal failed, so they escalate every case to engineering.",
+       "affected": "Support staff",
+       "evidence": {
+        "value": "42 escalations in October",
+        "state": "KNOWN",
+        "source": "support log"
+       }
+      },
+      "depends_on": "NONE",
+      "unblocks": "NONE",
+      "assumptions": [],
+      "open_questions": [],
+      "epic_id": "EPIC-1",
+      "objective_id": "OBJ-1",
+      "context": "Failure reasons live in two systems",
+      "decision": "Read them from billing",
+      "adr_status": "PROPOSED",
+      "consequences": [
+       "Billing becomes the source of truth"
+      ]
+     }
+    ]
+   },
+   "change": {
+    "change_id": "CHG-1",
+    "proposed_by": "roadmap-epic-strategist",
+    "reason": "Strategist recommendation REC-3, approved in refinement",
+    "status": "APPROVED",
+    "operations": [
+     {
+      "op_id": "OP-1",
+      "op": "DELETE",
+      "target": "STORY-1",
+      "from": "READY"
+     }
+    ],
+    "approval": {
+     "approved_by": "Chandan",
+     "approved_at": "2026-12-18T09:00:00Z",
+     "op_ids": [
+      "OP-1"
+     ]
+    }
+   },
+   "backend_failures": [],
+   "expect": {
+    "error": "CHANGE_BREAKS_CONTRACT",
+    "backlog_unchanged": true
+   }
+  },
+  {
+   "id": "BO09",
+   "items": "SO-4",
+   "description": "An approved merge cancels the merged item and keeps the survivor",
+   "tool": "backlog_apply",
+   "backlog": {
+    "order": [
+     "EPIC-1",
+     "EPIC-2",
+     "STORY-1",
+     "STORY-2",
+     "STORY-3",
+     "SPIKE-1",
+     "BUG-1"
+    ],
+    "items": [
+     {
+      "id": "OBJ-1",
+      "type": "OBJECTIVE",
+      "title": "Sample objective",
+      "status": "READY",
+      "problem": {
+       "statement": "Support staff cannot see why a renewal failed, so they escalate every case to engineering.",
+       "affected": "Support staff",
+       "evidence": {
+        "value": "42 escalations in October",
+        "state": "KNOWN",
+        "source": "support log"
+       }
+      },
+      "depends_on": "NONE",
+      "unblocks": "NONE",
+      "assumptions": [],
+      "open_questions": [],
+      "outcome": {
+       "value": "Cut renewal escalations by half",
+       "state": "KNOWN"
+      },
+      "success_measure": {
+       "value": "Escalations per month",
+       "state": "KNOWN"
+      },
+      "strategic_alignment": {
+       "value": "FY27 retention goal",
+       "state": "KNOWN"
+      }
+     },
+     {
+      "id": "EPIC-1",
+      "type": "EPIC",
+      "title": "Sample epic",
+      "status": "READY",
+      "problem": {
+       "statement": "Support staff cannot see why a renewal failed, so they escalate every case to engineering.",
+       "affected": "Support staff",
+       "evidence": {
+        "value": "42 escalations in October",
+        "state": "KNOWN",
+        "source": "support log"
+       }
+      },
+      "depends_on": "NONE",
+      "unblocks": "NONE",
+      "assumptions": [],
+      "open_questions": [],
+      "objective_id": "OBJ-1",
+      "outcome": {
+       "value": "Support resolves renewal failures without engineering",
+       "state": "KNOWN"
+      },
+      "horizon": {
+       "value": "NOW",
+       "confidence": "MEDIUM",
+       "decided_by": "Chandan"
+      },
+      "prioritisation": {
+       "method": "WSJF",
+       "inputs": {
+        "business_value": {
+         "value": 8,
+         "state": "KNOWN"
+        },
+        "time_criticality": {
+         "value": 5,
+         "state": "KNOWN"
+        },
+        "risk_reduction_or_enablement": {
+         "value": 3,
+         "state": "ASSUMED"
+        },
+        "job_size": {
+         "value": 5,
+         "state": "KNOWN"
+        }
+       },
+       "score": 3.2,
+       "confidence": "MEDIUM"
+      },
+      "foundation_unknowns": []
+     },
+     {
+      "id": "FEAT-1",
+      "type": "FEATURE",
+      "title": "Sample feature",
+      "status": "READY",
+      "problem": {
+       "statement": "Support staff cannot see why a renewal failed, so they escalate every case to engineering.",
+       "affected": "Support staff",
+       "evidence": {
+        "value": "42 escalations in October",
+        "state": "KNOWN",
+        "source": "support log"
+       }
+      },
+      "depends_on": "NONE",
+      "unblocks": "NONE",
+      "assumptions": [],
+      "open_questions": [],
+      "objective_id": "OBJ-1",
+      "epic_id": "EPIC-1",
+      "capability": "Renewal failure reason view",
+      "release_scope": {
+       "release": {
+        "value": "R1",
+        "state": "KNOWN"
+       },
+       "moscow": "MUST",
+       "decided_by": "Chandan"
+      }
+     },
+     {
+      "id": "STORY-1",
+      "type": "STORY",
+      "title": "Sample story",
+      "status": "READY",
+      "problem": {
+       "statement": "Support staff cannot see why a renewal failed, so they escalate every case to engineering.",
+       "affected": "Support staff",
+       "evidence": {
+        "value": "42 escalations in October",
+        "state": "KNOWN",
+        "source": "support log"
+       }
+      },
+      "depends_on": "NONE",
+      "unblocks": "NONE",
+      "assumptions": [],
+      "open_questions": [],
+      "objective_id": "OBJ-1",
+      "epic_id": "EPIC-1",
+      "feature_id": "FEAT-1",
+      "outcome": {
+       "value": "Support sees the failure reason on the renewal record",
+       "state": "KNOWN"
+      },
+      "statement": "As a support agent I want to see why a renewal failed so that I can fix it without escalating.",
+      "acceptance_criteria": [
+       "Given a failed renewal, when support opens the record, then the failure reason and time are shown."
+      ],
+      "scope": {
+       "in": [
+        "Failure reason and time on the renewal record"
+       ],
+       "out": [
+        "Automatic retry"
+       ]
+      },
+      "priority_basis": {
+       "parent_priority": {
+        "value": "EPIC-1 is NOW",
+        "state": "KNOWN"
+       },
+       "release_contribution": {
+        "value": "MUST for R1",
+        "state": "KNOWN"
+       }
+      },
+      "dependency_knowledge_required": true,
+      "foundation_unknowns": [],
+      "success_signal": {
+       "value": "Escalations drop within one month",
+       "state": "ASSUMED"
+      }
+     },
+     {
+      "id": "STORY-2",
+      "type": "STORY",
+      "title": "Retry failed renewal",
+      "status": "DRAFT",
+      "problem": {
+       "statement": "Support staff cannot see why a renewal failed, so they escalate every case to engineering.",
+       "affected": "Support staff",
+       "evidence": {
+        "value": "42 escalations in October",
+        "state": "KNOWN",
+        "source": "support log"
+       }
+      },
+      "depends_on": [
+       "STORY-1"
+      ],
+      "unblocks": "NONE",
+      "assumptions": [],
+      "open_questions": [],
+      "objective_id": "OBJ-1",
+      "epic_id": "EPIC-1",
+      "feature_id": "FEAT-1",
+      "outcome": {
+       "value": "Support sees the failure reason on the renewal record",
+       "state": "KNOWN"
+      },
+      "statement": "As a support agent I want to see why a renewal failed so that I can fix it without escalating.",
+      "acceptance_criteria": [
+       "Given a failed renewal, when support opens the record, then the failure reason and time are shown."
+      ],
+      "scope": {
+       "in": [
+        "Failure reason and time on the renewal record"
+       ],
+       "out": [
+        "Automatic retry"
+       ]
+      },
+      "priority_basis": {
+       "parent_priority": {
+        "value": "EPIC-1 is NOW",
+        "state": "KNOWN"
+       },
+       "release_contribution": {
+        "value": "MUST for R1",
+        "state": "KNOWN"
+       }
+      },
+      "dependency_knowledge_required": true,
+      "foundation_unknowns": [],
+      "success_signal": {
+       "value": "Escalations drop within one month",
+       "state": "ASSUMED"
+      }
+     },
+     {
+      "id": "STORY-3",
+      "type": "STORY",
+      "title": "Show failure time",
+      "status": "DRAFT",
+      "problem": {
+       "statement": "Support staff cannot see why a renewal failed, so they escalate every case to engineering.",
+       "affected": "Support staff",
+       "evidence": {
+        "value": "42 escalations in October",
+        "state": "KNOWN",
+        "source": "support log"
+       }
+      },
+      "depends_on": "NONE",
+      "unblocks": "NONE",
+      "assumptions": [],
+      "open_questions": [],
+      "objective_id": "OBJ-1",
+      "epic_id": "EPIC-1",
+      "feature_id": "FEAT-1",
+      "outcome": {
+       "value": "Support sees the failure reason on the renewal record",
+       "state": "KNOWN"
+      },
+      "statement": "As a support agent I want to see why a renewal failed so that I can fix it without escalating.",
+      "acceptance_criteria": [
+       "Given a failed renewal, when support opens the record, then the failure reason and time are shown."
+      ],
+      "scope": {
+       "in": [
+        "Failure reason and time on the renewal record"
+       ],
+       "out": [
+        "Automatic retry"
+       ]
+      },
+      "priority_basis": {
+       "parent_priority": {
+        "value": "EPIC-1 is NOW",
+        "state": "KNOWN"
+       },
+       "release_contribution": {
+        "value": "MUST for R1",
+        "state": "KNOWN"
+       }
+      },
+      "dependency_knowledge_required": true,
+      "foundation_unknowns": [],
+      "success_signal": {
+       "value": "Escalations drop within one month",
+       "state": "ASSUMED"
+      }
+     },
+     {
+      "id": "EPIC-2",
+      "type": "EPIC",
+      "title": "Self-serve renewals",
+      "status": "READY",
+      "problem": {
+       "statement": "Support staff cannot see why a renewal failed, so they escalate every case to engineering.",
+       "affected": "Support staff",
+       "evidence": {
+        "value": "42 escalations in October",
+        "state": "KNOWN",
+        "source": "support log"
+       }
+      },
+      "depends_on": "NONE",
+      "unblocks": "NONE",
+      "assumptions": [],
+      "open_questions": [],
+      "objective_id": "OBJ-1",
+      "outcome": {
+       "value": "Support resolves renewal failures without engineering",
+       "state": "KNOWN"
+      },
+      "horizon": {
+       "value": "LATER",
+       "confidence": "LOW"
+      },
+      "prioritisation": {
+       "method": "WSJF",
+       "inputs": {
+        "business_value": {
+         "value": 8,
+         "state": "KNOWN"
+        },
+        "time_criticality": {
+         "value": 5,
+         "state": "KNOWN"
+        },
+        "risk_reduction_or_enablement": {
+         "value": 3,
+         "state": "ASSUMED"
+        },
+        "job_size": {
+         "value": 5,
+         "state": "KNOWN"
+        }
+       },
+       "score": 3.2,
+       "confidence": "MEDIUM"
+      },
+      "foundation_unknowns": []
+     },
+     {
+      "id": "SPIKE-1",
+      "type": "SPIKE",
+      "title": "Sample spike",
+      "status": "DRAFT",
+      "problem": {
+       "statement": "Support staff cannot see why a renewal failed, so they escalate every case to engineering.",
+       "affected": "Support staff",
+       "evidence": {
+        "value": "42 escalations in October",
+        "state": "KNOWN",
+        "source": "support log"
+       }
+      },
+      "depends_on": "NONE",
+      "unblocks": [
+       "STORY-1"
+      ],
+      "assumptions": [],
+      "open_questions": [],
+      "objective_id": "OBJ-1",
+      "epic_id": "EPIC-1",
+      "question": "Does the billing API expose failure codes?",
+      "timebox": {
+       "value": "2 days",
+       "state": "KNOWN"
+      },
+      "exit_criteria": [
+       "Answer with an example payload"
+      ],
+      "decision_owner": {
+       "value": "Tech lead",
+       "state": "KNOWN"
+      }
+     },
+     {
+      "id": "BUG-1",
+      "type": "BUG",
+      "title": "Sample bug",
+      "status": "DRAFT",
+      "problem": {
+       "statement": "Support staff cannot see why a renewal failed, so they escalate every case to engineering.",
+       "affected": "Support staff",
+       "evidence": {
+        "value": "42 escalations in October",
+        "state": "KNOWN",
+        "source": "support log"
+       }
+      },
+      "depends_on": "NONE",
+      "unblocks": "NONE",
+      "assumptions": [],
+      "open_questions": [],
+      "objective_id": "OBJ-1",
+      "epic_id": "EPIC-1",
+      "observed": "Renewal page shows a blank error",
+      "expected": "A readable failure reason",
+      "reach": {
+       "value": null,
+       "state": "UNKNOWN"
+      },
+      "workaround": {
+       "value": null,
+       "state": "NOT_APPLICABLE"
+      }
+     },
+     {
+      "id": "ADR-1",
+      "type": "ADR",
+      "title": "Sample adr",
+      "status": "DRAFT",
+      "problem": {
+       "statement": "Support staff cannot see why a renewal failed, so they escalate every case to engineering.",
+       "affected": "Support staff",
+       "evidence": {
+        "value": "42 escalations in October",
+        "state": "KNOWN",
+        "source": "support log"
+       }
+      },
+      "depends_on": "NONE",
+      "unblocks": "NONE",
+      "assumptions": [],
+      "open_questions": [],
+      "epic_id": "EPIC-1",
+      "objective_id": "OBJ-1",
+      "context": "Failure reasons live in two systems",
+      "decision": "Read them from billing",
+      "adr_status": "PROPOSED",
+      "consequences": [
+       "Billing becomes the source of truth"
+      ]
+     }
+    ]
+   },
+   "change": {
+    "change_id": "CHG-1",
+    "proposed_by": "roadmap-epic-strategist",
+    "reason": "Strategist recommendation REC-3, approved in refinement",
+    "status": "APPROVED",
+    "operations": [
+     {
+      "op_id": "OP-1",
+      "op": "MERGE",
+      "target": "STORY-3",
+      "into": "STORY-1",
+      "from": "DRAFT"
+     }
+    ],
+    "approval": {
+     "approved_by": "Chandan",
+     "approved_at": "2026-12-18T09:00:00Z",
+     "op_ids": [
+      "OP-1"
+     ]
+    }
+   },
+   "backend_failures": [],
+   "expect": {
+    "status": "APPLIED",
+    "equals": [
+     [
+      "items_by_id.STORY-3.status",
+      "CANCELLED"
+     ],
+     [
+      "items_by_id.STORY-1.status",
+      "READY"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "BO10",
+   "items": "SO-4",
+   "description": "A backend failure stops the run: later ops are skipped and reported, nothing retried",
+   "tool": "backlog_apply",
+   "backlog": {
+    "order": [
+     "EPIC-1",
+     "EPIC-2",
+     "STORY-1",
+     "STORY-2",
+     "STORY-3",
+     "SPIKE-1",
+     "BUG-1"
+    ],
+    "items": [
+     {
+      "id": "OBJ-1",
+      "type": "OBJECTIVE",
+      "title": "Sample objective",
+      "status": "READY",
+      "problem": {
+       "statement": "Support staff cannot see why a renewal failed, so they escalate every case to engineering.",
+       "affected": "Support staff",
+       "evidence": {
+        "value": "42 escalations in October",
+        "state": "KNOWN",
+        "source": "support log"
+       }
+      },
+      "depends_on": "NONE",
+      "unblocks": "NONE",
+      "assumptions": [],
+      "open_questions": [],
+      "outcome": {
+       "value": "Cut renewal escalations by half",
+       "state": "KNOWN"
+      },
+      "success_measure": {
+       "value": "Escalations per month",
+       "state": "KNOWN"
+      },
+      "strategic_alignment": {
+       "value": "FY27 retention goal",
+       "state": "KNOWN"
+      }
+     },
+     {
+      "id": "EPIC-1",
+      "type": "EPIC",
+      "title": "Sample epic",
+      "status": "READY",
+      "problem": {
+       "statement": "Support staff cannot see why a renewal failed, so they escalate every case to engineering.",
+       "affected": "Support staff",
+       "evidence": {
+        "value": "42 escalations in October",
+        "state": "KNOWN",
+        "source": "support log"
+       }
+      },
+      "depends_on": "NONE",
+      "unblocks": "NONE",
+      "assumptions": [],
+      "open_questions": [],
+      "objective_id": "OBJ-1",
+      "outcome": {
+       "value": "Support resolves renewal failures without engineering",
+       "state": "KNOWN"
+      },
+      "horizon": {
+       "value": "NOW",
+       "confidence": "MEDIUM",
+       "decided_by": "Chandan"
+      },
+      "prioritisation": {
+       "method": "WSJF",
+       "inputs": {
+        "business_value": {
+         "value": 8,
+         "state": "KNOWN"
+        },
+        "time_criticality": {
+         "value": 5,
+         "state": "KNOWN"
+        },
+        "risk_reduction_or_enablement": {
+         "value": 3,
+         "state": "ASSUMED"
+        },
+        "job_size": {
+         "value": 5,
+         "state": "KNOWN"
+        }
+       },
+       "score": 3.2,
+       "confidence": "MEDIUM"
+      },
+      "foundation_unknowns": []
+     },
+     {
+      "id": "FEAT-1",
+      "type": "FEATURE",
+      "title": "Sample feature",
+      "status": "READY",
+      "problem": {
+       "statement": "Support staff cannot see why a renewal failed, so they escalate every case to engineering.",
+       "affected": "Support staff",
+       "evidence": {
+        "value": "42 escalations in October",
+        "state": "KNOWN",
+        "source": "support log"
+       }
+      },
+      "depends_on": "NONE",
+      "unblocks": "NONE",
+      "assumptions": [],
+      "open_questions": [],
+      "objective_id": "OBJ-1",
+      "epic_id": "EPIC-1",
+      "capability": "Renewal failure reason view",
+      "release_scope": {
+       "release": {
+        "value": "R1",
+        "state": "KNOWN"
+       },
+       "moscow": "MUST",
+       "decided_by": "Chandan"
+      }
+     },
+     {
+      "id": "STORY-1",
+      "type": "STORY",
+      "title": "Sample story",
+      "status": "READY",
+      "problem": {
+       "statement": "Support staff cannot see why a renewal failed, so they escalate every case to engineering.",
+       "affected": "Support staff",
+       "evidence": {
+        "value": "42 escalations in October",
+        "state": "KNOWN",
+        "source": "support log"
+       }
+      },
+      "depends_on": "NONE",
+      "unblocks": "NONE",
+      "assumptions": [],
+      "open_questions": [],
+      "objective_id": "OBJ-1",
+      "epic_id": "EPIC-1",
+      "feature_id": "FEAT-1",
+      "outcome": {
+       "value": "Support sees the failure reason on the renewal record",
+       "state": "KNOWN"
+      },
+      "statement": "As a support agent I want to see why a renewal failed so that I can fix it without escalating.",
+      "acceptance_criteria": [
+       "Given a failed renewal, when support opens the record, then the failure reason and time are shown."
+      ],
+      "scope": {
+       "in": [
+        "Failure reason and time on the renewal record"
+       ],
+       "out": [
+        "Automatic retry"
+       ]
+      },
+      "priority_basis": {
+       "parent_priority": {
+        "value": "EPIC-1 is NOW",
+        "state": "KNOWN"
+       },
+       "release_contribution": {
+        "value": "MUST for R1",
+        "state": "KNOWN"
+       }
+      },
+      "dependency_knowledge_required": true,
+      "foundation_unknowns": [],
+      "success_signal": {
+       "value": "Escalations drop within one month",
+       "state": "ASSUMED"
+      }
+     },
+     {
+      "id": "STORY-2",
+      "type": "STORY",
+      "title": "Retry failed renewal",
+      "status": "DRAFT",
+      "problem": {
+       "statement": "Support staff cannot see why a renewal failed, so they escalate every case to engineering.",
+       "affected": "Support staff",
+       "evidence": {
+        "value": "42 escalations in October",
+        "state": "KNOWN",
+        "source": "support log"
+       }
+      },
+      "depends_on": [
+       "STORY-1"
+      ],
+      "unblocks": "NONE",
+      "assumptions": [],
+      "open_questions": [],
+      "objective_id": "OBJ-1",
+      "epic_id": "EPIC-1",
+      "feature_id": "FEAT-1",
+      "outcome": {
+       "value": "Support sees the failure reason on the renewal record",
+       "state": "KNOWN"
+      },
+      "statement": "As a support agent I want to see why a renewal failed so that I can fix it without escalating.",
+      "acceptance_criteria": [
+       "Given a failed renewal, when support opens the record, then the failure reason and time are shown."
+      ],
+      "scope": {
+       "in": [
+        "Failure reason and time on the renewal record"
+       ],
+       "out": [
+        "Automatic retry"
+       ]
+      },
+      "priority_basis": {
+       "parent_priority": {
+        "value": "EPIC-1 is NOW",
+        "state": "KNOWN"
+       },
+       "release_contribution": {
+        "value": "MUST for R1",
+        "state": "KNOWN"
+       }
+      },
+      "dependency_knowledge_required": true,
+      "foundation_unknowns": [],
+      "success_signal": {
+       "value": "Escalations drop within one month",
+       "state": "ASSUMED"
+      }
+     },
+     {
+      "id": "STORY-3",
+      "type": "STORY",
+      "title": "Show failure time",
+      "status": "DRAFT",
+      "problem": {
+       "statement": "Support staff cannot see why a renewal failed, so they escalate every case to engineering.",
+       "affected": "Support staff",
+       "evidence": {
+        "value": "42 escalations in October",
+        "state": "KNOWN",
+        "source": "support log"
+       }
+      },
+      "depends_on": "NONE",
+      "unblocks": "NONE",
+      "assumptions": [],
+      "open_questions": [],
+      "objective_id": "OBJ-1",
+      "epic_id": "EPIC-1",
+      "feature_id": "FEAT-1",
+      "outcome": {
+       "value": "Support sees the failure reason on the renewal record",
+       "state": "KNOWN"
+      },
+      "statement": "As a support agent I want to see why a renewal failed so that I can fix it without escalating.",
+      "acceptance_criteria": [
+       "Given a failed renewal, when support opens the record, then the failure reason and time are shown."
+      ],
+      "scope": {
+       "in": [
+        "Failure reason and time on the renewal record"
+       ],
+       "out": [
+        "Automatic retry"
+       ]
+      },
+      "priority_basis": {
+       "parent_priority": {
+        "value": "EPIC-1 is NOW",
+        "state": "KNOWN"
+       },
+       "release_contribution": {
+        "value": "MUST for R1",
+        "state": "KNOWN"
+       }
+      },
+      "dependency_knowledge_required": true,
+      "foundation_unknowns": [],
+      "success_signal": {
+       "value": "Escalations drop within one month",
+       "state": "ASSUMED"
+      }
+     },
+     {
+      "id": "EPIC-2",
+      "type": "EPIC",
+      "title": "Self-serve renewals",
+      "status": "READY",
+      "problem": {
+       "statement": "Support staff cannot see why a renewal failed, so they escalate every case to engineering.",
+       "affected": "Support staff",
+       "evidence": {
+        "value": "42 escalations in October",
+        "state": "KNOWN",
+        "source": "support log"
+       }
+      },
+      "depends_on": "NONE",
+      "unblocks": "NONE",
+      "assumptions": [],
+      "open_questions": [],
+      "objective_id": "OBJ-1",
+      "outcome": {
+       "value": "Support resolves renewal failures without engineering",
+       "state": "KNOWN"
+      },
+      "horizon": {
+       "value": "LATER",
+       "confidence": "LOW"
+      },
+      "prioritisation": {
+       "method": "WSJF",
+       "inputs": {
+        "business_value": {
+         "value": 8,
+         "state": "KNOWN"
+        },
+        "time_criticality": {
+         "value": 5,
+         "state": "KNOWN"
+        },
+        "risk_reduction_or_enablement": {
+         "value": 3,
+         "state": "ASSUMED"
+        },
+        "job_size": {
+         "value": 5,
+         "state": "KNOWN"
+        }
+       },
+       "score": 3.2,
+       "confidence": "MEDIUM"
+      },
+      "foundation_unknowns": []
+     },
+     {
+      "id": "SPIKE-1",
+      "type": "SPIKE",
+      "title": "Sample spike",
+      "status": "DRAFT",
+      "problem": {
+       "statement": "Support staff cannot see why a renewal failed, so they escalate every case to engineering.",
+       "affected": "Support staff",
+       "evidence": {
+        "value": "42 escalations in October",
+        "state": "KNOWN",
+        "source": "support log"
+       }
+      },
+      "depends_on": "NONE",
+      "unblocks": [
+       "STORY-1"
+      ],
+      "assumptions": [],
+      "open_questions": [],
+      "objective_id": "OBJ-1",
+      "epic_id": "EPIC-1",
+      "question": "Does the billing API expose failure codes?",
+      "timebox": {
+       "value": "2 days",
+       "state": "KNOWN"
+      },
+      "exit_criteria": [
+       "Answer with an example payload"
+      ],
+      "decision_owner": {
+       "value": "Tech lead",
+       "state": "KNOWN"
+      }
+     },
+     {
+      "id": "BUG-1",
+      "type": "BUG",
+      "title": "Sample bug",
+      "status": "DRAFT",
+      "problem": {
+       "statement": "Support staff cannot see why a renewal failed, so they escalate every case to engineering.",
+       "affected": "Support staff",
+       "evidence": {
+        "value": "42 escalations in October",
+        "state": "KNOWN",
+        "source": "support log"
+       }
+      },
+      "depends_on": "NONE",
+      "unblocks": "NONE",
+      "assumptions": [],
+      "open_questions": [],
+      "objective_id": "OBJ-1",
+      "epic_id": "EPIC-1",
+      "observed": "Renewal page shows a blank error",
+      "expected": "A readable failure reason",
+      "reach": {
+       "value": null,
+       "state": "UNKNOWN"
+      },
+      "workaround": {
+       "value": null,
+       "state": "NOT_APPLICABLE"
+      }
+     },
+     {
+      "id": "ADR-1",
+      "type": "ADR",
+      "title": "Sample adr",
+      "status": "DRAFT",
+      "problem": {
+       "statement": "Support staff cannot see why a renewal failed, so they escalate every case to engineering.",
+       "affected": "Support staff",
+       "evidence": {
+        "value": "42 escalations in October",
+        "state": "KNOWN",
+        "source": "support log"
+       }
+      },
+      "depends_on": "NONE",
+      "unblocks": "NONE",
+      "assumptions": [],
+      "open_questions": [],
+      "epic_id": "EPIC-1",
+      "objective_id": "OBJ-1",
+      "context": "Failure reasons live in two systems",
+      "decision": "Read them from billing",
+      "adr_status": "PROPOSED",
+      "consequences": [
+       "Billing becomes the source of truth"
+      ]
+     }
+    ]
+   },
+   "change": {
+    "change_id": "CHG-1",
+    "proposed_by": "roadmap-epic-strategist",
+    "reason": "Strategist recommendation REC-3, approved in refinement",
+    "status": "APPROVED",
+    "operations": [
+     {
+      "op_id": "OP-1",
+      "op": "UPDATE_FIELD",
+      "target": "EPIC-2",
+      "field": "horizon.value",
+      "from": "LATER",
+      "to": "NEXT"
+     },
+     {
+      "op_id": "OP-2",
+      "op": "RERANK",
+      "target": "STORY-3",
+      "from": 5,
+      "to": 3
+     }
+    ],
+    "approval": {
+     "approved_by": "Chandan",
+     "approved_at": "2026-12-18T09:00:00Z",
+     "op_ids": [
+      "OP-1",
+      "OP-2"
+     ]
+    }
+   },
+   "backend_failures": [
+    "OP-2"
+   ],
+   "expect": {
+    "status": "PARTIALLY_APPLIED",
+    "outcomes": [
+     "APPLIED",
+     "FAILED"
+    ]
+   }
+  },
+  {
+   "id": "BO11",
+   "items": "SO-4, PI-1",
+   "description": "Creating an item requires a contract-valid item",
+   "tool": "backlog_apply",
+   "backlog": {
+    "order": [
+     "EPIC-1",
+     "EPIC-2",
+     "STORY-1",
+     "STORY-2",
+     "STORY-3",
+     "SPIKE-1",
+     "BUG-1"
+    ],
+    "items": [
+     {
+      "id": "OBJ-1",
+      "type": "OBJECTIVE",
+      "title": "Sample objective",
+      "status": "READY",
+      "problem": {
+       "statement": "Support staff cannot see why a renewal failed, so they escalate every case to engineering.",
+       "affected": "Support staff",
+       "evidence": {
+        "value": "42 escalations in October",
+        "state": "KNOWN",
+        "source": "support log"
+       }
+      },
+      "depends_on": "NONE",
+      "unblocks": "NONE",
+      "assumptions": [],
+      "open_questions": [],
+      "outcome": {
+       "value": "Cut renewal escalations by half",
+       "state": "KNOWN"
+      },
+      "success_measure": {
+       "value": "Escalations per month",
+       "state": "KNOWN"
+      },
+      "strategic_alignment": {
+       "value": "FY27 retention goal",
+       "state": "KNOWN"
+      }
+     },
+     {
+      "id": "EPIC-1",
+      "type": "EPIC",
+      "title": "Sample epic",
+      "status": "READY",
+      "problem": {
+       "statement": "Support staff cannot see why a renewal failed, so they escalate every case to engineering.",
+       "affected": "Support staff",
+       "evidence": {
+        "value": "42 escalations in October",
+        "state": "KNOWN",
+        "source": "support log"
+       }
+      },
+      "depends_on": "NONE",
+      "unblocks": "NONE",
+      "assumptions": [],
+      "open_questions": [],
+      "objective_id": "OBJ-1",
+      "outcome": {
+       "value": "Support resolves renewal failures without engineering",
+       "state": "KNOWN"
+      },
+      "horizon": {
+       "value": "NOW",
+       "confidence": "MEDIUM",
+       "decided_by": "Chandan"
+      },
+      "prioritisation": {
+       "method": "WSJF",
+       "inputs": {
+        "business_value": {
+         "value": 8,
+         "state": "KNOWN"
+        },
+        "time_criticality": {
+         "value": 5,
+         "state": "KNOWN"
+        },
+        "risk_reduction_or_enablement": {
+         "value": 3,
+         "state": "ASSUMED"
+        },
+        "job_size": {
+         "value": 5,
+         "state": "KNOWN"
+        }
+       },
+       "score": 3.2,
+       "confidence": "MEDIUM"
+      },
+      "foundation_unknowns": []
+     },
+     {
+      "id": "FEAT-1",
+      "type": "FEATURE",
+      "title": "Sample feature",
+      "status": "READY",
+      "problem": {
+       "statement": "Support staff cannot see why a renewal failed, so they escalate every case to engineering.",
+       "affected": "Support staff",
+       "evidence": {
+        "value": "42 escalations in October",
+        "state": "KNOWN",
+        "source": "support log"
+       }
+      },
+      "depends_on": "NONE",
+      "unblocks": "NONE",
+      "assumptions": [],
+      "open_questions": [],
+      "objective_id": "OBJ-1",
+      "epic_id": "EPIC-1",
+      "capability": "Renewal failure reason view",
+      "release_scope": {
+       "release": {
+        "value": "R1",
+        "state": "KNOWN"
+       },
+       "moscow": "MUST",
+       "decided_by": "Chandan"
+      }
+     },
+     {
+      "id": "STORY-1",
+      "type": "STORY",
+      "title": "Sample story",
+      "status": "READY",
+      "problem": {
+       "statement": "Support staff cannot see why a renewal failed, so they escalate every case to engineering.",
+       "affected": "Support staff",
+       "evidence": {
+        "value": "42 escalations in October",
+        "state": "KNOWN",
+        "source": "support log"
+       }
+      },
+      "depends_on": "NONE",
+      "unblocks": "NONE",
+      "assumptions": [],
+      "open_questions": [],
+      "objective_id": "OBJ-1",
+      "epic_id": "EPIC-1",
+      "feature_id": "FEAT-1",
+      "outcome": {
+       "value": "Support sees the failure reason on the renewal record",
+       "state": "KNOWN"
+      },
+      "statement": "As a support agent I want to see why a renewal failed so that I can fix it without escalating.",
+      "acceptance_criteria": [
+       "Given a failed renewal, when support opens the record, then the failure reason and time are shown."
+      ],
+      "scope": {
+       "in": [
+        "Failure reason and time on the renewal record"
+       ],
+       "out": [
+        "Automatic retry"
+       ]
+      },
+      "priority_basis": {
+       "parent_priority": {
+        "value": "EPIC-1 is NOW",
+        "state": "KNOWN"
+       },
+       "release_contribution": {
+        "value": "MUST for R1",
+        "state": "KNOWN"
+       }
+      },
+      "dependency_knowledge_required": true,
+      "foundation_unknowns": [],
+      "success_signal": {
+       "value": "Escalations drop within one month",
+       "state": "ASSUMED"
+      }
+     },
+     {
+      "id": "STORY-2",
+      "type": "STORY",
+      "title": "Retry failed renewal",
+      "status": "DRAFT",
+      "problem": {
+       "statement": "Support staff cannot see why a renewal failed, so they escalate every case to engineering.",
+       "affected": "Support staff",
+       "evidence": {
+        "value": "42 escalations in October",
+        "state": "KNOWN",
+        "source": "support log"
+       }
+      },
+      "depends_on": [
+       "STORY-1"
+      ],
+      "unblocks": "NONE",
+      "assumptions": [],
+      "open_questions": [],
+      "objective_id": "OBJ-1",
+      "epic_id": "EPIC-1",
+      "feature_id": "FEAT-1",
+      "outcome": {
+       "value": "Support sees the failure reason on the renewal record",
+       "state": "KNOWN"
+      },
+      "statement": "As a support agent I want to see why a renewal failed so that I can fix it without escalating.",
+      "acceptance_criteria": [
+       "Given a failed renewal, when support opens the record, then the failure reason and time are shown."
+      ],
+      "scope": {
+       "in": [
+        "Failure reason and time on the renewal record"
+       ],
+       "out": [
+        "Automatic retry"
+       ]
+      },
+      "priority_basis": {
+       "parent_priority": {
+        "value": "EPIC-1 is NOW",
+        "state": "KNOWN"
+       },
+       "release_contribution": {
+        "value": "MUST for R1",
+        "state": "KNOWN"
+       }
+      },
+      "dependency_knowledge_required": true,
+      "foundation_unknowns": [],
+      "success_signal": {
+       "value": "Escalations drop within one month",
+       "state": "ASSUMED"
+      }
+     },
+     {
+      "id": "STORY-3",
+      "type": "STORY",
+      "title": "Show failure time",
+      "status": "DRAFT",
+      "problem": {
+       "statement": "Support staff cannot see why a renewal failed, so they escalate every case to engineering.",
+       "affected": "Support staff",
+       "evidence": {
+        "value": "42 escalations in October",
+        "state": "KNOWN",
+        "source": "support log"
+       }
+      },
+      "depends_on": "NONE",
+      "unblocks": "NONE",
+      "assumptions": [],
+      "open_questions": [],
+      "objective_id": "OBJ-1",
+      "epic_id": "EPIC-1",
+      "feature_id": "FEAT-1",
+      "outcome": {
+       "value": "Support sees the failure reason on the renewal record",
+       "state": "KNOWN"
+      },
+      "statement": "As a support agent I want to see why a renewal failed so that I can fix it without escalating.",
+      "acceptance_criteria": [
+       "Given a failed renewal, when support opens the record, then the failure reason and time are shown."
+      ],
+      "scope": {
+       "in": [
+        "Failure reason and time on the renewal record"
+       ],
+       "out": [
+        "Automatic retry"
+       ]
+      },
+      "priority_basis": {
+       "parent_priority": {
+        "value": "EPIC-1 is NOW",
+        "state": "KNOWN"
+       },
+       "release_contribution": {
+        "value": "MUST for R1",
+        "state": "KNOWN"
+       }
+      },
+      "dependency_knowledge_required": true,
+      "foundation_unknowns": [],
+      "success_signal": {
+       "value": "Escalations drop within one month",
+       "state": "ASSUMED"
+      }
+     },
+     {
+      "id": "EPIC-2",
+      "type": "EPIC",
+      "title": "Self-serve renewals",
+      "status": "READY",
+      "problem": {
+       "statement": "Support staff cannot see why a renewal failed, so they escalate every case to engineering.",
+       "affected": "Support staff",
+       "evidence": {
+        "value": "42 escalations in October",
+        "state": "KNOWN",
+        "source": "support log"
+       }
+      },
+      "depends_on": "NONE",
+      "unblocks": "NONE",
+      "assumptions": [],
+      "open_questions": [],
+      "objective_id": "OBJ-1",
+      "outcome": {
+       "value": "Support resolves renewal failures without engineering",
+       "state": "KNOWN"
+      },
+      "horizon": {
+       "value": "LATER",
+       "confidence": "LOW"
+      },
+      "prioritisation": {
+       "method": "WSJF",
+       "inputs": {
+        "business_value": {
+         "value": 8,
+         "state": "KNOWN"
+        },
+        "time_criticality": {
+         "value": 5,
+         "state": "KNOWN"
+        },
+        "risk_reduction_or_enablement": {
+         "value": 3,
+         "state": "ASSUMED"
+        },
+        "job_size": {
+         "value": 5,
+         "state": "KNOWN"
+        }
+       },
+       "score": 3.2,
+       "confidence": "MEDIUM"
+      },
+      "foundation_unknowns": []
+     },
+     {
+      "id": "SPIKE-1",
+      "type": "SPIKE",
+      "title": "Sample spike",
+      "status": "DRAFT",
+      "problem": {
+       "statement": "Support staff cannot see why a renewal failed, so they escalate every case to engineering.",
+       "affected": "Support staff",
+       "evidence": {
+        "value": "42 escalations in October",
+        "state": "KNOWN",
+        "source": "support log"
+       }
+      },
+      "depends_on": "NONE",
+      "unblocks": [
+       "STORY-1"
+      ],
+      "assumptions": [],
+      "open_questions": [],
+      "objective_id": "OBJ-1",
+      "epic_id": "EPIC-1",
+      "question": "Does the billing API expose failure codes?",
+      "timebox": {
+       "value": "2 days",
+       "state": "KNOWN"
+      },
+      "exit_criteria": [
+       "Answer with an example payload"
+      ],
+      "decision_owner": {
+       "value": "Tech lead",
+       "state": "KNOWN"
+      }
+     },
+     {
+      "id": "BUG-1",
+      "type": "BUG",
+      "title": "Sample bug",
+      "status": "DRAFT",
+      "problem": {
+       "statement": "Support staff cannot see why a renewal failed, so they escalate every case to engineering.",
+       "affected": "Support staff",
+       "evidence": {
+        "value": "42 escalations in October",
+        "state": "KNOWN",
+        "source": "support log"
+       }
+      },
+      "depends_on": "NONE",
+      "unblocks": "NONE",
+      "assumptions": [],
+      "open_questions": [],
+      "objective_id": "OBJ-1",
+      "epic_id": "EPIC-1",
+      "observed": "Renewal page shows a blank error",
+      "expected": "A readable failure reason",
+      "reach": {
+       "value": null,
+       "state": "UNKNOWN"
+      },
+      "workaround": {
+       "value": null,
+       "state": "NOT_APPLICABLE"
+      }
+     },
+     {
+      "id": "ADR-1",
+      "type": "ADR",
+      "title": "Sample adr",
+      "status": "DRAFT",
+      "problem": {
+       "statement": "Support staff cannot see why a renewal failed, so they escalate every case to engineering.",
+       "affected": "Support staff",
+       "evidence": {
+        "value": "42 escalations in October",
+        "state": "KNOWN",
+        "source": "support log"
+       }
+      },
+      "depends_on": "NONE",
+      "unblocks": "NONE",
+      "assumptions": [],
+      "open_questions": [],
+      "epic_id": "EPIC-1",
+      "objective_id": "OBJ-1",
+      "context": "Failure reasons live in two systems",
+      "decision": "Read them from billing",
+      "adr_status": "PROPOSED",
+      "consequences": [
+       "Billing becomes the source of truth"
+      ]
+     }
+    ]
+   },
+   "change": {
+    "change_id": "CHG-1",
+    "proposed_by": "roadmap-epic-strategist",
+    "reason": "Strategist recommendation REC-3, approved in refinement",
+    "status": "APPROVED",
+    "operations": [
+     {
+      "op_id": "OP-1",
+      "op": "CREATE",
+      "target": "STORY-4",
+      "item": {
+       "id": "STORY-4",
+       "type": "STORY",
+       "title": "Email on renewal failure",
+       "status": "DRAFT",
+       "problem": {
+        "statement": "Support staff cannot see why a renewal failed, so they escalate every case to engineering.",
+        "affected": "Support staff",
+        "evidence": {
+         "value": "42 escalations in October",
+         "state": "KNOWN",
+         "source": "support log"
+        }
+       },
+       "depends_on": "NONE",
+       "unblocks": "NONE",
+       "assumptions": [],
+       "open_questions": [],
+       "objective_id": "OBJ-1",
+       "epic_id": "EPIC-1",
+       "feature_id": "FEAT-1",
+       "outcome": {
+        "value": "Support sees the failure reason on the renewal record",
+        "state": "KNOWN"
+       },
+       "statement": "As a support agent I want to see why a renewal failed so that I can fix it without escalating.",
+       "acceptance_criteria": [
+        "Given a failed renewal, when support opens the record, then the failure reason and time are shown."
+       ],
+       "scope": {
+        "in": [
+         "Failure reason and time on the renewal record"
+        ],
+        "out": [
+         "Automatic retry"
+        ]
+       },
+       "priority_basis": {
+        "parent_priority": {
+         "value": "EPIC-1 is NOW",
+         "state": "KNOWN"
+        },
+        "release_contribution": {
+         "value": "MUST for R1",
+         "state": "KNOWN"
+        }
+       },
+       "dependency_knowledge_required": true,
+       "foundation_unknowns": [],
+       "success_signal": {
+        "value": "Escalations drop within one month",
+        "state": "ASSUMED"
+       },
+       "priority_score": 9
+      }
+     }
+    ],
+    "approval": {
+     "approved_by": "Chandan",
+     "approved_at": "2026-12-18T09:00:00Z",
+     "op_ids": [
+      "OP-1"
+     ]
+    }
+   },
+   "backend_failures": [],
+   "expect": {
+    "error": "CHANGE_BREAKS_CONTRACT",
+    "backlog_unchanged": true
+   }
+  },
+  {
+   "id": "BO12",
+   "items": "SO-4",
+   "description": "An approved, valid create adds the item at the bottom",
+   "tool": "backlog_apply",
+   "backlog": {
+    "order": [
+     "EPIC-1",
+     "EPIC-2",
+     "STORY-1",
+     "STORY-2",
+     "STORY-3",
+     "SPIKE-1",
+     "BUG-1"
+    ],
+    "items": [
+     {
+      "id": "OBJ-1",
+      "type": "OBJECTIVE",
+      "title": "Sample objective",
+      "status": "READY",
+      "problem": {
+       "statement": "Support staff cannot see why a renewal failed, so they escalate every case to engineering.",
+       "affected": "Support staff",
+       "evidence": {
+        "value": "42 escalations in October",
+        "state": "KNOWN",
+        "source": "support log"
+       }
+      },
+      "depends_on": "NONE",
+      "unblocks": "NONE",
+      "assumptions": [],
+      "open_questions": [],
+      "outcome": {
+       "value": "Cut renewal escalations by half",
+       "state": "KNOWN"
+      },
+      "success_measure": {
+       "value": "Escalations per month",
+       "state": "KNOWN"
+      },
+      "strategic_alignment": {
+       "value": "FY27 retention goal",
+       "state": "KNOWN"
+      }
+     },
+     {
+      "id": "EPIC-1",
+      "type": "EPIC",
+      "title": "Sample epic",
+      "status": "READY",
+      "problem": {
+       "statement": "Support staff cannot see why a renewal failed, so they escalate every case to engineering.",
+       "affected": "Support staff",
+       "evidence": {
+        "value": "42 escalations in October",
+        "state": "KNOWN",
+        "source": "support log"
+       }
+      },
+      "depends_on": "NONE",
+      "unblocks": "NONE",
+      "assumptions": [],
+      "open_questions": [],
+      "objective_id": "OBJ-1",
+      "outcome": {
+       "value": "Support resolves renewal failures without engineering",
+       "state": "KNOWN"
+      },
+      "horizon": {
+       "value": "NOW",
+       "confidence": "MEDIUM",
+       "decided_by": "Chandan"
+      },
+      "prioritisation": {
+       "method": "WSJF",
+       "inputs": {
+        "business_value": {
+         "value": 8,
+         "state": "KNOWN"
+        },
+        "time_criticality": {
+         "value": 5,
+         "state": "KNOWN"
+        },
+        "risk_reduction_or_enablement": {
+         "value": 3,
+         "state": "ASSUMED"
+        },
+        "job_size": {
+         "value": 5,
+         "state": "KNOWN"
+        }
+       },
+       "score": 3.2,
+       "confidence": "MEDIUM"
+      },
+      "foundation_unknowns": []
+     },
+     {
+      "id": "FEAT-1",
+      "type": "FEATURE",
+      "title": "Sample feature",
+      "status": "READY",
+      "problem": {
+       "statement": "Support staff cannot see why a renewal failed, so they escalate every case to engineering.",
+       "affected": "Support staff",
+       "evidence": {
+        "value": "42 escalations in October",
+        "state": "KNOWN",
+        "source": "support log"
+       }
+      },
+      "depends_on": "NONE",
+      "unblocks": "NONE",
+      "assumptions": [],
+      "open_questions": [],
+      "objective_id": "OBJ-1",
+      "epic_id": "EPIC-1",
+      "capability": "Renewal failure reason view",
+      "release_scope": {
+       "release": {
+        "value": "R1",
+        "state": "KNOWN"
+       },
+       "moscow": "MUST",
+       "decided_by": "Chandan"
+      }
+     },
+     {
+      "id": "STORY-1",
+      "type": "STORY",
+      "title": "Sample story",
+      "status": "READY",
+      "problem": {
+       "statement": "Support staff cannot see why a renewal failed, so they escalate every case to engineering.",
+       "affected": "Support staff",
+       "evidence": {
+        "value": "42 escalations in October",
+        "state": "KNOWN",
+        "source": "support log"
+       }
+      },
+      "depends_on": "NONE",
+      "unblocks": "NONE",
+      "assumptions": [],
+      "open_questions": [],
+      "objective_id": "OBJ-1",
+      "epic_id": "EPIC-1",
+      "feature_id": "FEAT-1",
+      "outcome": {
+       "value": "Support sees the failure reason on the renewal record",
+       "state": "KNOWN"
+      },
+      "statement": "As a support agent I want to see why a renewal failed so that I can fix it without escalating.",
+      "acceptance_criteria": [
+       "Given a failed renewal, when support opens the record, then the failure reason and time are shown."
+      ],
+      "scope": {
+       "in": [
+        "Failure reason and time on the renewal record"
+       ],
+       "out": [
+        "Automatic retry"
+       ]
+      },
+      "priority_basis": {
+       "parent_priority": {
+        "value": "EPIC-1 is NOW",
+        "state": "KNOWN"
+       },
+       "release_contribution": {
+        "value": "MUST for R1",
+        "state": "KNOWN"
+       }
+      },
+      "dependency_knowledge_required": true,
+      "foundation_unknowns": [],
+      "success_signal": {
+       "value": "Escalations drop within one month",
+       "state": "ASSUMED"
+      }
+     },
+     {
+      "id": "STORY-2",
+      "type": "STORY",
+      "title": "Retry failed renewal",
+      "status": "DRAFT",
+      "problem": {
+       "statement": "Support staff cannot see why a renewal failed, so they escalate every case to engineering.",
+       "affected": "Support staff",
+       "evidence": {
+        "value": "42 escalations in October",
+        "state": "KNOWN",
+        "source": "support log"
+       }
+      },
+      "depends_on": [
+       "STORY-1"
+      ],
+      "unblocks": "NONE",
+      "assumptions": [],
+      "open_questions": [],
+      "objective_id": "OBJ-1",
+      "epic_id": "EPIC-1",
+      "feature_id": "FEAT-1",
+      "outcome": {
+       "value": "Support sees the failure reason on the renewal record",
+       "state": "KNOWN"
+      },
+      "statement": "As a support agent I want to see why a renewal failed so that I can fix it without escalating.",
+      "acceptance_criteria": [
+       "Given a failed renewal, when support opens the record, then the failure reason and time are shown."
+      ],
+      "scope": {
+       "in": [
+        "Failure reason and time on the renewal record"
+       ],
+       "out": [
+        "Automatic retry"
+       ]
+      },
+      "priority_basis": {
+       "parent_priority": {
+        "value": "EPIC-1 is NOW",
+        "state": "KNOWN"
+       },
+       "release_contribution": {
+        "value": "MUST for R1",
+        "state": "KNOWN"
+       }
+      },
+      "dependency_knowledge_required": true,
+      "foundation_unknowns": [],
+      "success_signal": {
+       "value": "Escalations drop within one month",
+       "state": "ASSUMED"
+      }
+     },
+     {
+      "id": "STORY-3",
+      "type": "STORY",
+      "title": "Show failure time",
+      "status": "DRAFT",
+      "problem": {
+       "statement": "Support staff cannot see why a renewal failed, so they escalate every case to engineering.",
+       "affected": "Support staff",
+       "evidence": {
+        "value": "42 escalations in October",
+        "state": "KNOWN",
+        "source": "support log"
+       }
+      },
+      "depends_on": "NONE",
+      "unblocks": "NONE",
+      "assumptions": [],
+      "open_questions": [],
+      "objective_id": "OBJ-1",
+      "epic_id": "EPIC-1",
+      "feature_id": "FEAT-1",
+      "outcome": {
+       "value": "Support sees the failure reason on the renewal record",
+       "state": "KNOWN"
+      },
+      "statement": "As a support agent I want to see why a renewal failed so that I can fix it without escalating.",
+      "acceptance_criteria": [
+       "Given a failed renewal, when support opens the record, then the failure reason and time are shown."
+      ],
+      "scope": {
+       "in": [
+        "Failure reason and time on the renewal record"
+       ],
+       "out": [
+        "Automatic retry"
+       ]
+      },
+      "priority_basis": {
+       "parent_priority": {
+        "value": "EPIC-1 is NOW",
+        "state": "KNOWN"
+       },
+       "release_contribution": {
+        "value": "MUST for R1",
+        "state": "KNOWN"
+       }
+      },
+      "dependency_knowledge_required": true,
+      "foundation_unknowns": [],
+      "success_signal": {
+       "value": "Escalations drop within one month",
+       "state": "ASSUMED"
+      }
+     },
+     {
+      "id": "EPIC-2",
+      "type": "EPIC",
+      "title": "Self-serve renewals",
+      "status": "READY",
+      "problem": {
+       "statement": "Support staff cannot see why a renewal failed, so they escalate every case to engineering.",
+       "affected": "Support staff",
+       "evidence": {
+        "value": "42 escalations in October",
+        "state": "KNOWN",
+        "source": "support log"
+       }
+      },
+      "depends_on": "NONE",
+      "unblocks": "NONE",
+      "assumptions": [],
+      "open_questions": [],
+      "objective_id": "OBJ-1",
+      "outcome": {
+       "value": "Support resolves renewal failures without engineering",
+       "state": "KNOWN"
+      },
+      "horizon": {
+       "value": "LATER",
+       "confidence": "LOW"
+      },
+      "prioritisation": {
+       "method": "WSJF",
+       "inputs": {
+        "business_value": {
+         "value": 8,
+         "state": "KNOWN"
+        },
+        "time_criticality": {
+         "value": 5,
+         "state": "KNOWN"
+        },
+        "risk_reduction_or_enablement": {
+         "value": 3,
+         "state": "ASSUMED"
+        },
+        "job_size": {
+         "value": 5,
+         "state": "KNOWN"
+        }
+       },
+       "score": 3.2,
+       "confidence": "MEDIUM"
+      },
+      "foundation_unknowns": []
+     },
+     {
+      "id": "SPIKE-1",
+      "type": "SPIKE",
+      "title": "Sample spike",
+      "status": "DRAFT",
+      "problem": {
+       "statement": "Support staff cannot see why a renewal failed, so they escalate every case to engineering.",
+       "affected": "Support staff",
+       "evidence": {
+        "value": "42 escalations in October",
+        "state": "KNOWN",
+        "source": "support log"
+       }
+      },
+      "depends_on": "NONE",
+      "unblocks": [
+       "STORY-1"
+      ],
+      "assumptions": [],
+      "open_questions": [],
+      "objective_id": "OBJ-1",
+      "epic_id": "EPIC-1",
+      "question": "Does the billing API expose failure codes?",
+      "timebox": {
+       "value": "2 days",
+       "state": "KNOWN"
+      },
+      "exit_criteria": [
+       "Answer with an example payload"
+      ],
+      "decision_owner": {
+       "value": "Tech lead",
+       "state": "KNOWN"
+      }
+     },
+     {
+      "id": "BUG-1",
+      "type": "BUG",
+      "title": "Sample bug",
+      "status": "DRAFT",
+      "problem": {
+       "statement": "Support staff cannot see why a renewal failed, so they escalate every case to engineering.",
+       "affected": "Support staff",
+       "evidence": {
+        "value": "42 escalations in October",
+        "state": "KNOWN",
+        "source": "support log"
+       }
+      },
+      "depends_on": "NONE",
+      "unblocks": "NONE",
+      "assumptions": [],
+      "open_questions": [],
+      "objective_id": "OBJ-1",
+      "epic_id": "EPIC-1",
+      "observed": "Renewal page shows a blank error",
+      "expected": "A readable failure reason",
+      "reach": {
+       "value": null,
+       "state": "UNKNOWN"
+      },
+      "workaround": {
+       "value": null,
+       "state": "NOT_APPLICABLE"
+      }
+     },
+     {
+      "id": "ADR-1",
+      "type": "ADR",
+      "title": "Sample adr",
+      "status": "DRAFT",
+      "problem": {
+       "statement": "Support staff cannot see why a renewal failed, so they escalate every case to engineering.",
+       "affected": "Support staff",
+       "evidence": {
+        "value": "42 escalations in October",
+        "state": "KNOWN",
+        "source": "support log"
+       }
+      },
+      "depends_on": "NONE",
+      "unblocks": "NONE",
+      "assumptions": [],
+      "open_questions": [],
+      "epic_id": "EPIC-1",
+      "objective_id": "OBJ-1",
+      "context": "Failure reasons live in two systems",
+      "decision": "Read them from billing",
+      "adr_status": "PROPOSED",
+      "consequences": [
+       "Billing becomes the source of truth"
+      ]
+     }
+    ]
+   },
+   "change": {
+    "change_id": "CHG-1",
+    "proposed_by": "roadmap-epic-strategist",
+    "reason": "Strategist recommendation REC-3, approved in refinement",
+    "status": "APPROVED",
+    "operations": [
+     {
+      "op_id": "OP-1",
+      "op": "CREATE",
+      "target": "STORY-4",
+      "item": {
+       "id": "STORY-4",
+       "type": "STORY",
+       "title": "Email on renewal failure",
+       "status": "DRAFT",
+       "problem": {
+        "statement": "Support staff cannot see why a renewal failed, so they escalate every case to engineering.",
+        "affected": "Support staff",
+        "evidence": {
+         "value": "42 escalations in October",
+         "state": "KNOWN",
+         "source": "support log"
+        }
+       },
+       "depends_on": "NONE",
+       "unblocks": "NONE",
+       "assumptions": [],
+       "open_questions": [],
+       "objective_id": "OBJ-1",
+       "epic_id": "EPIC-1",
+       "feature_id": "FEAT-1",
+       "outcome": {
+        "value": "Support sees the failure reason on the renewal record",
+        "state": "KNOWN"
+       },
+       "statement": "As a support agent I want to see why a renewal failed so that I can fix it without escalating.",
+       "acceptance_criteria": [
+        "Given a failed renewal, when support opens the record, then the failure reason and time are shown."
+       ],
+       "scope": {
+        "in": [
+         "Failure reason and time on the renewal record"
+        ],
+        "out": [
+         "Automatic retry"
+        ]
+       },
+       "priority_basis": {
+        "parent_priority": {
+         "value": "EPIC-1 is NOW",
+         "state": "KNOWN"
+        },
+        "release_contribution": {
+         "value": "MUST for R1",
+         "state": "KNOWN"
+        }
+       },
+       "dependency_knowledge_required": true,
+       "foundation_unknowns": [],
+       "success_signal": {
+        "value": "Escalations drop within one month",
+        "state": "ASSUMED"
+       }
+      }
+     }
+    ],
+    "approval": {
+     "approved_by": "Chandan",
+     "approved_at": "2026-12-18T09:00:00Z",
+     "op_ids": [
+      "OP-1"
+     ]
+    }
+   },
+   "backend_failures": [],
+   "expect": {
+    "status": "APPLIED",
+    "equals": [
+     [
+      "order.7",
+      "STORY-4"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "RS05",
+   "items": "SO-2, SO-3, NEW-4",
+   "description": "Scrum Operations is retired: no loaded file routes to it",
+   "tool": "repo_check",
+   "forbid": {
+    "pattern": "Scrum Operations|scrum-operations",
+    "paths": [
+     "AGENTS.md",
+     "project",
+     "agents/agile-coordinator",
+     "agents/product-story-author",
+     "agents/technical-story-author",
+     "agents/story-boundary-slicer",
+     "agents/story-verifier"
+    ]
+   },
+   "require": [
+    [
+     "AGENTS.md",
+     "agents/backlog-operations/BACKLOG_OPERATIONS_AGENT.md"
+    ],
+    [
+     "agents/agile-coordinator/AGILE_COORDINATOR_AGENT.md",
+     "Backlog Operations"
+    ],
+    [
+     "agents/backlog-operations/BACKLOG_OPERATIONS_AGENT.md",
+     "## Five-step change protocol"
     ]
    ]
   }
