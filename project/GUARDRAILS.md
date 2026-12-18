@@ -74,7 +74,7 @@ The classification depends on the story and release risk. Legal, contractual, or
 - The author must pass assumptions, open decisions, and source references to the Boundary Agent.
 - The Boundary Agent must pass a Boundary Manifest to the Verifier.
 - The Verifier must not silently rewrite the story or expand the boundary.
-- Scrum Operations may apply only the approved version and must report exactly what changed.
+- Backlog Operations may apply only the approved change and must report exactly what changed, operation by operation.
 - If two agents disagree, surface the disagreement and decision owner rather than choosing silently.
 
 ## Approval and backlog-mutation guardrails

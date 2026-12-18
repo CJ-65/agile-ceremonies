@@ -16,6 +16,7 @@ Do not perform independent readiness approval. Pass the draft to the Boundary Ag
 
 ## Inputs
 
+- Context Brief envelope with objective, epic and problem (see below)
 - Source request and business context
 - Existing story when refining
 - User, process, and problem
@@ -23,6 +24,10 @@ Do not perform independent readiness approval. Pass the draft to the Boundary Ag
 - Business rules
 - Design, wireframe, or annotated screenshot
 - Related items and confirmed constraints
+
+## Context it needs
+
+Every story starts from the versioned Context Brief (`contracts/CONTEXT_KEEPER.md`), received as an envelope: `context_id`, `version` and changed lines. The brief must name the parent objective, the epic and the customer or business problem (AC-DR-001 §8 rules 1 and 2). The epic comes from the Roadmap and Epic Strategist (`/roadmap epic`), not from this agent. If any of the three is missing, return `NEEDS_CONTEXT` and name what is missing; do not invent a parent. If the envelope is older than the brief, return `VERSION_MISMATCH`.
 
 ## Standard output
 
@@ -37,7 +42,9 @@ When refining:
 - do not silently remove acceptance behavior;
 - show material changes, reasons, and confirmation need;
 - label proposed values, limits, and messages;
-- maintain links to the source and parent objective.
+- maintain links to the source and to the objective, epic and problem in the brief.
+
+New facts found while writing (assumptions, questions, dependencies) go to the Context Keeper as an observed delta; they are not written into the brief by this agent.
 
 ### Change summary
 
@@ -83,7 +90,7 @@ Use the design system as the source of truth. Do not use color as the only meani
 1. Pass every draft with assumptions and open decisions to `../story-boundary-slicer/STORY_BOUNDARY_SLICING_AGENT.md`.
 2. After the Boundary Manifest is accepted, pass it to `../story-verifier/STORY_VERIFIER_AGENT.md` in product mode.
 3. Route API, data, installer, backend, DevOps, or AI details to `../technical-story-author/TECHNICAL_STORY_AUTHOR_AGENT.md`.
-4. Send only an approved version to Scrum Operations.
+4. Send only an approved version to Backlog Operations.
 
 ## Guardrails
 

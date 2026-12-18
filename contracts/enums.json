@@ -1,13 +1,51 @@
 {
   "_doc": "Controlled values shared by every agent and tool. Source: AC-DR-001 sections 3.2-3.6 and 8. Change only through a tracker item.",
-  "evidence_state": ["KNOWN", "ASSUMED", "UNKNOWN", "NOT_APPLICABLE"],
-  "dependency_sentinel": ["NONE", "UNKNOWN"],
-  "roadmap_horizon": ["NOW", "NEXT", "LATER"],
-  "confidence": ["HIGH", "MEDIUM", "LOW"],
-  "item_status": ["DRAFT", "NEEDS_CONTEXT", "READY", "IN_PROGRESS", "DONE", "CANCELLED"],
-  "readiness_verdict": ["READY", "CONDITIONALLY_READY", "NOT_READY", "NEEDS_CONTEXT"],
-  "epic_prioritisation_method": ["WSJF", "INSUFFICIENT_EVIDENCE_FOR_WSJF", "NOT_YET_ASSESSED"],
-  "moscow": ["MUST", "SHOULD", "COULD", "WONT", "NOT_ASSESSED"],
+  "evidence_state": [
+    "KNOWN",
+    "ASSUMED",
+    "UNKNOWN",
+    "NOT_APPLICABLE"
+  ],
+  "dependency_sentinel": [
+    "NONE",
+    "UNKNOWN"
+  ],
+  "roadmap_horizon": [
+    "NOW",
+    "NEXT",
+    "LATER"
+  ],
+  "confidence": [
+    "HIGH",
+    "MEDIUM",
+    "LOW"
+  ],
+  "item_status": [
+    "DRAFT",
+    "NEEDS_CONTEXT",
+    "READY",
+    "IN_PROGRESS",
+    "DONE",
+    "CANCELLED"
+  ],
+  "readiness_verdict": [
+    "READY",
+    "CONDITIONALLY_READY",
+    "NOT_READY",
+    "NEEDS_CONTEXT"
+  ],
+  "epic_prioritisation_method": [
+    "WSJF",
+    "INSUFFICIENT_EVIDENCE_FOR_WSJF",
+    "NOT_YET_ASSESSED"
+  ],
+  "moscow": [
+    "MUST",
+    "SHOULD",
+    "COULD",
+    "WONT",
+    "NOT_ASSESSED"
+  ],
   "foundation_gate_criterion": [
     "CHANGES_ACCEPTANCE_CRITERIA",
     "MATERIAL_SECURITY_COMPLIANCE_OR_DATA_RISK",
@@ -15,10 +53,26 @@
     "COULD_INVALIDATE_SOLUTION",
     "PREVENTS_ESTIMATION_OR_SEQUENCING"
   ],
-  "adr_status": ["PROPOSED", "ACCEPTED", "REJECTED", "SUPERSEDED"],
-  "context_status": ["ACTIVE", "CLOSED", "SUPERSEDED"],
-  "assumption_state": ["ASSUMED", "UNKNOWN", "RESOLVED"],
-  "context_delta_kind": ["OBSERVED", "APPROVED"],
+  "adr_status": [
+    "PROPOSED",
+    "ACCEPTED",
+    "REJECTED",
+    "SUPERSEDED"
+  ],
+  "context_status": [
+    "ACTIVE",
+    "CLOSED",
+    "SUPERSEDED"
+  ],
+  "assumption_state": [
+    "ASSUMED",
+    "UNKNOWN",
+    "RESOLVED"
+  ],
+  "context_delta_kind": [
+    "OBSERVED",
+    "APPROVED"
+  ],
   "failure_state": [
     "NEEDS_CONTEXT",
     "INSUFFICIENT_EVIDENCE_FOR_WSJF",
@@ -26,6 +80,98 @@
     "APPROVAL_REQUIRED",
     "DECISION_OVERWRITE_REJECTED",
     "ROUTE_PARKED",
-    "CONTRACT_INVALID"
+    "CONTRACT_INVALID",
+    "STALE_STATE",
+    "CHANGE_BREAKS_CONTRACT"
+  ],
+  "backlog_change_status": [
+    "PROPOSED",
+    "APPROVED",
+    "APPLIED",
+    "PARTIALLY_APPLIED",
+    "REJECTED",
+    "FAILED"
+  ],
+  "backlog_change_op": [
+    "CREATE",
+    "UPDATE_FIELD",
+    "RERANK",
+    "MERGE",
+    "DELETE"
+  ],
+  "op_outcome": [
+    "APPLIED",
+    "FAILED",
+    "SKIPPED"
+  ],
+  "strategist_mode": [
+    "PLACE",
+    "EPIC",
+    "FOUNDATION",
+    "PRIORITISE"
+  ],
+  "strategist_outcome": [
+    "RECOMMENDATION",
+    "NEEDS_CONTEXT",
+    "VERSION_MISMATCH",
+    "ROUTE_PARKED"
+  ],
+  "placement_class": [
+    "FITS_EPIC",
+    "EXTENDS_EPIC",
+    "NEW_EPIC",
+    "OUT_OF_OBJECTIVES",
+    "DUPLICATE"
+  ],
+  "item_relation": [
+    "DUPLICATE",
+    "OVERLAPS",
+    "DEPENDS_ON",
+    "UNBLOCKS"
+  ],
+  "prioritisation_level": [
+    "OBJECTIVE",
+    "EPIC",
+    "RELEASE_SCOPE",
+    "STORY",
+    "FOUNDATIONAL"
+  ],
+  "prioritisation_method": [
+    "STRATEGIC_ALIGNMENT",
+    "WSJF",
+    "INSUFFICIENT_EVIDENCE_FOR_WSJF",
+    "MOSCOW",
+    "PARENT_PRIORITY_AND_DEPENDENCIES",
+    "RISK_REDUCTION_AND_ENABLEMENT"
+  ],
+  "foundation_vehicle": [
+    "SPIKE",
+    "ADR",
+    "DECISION"
+  ],
+  "foundation_category": [
+    "PROBLEM_AND_USERS",
+    "PRODUCT_SCOPE",
+    "ARCHITECTURE_AND_HOSTING",
+    "DATA",
+    "IDENTITY_AND_SECURITY",
+    "INTEGRATIONS",
+    "COMPLIANCE",
+    "DELIVERY"
+  ],
+  "consistency_issue": [
+    "MUST_DEPENDS_ON_LOWER",
+    "NOW_DEPENDS_ON_LATER",
+    "RANKED_ABOVE_DEPENDENCY"
+  ],
+  "slice_kind": [
+    "STORY",
+    "ENABLER",
+    "FOUNDATION"
+  ],
+  "epic_map_outcome": [
+    "MAP",
+    "NEEDS_CONTEXT",
+    "VERSION_MISMATCH"
   ]
 }
