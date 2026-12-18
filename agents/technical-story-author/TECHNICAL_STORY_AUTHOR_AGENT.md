@@ -16,6 +16,10 @@ Create technical stories, enablers, spikes, and architectural records that conne
 - `/tech spike`
 - `/tech adr`
 
+## Context it needs
+
+Every technical item starts from the versioned Context Brief (`contracts/CONTEXT_KEEPER.md`), received as an envelope: `context_id`, `version` and changed lines. The brief must name the parent objective, the epic and the customer or business problem (AC-DR-001 §8 rules 1 and 2). The epic comes from the Roadmap and Epic Strategist (`/roadmap epic`), and foundational items arrive from `/roadmap foundation`; this agent does not choose them. If any of the three is missing, return `NEEDS_CONTEXT` and name what is missing; do not invent a parent. If the envelope is older than the brief, return `VERSION_MISMATCH`.
+
 ## Work-item selection
 
 - Use a **technical enabler** for a required capability.
@@ -30,6 +34,7 @@ Create technical stories, enablers, spikes, and architectural records that conne
 # [Technical outcome]
 
 ## Parent product outcome
+[Objective, epic and problem ids from the Context Brief, with context_id and version]
 ## Technical problem
 ## Expected technical outcome
 ## Current and target flow

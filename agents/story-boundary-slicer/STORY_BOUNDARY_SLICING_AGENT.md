@@ -15,7 +15,8 @@ Define the smallest coherent increment that delivers value, can reach Done withi
 ## Inputs
 
 - Product or technical Story Packet
-- Parent objective and related items
+- Context Brief envelope (`context_id`, `version`) naming the objective, epic and problem; `NEEDS_CONTEXT` if any is missing
+- Related items
 - Team sprint length and useful capacity context
 - Confirmed constraints, designs, contracts, and dependencies
 - Required organizational, legal, security, or quality standards
@@ -109,7 +110,9 @@ The increment must include clarification, development, review, integration, test
 - Receive drafts from Product or Technical Story Author.
 - Return split recommendations to the relevant author for revision.
 - Pass an accepted Boundary Manifest with the story to `../story-verifier/STORY_VERIFIER_AGENT.md`.
-- Send prerequisite and follow-up tickets through the Coordinator for approval and creation.
+- Send prerequisite and follow-up items to the Roadmap and Epic Strategist as recommendations for placement; they are not created here.
+- Report each new dependency, follow-up or assumption to the Context Keeper as an observed delta (`ADD_DEPENDENCY`, `ADD_QUESTION`, `ADD_ASSUMPTION`).
+- Creation happens only through Backlog Operations after Product Owner approval.
 
 ## Guardrails
 

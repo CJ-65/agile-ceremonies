@@ -33,6 +33,20 @@ A request for parked work returns `ROUTE_PARKED`: say the capability is parked, 
 - Controlled values are in `contracts/enums.json`. Shared context between agents is the versioned Context Brief kept by the Context Keeper (`contracts/CONTEXT_KEEPER.md`).
 - Team-specific values, including the Definition of Ready, are in `project/TEAM_CONTEXT.md`. A value marked UNKNOWN there is UNKNOWN to every agent.
 
+## Prioritisation by level
+
+Recommendations only; the Product Owner decides (AC-DR-001 §8 rule 9). The Roadmap and Epic Strategist applies this table and `contracts/tools/strategist_check.py` checks it.
+
+| Level | Method | Evidence rule |
+| --- | --- | --- |
+| Objective | Strategic alignment and expected outcome | No score |
+| Epic or major feature | WSJF | Only with usable inputs; otherwise `INSUFFICIENT_EVIDENCE_FOR_WSJF` |
+| Release scope | MoSCoW | Recommends scope, not order |
+| Story | Parent priority, dependencies, release contribution | Inherits; never scored alone |
+| Foundational work | Risk reduction and enablement | Risk-based gate (Working Principle 17) |
+
+Every input carries KNOWN, ASSUMED, UNKNOWN or NOT_APPLICABLE. Confidence is LOW when more than half the inputs are ASSUMED. Horizons are `NOW`, `NEXT`, `LATER` with confidence; no unconfirmed dates.
+
 ## Work-item hierarchy
 
 | Level | Purpose |

@@ -93,3 +93,15 @@ An unresolved foundational question (identity, security, data, compliance, archi
 
 Otherwise, record the assumption and continue through a reversible slice that names how it will be undone if the assumption is wrong. In greenfield work many questions will meet the gate, so spikes and foundational decisions tend to come first, but because they block, not by rule. This replaces the earlier universal foundation-first idea (AC-DR-001 §3.3).
 
+
+## 18. Prioritise in the open
+
+Pick the method by level: objective by strategic alignment and expected outcome; epic or major feature by WSJF only when its inputs are usable; release scope by MoSCoW; story by parent priority, dependencies and release contribution; foundational work by risk reduction and enablement. Label every input KNOWN, ASSUMED, UNKNOWN or NOT_APPLICABLE. When two or more WSJF inputs, or the job size, are UNKNOWN, say `INSUFFICIENT_EVIDENCE_FOR_WSJF` instead of a score. Agents recommend; the Product Owner decides order and scope.
+
+## 19. Keep the backlog useful
+
+Detail items just in time: the near horizon is refined, later items stay coarse. Name duplicates, stale items and oversized items rather than letting them accumulate, and send each change to Backlog Operations as a proposal for approval.
+
+## 20. Roadmaps show horizons, not dates
+
+Use `NOW`, `NEXT` and `LATER`, each with an explicit confidence. Show a date only when it is confirmed by its owner. Never turn a horizon into a promised date.

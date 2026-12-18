@@ -8674,6 +8674,106 @@
    ]
   },
   {
+   "id": "RS08",
+   "items": "PI-2, WP-2, WP-3, WP-4",
+   "description": "Prioritisation by level, backlog health and horizon principles are written down",
+   "tool": "repo_check",
+   "require": [
+    [
+     "project/PROJECT_INSTRUCTIONS.md",
+     "## Prioritisation by level"
+    ],
+    [
+     "project/PROJECT_INSTRUCTIONS.md",
+     "INSUFFICIENT_EVIDENCE_FOR_WSJF"
+    ],
+    [
+     "project/WORKING_PRINCIPLES.md",
+     "## 18. Prioritise in the open"
+    ],
+    [
+     "project/WORKING_PRINCIPLES.md",
+     "## 19. Keep the backlog useful"
+    ],
+    [
+     "project/WORKING_PRINCIPLES.md",
+     "## 20. Roadmaps show horizons, not dates"
+    ]
+   ]
+  },
+  {
+   "id": "RS09",
+   "items": "AC-1, AC-2, AC-3, AC-4, AC-6",
+   "description": "The Coordinator runs four pipelines, routes only and passes the context envelope",
+   "tool": "repo_check",
+   "forbid": {
+    "pattern": "preserve context across agents|confirmed facts and decisions;",
+    "paths": [
+     "agents/agile-coordinator"
+    ]
+   },
+   "require": [
+    [
+     "agents/agile-coordinator/AGILE_COORDINATOR_AGENT.md",
+     "## Four pipelines (AC-DR-001 §7)"
+    ],
+    [
+     "agents/agile-coordinator/AGILE_COORDINATOR_AGENT.md",
+     "Intake and placement (bottom-up)"
+    ],
+    [
+     "agents/agile-coordinator/AGILE_COORDINATOR_AGENT.md",
+     "The Coordinator routes only"
+    ],
+    [
+     "agents/agile-coordinator/AGILE_COORDINATOR_AGENT.md",
+     "context envelope: `context_id`, `version`"
+    ],
+    [
+     "agents/agile-coordinator/AGILE_COORDINATOR_AGENT.md",
+     "only the Context Keeper changes it"
+    ]
+   ]
+  },
+  {
+   "id": "RS10",
+   "items": "PS-1, PS-2, TS-6, BS-3",
+   "description": "Authors and slicer consume the Context Brief; follow-ups go to the Strategist and the Context Keeper",
+   "tool": "repo_check",
+   "forbid": {
+    "pattern": "through the Coordinator for approval and creation",
+    "paths": [
+     "agents/story-boundary-slicer"
+    ]
+   },
+   "require": [
+    [
+     "agents/product-story-author/PRODUCT_STORY_AUTHOR_AGENT.md",
+     "## Context it needs"
+    ],
+    [
+     "agents/product-story-author/PRODUCT_STORY_AUTHOR_AGENT.md",
+     "The epic comes from the Roadmap and Epic Strategist"
+    ],
+    [
+     "agents/technical-story-author/TECHNICAL_STORY_AUTHOR_AGENT.md",
+     "## Context it needs"
+    ],
+    [
+     "agents/technical-story-author/TECHNICAL_STORY_AUTHOR_AGENT.md",
+     "`VERSION_MISMATCH`"
+    ],
+    [
+     "agents/story-boundary-slicer/STORY_BOUNDARY_SLICING_AGENT.md",
+     "to the Roadmap and Epic Strategist as recommendations"
+    ],
+    [
+     "agents/story-boundary-slicer/STORY_BOUNDARY_SLICING_AGENT.md",
+     "observed delta (`ADD_DEPENDENCY`"
+    ]
+   ]
+  },
+  {
    "id": "ST01",
    "items": "R1, R3, R12, NEW-1",
    "description": "A complete placement passes",

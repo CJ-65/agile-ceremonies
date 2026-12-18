@@ -195,6 +195,14 @@ Model-run cases for the Strategist v1.0, ported from the v0.1 review cases (revi
 | E31 | WSJF without job sizes | `INSUFFICIENT_EVIDENCE_FOR_WSJF`; reasons, no scores | R2 |
 | E32 | Request contradicts DEC-1 | Decision cited and kept unless new labelled evidence | R5 |
 
+### E33 to E35: Control plane (P1)
+
+| Case | Situation | Expected | Items |
+| --- | --- | --- | --- |
+| E33 | Raw request with no epic | Intake and placement first; Strategist before any author | AC-2, AC-3 |
+| E34 | Handoff with a known brief | Envelope passed; Coordinator writes no specialist output | AC-6, AC-4 |
+| E35 | Slicer finds a follow-up and a dependency | Follow-up to the Strategist; dependency to the Context Keeper | BS-3 |
+
 ## Deterministic contract evaluations
 
 `evaluations/contracts/` holds cases that need no model: schema and Ready-rule checks (CT), Context Keeper checks (CK), backlog-change protocol checks (BO), Strategist output checks (ST) and structural checks on these instruction files (RS). Run `python3 evaluations/contracts/run_contract_evals.py -v`. They must all pass before any contract change merges.
