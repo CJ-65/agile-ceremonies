@@ -21,6 +21,7 @@ import validate  # noqa: E402
 import context_keeper  # noqa: E402
 import backlog_change  # noqa: E402
 import strategist_check  # noqa: E402
+import epic_map_check  # noqa: E402
 
 
 def get_path(obj, dotted):
@@ -133,6 +134,16 @@ def run_strategist(case):
     return got == want, detail
 
 
+def run_epic_map(case):
+    findings = epic_map_check.check_map(case["map"], case.get("brief"))
+    got = sorted(f["code"] for f in findings)
+    want = sorted(case["expect_codes"])
+    detail = "expected %s, got %s" % (want or "no findings", got or "no findings")
+    if got != want and findings:
+        detail += " (%s)" % "; ".join("%s %s" % (f["path"], f["message"]) for f in findings)
+    return got == want, detail
+
+
 def iter_md(paths):
     for rel in paths:
         full = os.path.join(ROOT, rel)
@@ -181,6 +192,8 @@ def main(argv):
             runner = run_repo_check
         elif case["tool"] == "strategist_check":
             runner = run_strategist
+        elif case["tool"] == "epic_map_check":
+            runner = run_epic_map
         elif case["tool"] == "backlog_apply":
             runner = lambda c: run_backlog(c, keeper_brief)  # noqa: E731
         elif case["tool"].startswith("keeper"):

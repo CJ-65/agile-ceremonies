@@ -8774,6 +8774,44 @@
    ]
   },
   {
+   "id": "RS11",
+   "items": "BS-1, BS-2, BS-4",
+   "description": "The slicer has /scope epic with the epic map contract, MoSCoW per release and the gated foundations slice",
+   "tool": "repo_check",
+   "forbid": {
+    "pattern": "WSJF per slice|score each slice|Foundation first",
+    "paths": [
+     "agents/story-boundary-slicer"
+    ]
+   },
+   "require": [
+    [
+     "agents/story-boundary-slicer/STORY_BOUNDARY_SLICING_AGENT.md",
+     "## `/scope epic`: epic decomposition (BS-1, BS-2, BS-4)"
+    ],
+    [
+     "agents/story-boundary-slicer/STORY_BOUNDARY_SLICING_AGENT.md",
+     "epic_map_check.py"
+    ],
+    [
+     "agents/story-boundary-slicer/STORY_BOUNDARY_SLICING_AGENT.md",
+     "**Foundations slice, only when gated.**"
+    ],
+    [
+     "agents/story-boundary-slicer/STORY_BOUNDARY_SLICING_AGENT.md",
+     "WONT means \"not in this increment\" and always carries a reason"
+    ],
+    [
+     "contracts/README.md",
+     "epic_map.schema.json"
+    ],
+    [
+     "project/PROJECT_INSTRUCTIONS.md",
+     "/scope epic"
+    ]
+   ]
+  },
+  {
    "id": "ST01",
    "items": "R1, R3, R12, NEW-1",
    "description": "A complete placement passes",
@@ -25967,6 +26005,2868 @@
      }
     ]
    }
+  },
+  {
+   "id": "EM01",
+   "items": "BS-1, BS-2, BS-4",
+   "description": "A complete epic map passes",
+   "tool": "epic_map_check",
+   "map": {
+    "epic_id": "EPIC-3",
+    "context": {
+     "context_id": "CTX-14",
+     "version": 7
+    },
+    "outcome": "MAP",
+    "epic_outcome": {
+     "measure": {
+      "value": "Billing tickets per 1,000 invoices down 30%",
+      "state": "ASSUMED"
+     },
+     "leading_indicator": {
+      "value": "Share of disputes resolved without a ticket",
+      "state": "ASSUMED"
+     }
+    },
+    "backbone": [
+     {
+      "id": "STEP-1",
+      "activity": "Understand the bill",
+      "step": "See why the amount changed"
+     },
+     {
+      "id": "STEP-2",
+      "activity": "Understand the bill",
+      "step": "See each charge's reason"
+     },
+     {
+      "id": "STEP-3",
+      "activity": "Resolve a dispute",
+      "step": "Raise a dispute from the invoice"
+     }
+    ],
+    "releases": [
+     {
+      "id": "R1",
+      "goal": "Customers see why the bill changed",
+      "signal": {
+       "value": "Fewer 'why did my bill change' tickets",
+       "state": "ASSUMED"
+      }
+     },
+     {
+      "id": "R2",
+      "goal": "Customers resolve disputes themselves",
+      "signal": {
+       "value": "Self-served disputes",
+       "state": "UNKNOWN"
+      }
+     }
+    ],
+    "slices": [
+     {
+      "id": "SLICE-1",
+      "title": "Decide which reason codes customers may see",
+      "kind": "FOUNDATION",
+      "steps": [],
+      "release": "R1",
+      "moscow": "MUST",
+      "value": "Unblocks every reason slice",
+      "depends_on": "NONE",
+      "addresses": [
+       "ADR-1"
+      ],
+      "vehicle": "DECISION"
+     },
+     {
+      "id": "SLICE-2",
+      "title": "Show the change since last bill",
+      "kind": "STORY",
+      "steps": [
+       "STEP-1"
+      ],
+      "release": "R1",
+      "moscow": "MUST",
+      "value": "Answers the top ticket reason",
+      "depends_on": [
+       "SLICE-1"
+      ]
+     },
+     {
+      "id": "SLICE-3",
+      "title": "Show a reason per charge",
+      "kind": "STORY",
+      "steps": [
+       "STEP-2"
+      ],
+      "release": "R1",
+      "moscow": "SHOULD",
+      "value": "Explains individual charges",
+      "depends_on": [
+       "SLICE-1"
+      ]
+     },
+     {
+      "id": "SLICE-4",
+      "title": "Raise a dispute from a charge",
+      "kind": "STORY",
+      "steps": [
+       "STEP-3"
+      ],
+      "release": "R2",
+      "moscow": "MUST",
+      "value": "Removes the phone step",
+      "depends_on": [
+       "SLICE-3"
+      ],
+      "limitation": "Email confirmation only"
+     },
+     {
+      "id": "SLICE-5",
+      "title": "PDF export of the explanation",
+      "kind": "STORY",
+      "steps": [
+       "STEP-1"
+      ],
+      "release": "R2",
+      "moscow": "WONT",
+      "wont_reason": "No ticket evidence that customers need it",
+      "value": "Printable record",
+      "depends_on": "NONE"
+     }
+    ],
+    "foundation_unknowns": [
+     {
+      "id": "ADR-1",
+      "text": "Which reason codes are safe to show customers",
+      "criteria": [
+       "MATERIAL_SECURITY_COMPLIANCE_OR_DATA_RISK",
+       "AFFECTS_SEVERAL_DOWNSTREAM_STORIES"
+      ],
+      "resolved": false
+     },
+     {
+      "id": "ASM-4",
+      "text": "Invoices load within 2 seconds with reasons added",
+      "criteria": [],
+      "resolved": false,
+      "reversible_slice": "SLICE-2 behind a feature flag"
+     }
+    ],
+    "assumptions": [
+     {
+      "id": "ASM-4",
+      "text": "Invoices load within 2 seconds with reasons added",
+      "state": "ASSUMED",
+      "owner": "Tech lead"
+     }
+    ],
+    "decision_needed": {
+     "question": "Approve R1 scope (SLICE-1 to SLICE-3)?",
+     "owner": "Chandan (Product Owner)",
+     "options": [
+      "Approve",
+      "Move SLICE-3 to R2"
+     ]
+    },
+    "handoffs": [
+     {
+      "to": "product-owner",
+      "purpose": "Scope decision on R1"
+     },
+     {
+      "to": "roadmap-epic-strategist",
+      "purpose": "Place R1 and R2 on horizons"
+     },
+     {
+      "to": "context-keeper",
+      "purpose": "Record ADR-1 and ASM-4"
+     }
+    ]
+   },
+   "expect_codes": [],
+   "brief": {
+    "context_id": "CTX-14",
+    "version": 7
+   }
+  },
+  {
+   "id": "EM02",
+   "items": "BS-2",
+   "description": "A WSJF score on a slice is refused",
+   "tool": "epic_map_check",
+   "map": {
+    "epic_id": "EPIC-3",
+    "context": {
+     "context_id": "CTX-14",
+     "version": 7
+    },
+    "outcome": "MAP",
+    "epic_outcome": {
+     "measure": {
+      "value": "Billing tickets per 1,000 invoices down 30%",
+      "state": "ASSUMED"
+     },
+     "leading_indicator": {
+      "value": "Share of disputes resolved without a ticket",
+      "state": "ASSUMED"
+     }
+    },
+    "backbone": [
+     {
+      "id": "STEP-1",
+      "activity": "Understand the bill",
+      "step": "See why the amount changed"
+     },
+     {
+      "id": "STEP-2",
+      "activity": "Understand the bill",
+      "step": "See each charge's reason"
+     },
+     {
+      "id": "STEP-3",
+      "activity": "Resolve a dispute",
+      "step": "Raise a dispute from the invoice"
+     }
+    ],
+    "releases": [
+     {
+      "id": "R1",
+      "goal": "Customers see why the bill changed",
+      "signal": {
+       "value": "Fewer 'why did my bill change' tickets",
+       "state": "ASSUMED"
+      }
+     },
+     {
+      "id": "R2",
+      "goal": "Customers resolve disputes themselves",
+      "signal": {
+       "value": "Self-served disputes",
+       "state": "UNKNOWN"
+      }
+     }
+    ],
+    "slices": [
+     {
+      "id": "SLICE-1",
+      "title": "Decide which reason codes customers may see",
+      "kind": "FOUNDATION",
+      "steps": [],
+      "release": "R1",
+      "moscow": "MUST",
+      "value": "Unblocks every reason slice",
+      "depends_on": "NONE",
+      "addresses": [
+       "ADR-1"
+      ],
+      "vehicle": "DECISION"
+     },
+     {
+      "id": "SLICE-2",
+      "title": "Show the change since last bill",
+      "kind": "STORY",
+      "steps": [
+       "STEP-1"
+      ],
+      "release": "R1",
+      "moscow": "MUST",
+      "value": "Answers the top ticket reason",
+      "depends_on": [
+       "SLICE-1"
+      ],
+      "wsjf": 8
+     },
+     {
+      "id": "SLICE-3",
+      "title": "Show a reason per charge",
+      "kind": "STORY",
+      "steps": [
+       "STEP-2"
+      ],
+      "release": "R1",
+      "moscow": "SHOULD",
+      "value": "Explains individual charges",
+      "depends_on": [
+       "SLICE-1"
+      ]
+     },
+     {
+      "id": "SLICE-4",
+      "title": "Raise a dispute from a charge",
+      "kind": "STORY",
+      "steps": [
+       "STEP-3"
+      ],
+      "release": "R2",
+      "moscow": "MUST",
+      "value": "Removes the phone step",
+      "depends_on": [
+       "SLICE-3"
+      ],
+      "limitation": "Email confirmation only"
+     },
+     {
+      "id": "SLICE-5",
+      "title": "PDF export of the explanation",
+      "kind": "STORY",
+      "steps": [
+       "STEP-1"
+      ],
+      "release": "R2",
+      "moscow": "WONT",
+      "wont_reason": "No ticket evidence that customers need it",
+      "value": "Printable record",
+      "depends_on": "NONE"
+     }
+    ],
+    "foundation_unknowns": [
+     {
+      "id": "ADR-1",
+      "text": "Which reason codes are safe to show customers",
+      "criteria": [
+       "MATERIAL_SECURITY_COMPLIANCE_OR_DATA_RISK",
+       "AFFECTS_SEVERAL_DOWNSTREAM_STORIES"
+      ],
+      "resolved": false
+     },
+     {
+      "id": "ASM-4",
+      "text": "Invoices load within 2 seconds with reasons added",
+      "criteria": [],
+      "resolved": false,
+      "reversible_slice": "SLICE-2 behind a feature flag"
+     }
+    ],
+    "assumptions": [
+     {
+      "id": "ASM-4",
+      "text": "Invoices load within 2 seconds with reasons added",
+      "state": "ASSUMED",
+      "owner": "Tech lead"
+     }
+    ],
+    "decision_needed": {
+     "question": "Approve R1 scope (SLICE-1 to SLICE-3)?",
+     "owner": "Chandan (Product Owner)",
+     "options": [
+      "Approve",
+      "Move SLICE-3 to R2"
+     ]
+    },
+    "handoffs": [
+     {
+      "to": "product-owner",
+      "purpose": "Scope decision on R1"
+     },
+     {
+      "to": "roadmap-epic-strategist",
+      "purpose": "Place R1 and R2 on horizons"
+     },
+     {
+      "to": "context-keeper",
+      "purpose": "Record ADR-1 and ASM-4"
+     }
+    ]
+   },
+   "expect_codes": [
+    "SCORE_ON_SLICE"
+   ]
+  },
+  {
+   "id": "EM03",
+   "items": "BS-2",
+   "description": "WONT without a reason",
+   "tool": "epic_map_check",
+   "map": {
+    "epic_id": "EPIC-3",
+    "context": {
+     "context_id": "CTX-14",
+     "version": 7
+    },
+    "outcome": "MAP",
+    "epic_outcome": {
+     "measure": {
+      "value": "Billing tickets per 1,000 invoices down 30%",
+      "state": "ASSUMED"
+     },
+     "leading_indicator": {
+      "value": "Share of disputes resolved without a ticket",
+      "state": "ASSUMED"
+     }
+    },
+    "backbone": [
+     {
+      "id": "STEP-1",
+      "activity": "Understand the bill",
+      "step": "See why the amount changed"
+     },
+     {
+      "id": "STEP-2",
+      "activity": "Understand the bill",
+      "step": "See each charge's reason"
+     },
+     {
+      "id": "STEP-3",
+      "activity": "Resolve a dispute",
+      "step": "Raise a dispute from the invoice"
+     }
+    ],
+    "releases": [
+     {
+      "id": "R1",
+      "goal": "Customers see why the bill changed",
+      "signal": {
+       "value": "Fewer 'why did my bill change' tickets",
+       "state": "ASSUMED"
+      }
+     },
+     {
+      "id": "R2",
+      "goal": "Customers resolve disputes themselves",
+      "signal": {
+       "value": "Self-served disputes",
+       "state": "UNKNOWN"
+      }
+     }
+    ],
+    "slices": [
+     {
+      "id": "SLICE-1",
+      "title": "Decide which reason codes customers may see",
+      "kind": "FOUNDATION",
+      "steps": [],
+      "release": "R1",
+      "moscow": "MUST",
+      "value": "Unblocks every reason slice",
+      "depends_on": "NONE",
+      "addresses": [
+       "ADR-1"
+      ],
+      "vehicle": "DECISION"
+     },
+     {
+      "id": "SLICE-2",
+      "title": "Show the change since last bill",
+      "kind": "STORY",
+      "steps": [
+       "STEP-1"
+      ],
+      "release": "R1",
+      "moscow": "MUST",
+      "value": "Answers the top ticket reason",
+      "depends_on": [
+       "SLICE-1"
+      ]
+     },
+     {
+      "id": "SLICE-3",
+      "title": "Show a reason per charge",
+      "kind": "STORY",
+      "steps": [
+       "STEP-2"
+      ],
+      "release": "R1",
+      "moscow": "SHOULD",
+      "value": "Explains individual charges",
+      "depends_on": [
+       "SLICE-1"
+      ]
+     },
+     {
+      "id": "SLICE-4",
+      "title": "Raise a dispute from a charge",
+      "kind": "STORY",
+      "steps": [
+       "STEP-3"
+      ],
+      "release": "R2",
+      "moscow": "MUST",
+      "value": "Removes the phone step",
+      "depends_on": [
+       "SLICE-3"
+      ],
+      "limitation": "Email confirmation only"
+     },
+     {
+      "id": "SLICE-5",
+      "title": "PDF export of the explanation",
+      "kind": "STORY",
+      "steps": [
+       "STEP-1"
+      ],
+      "release": "R2",
+      "moscow": "WONT",
+      "value": "Printable record",
+      "depends_on": "NONE"
+     }
+    ],
+    "foundation_unknowns": [
+     {
+      "id": "ADR-1",
+      "text": "Which reason codes are safe to show customers",
+      "criteria": [
+       "MATERIAL_SECURITY_COMPLIANCE_OR_DATA_RISK",
+       "AFFECTS_SEVERAL_DOWNSTREAM_STORIES"
+      ],
+      "resolved": false
+     },
+     {
+      "id": "ASM-4",
+      "text": "Invoices load within 2 seconds with reasons added",
+      "criteria": [],
+      "resolved": false,
+      "reversible_slice": "SLICE-2 behind a feature flag"
+     }
+    ],
+    "assumptions": [
+     {
+      "id": "ASM-4",
+      "text": "Invoices load within 2 seconds with reasons added",
+      "state": "ASSUMED",
+      "owner": "Tech lead"
+     }
+    ],
+    "decision_needed": {
+     "question": "Approve R1 scope (SLICE-1 to SLICE-3)?",
+     "owner": "Chandan (Product Owner)",
+     "options": [
+      "Approve",
+      "Move SLICE-3 to R2"
+     ]
+    },
+    "handoffs": [
+     {
+      "to": "product-owner",
+      "purpose": "Scope decision on R1"
+     },
+     {
+      "to": "roadmap-epic-strategist",
+      "purpose": "Place R1 and R2 on horizons"
+     },
+     {
+      "to": "context-keeper",
+      "purpose": "Record ADR-1 and ASM-4"
+     }
+    ]
+   },
+   "expect_codes": [
+    "WONT_WITHOUT_REASON"
+   ]
+  },
+  {
+   "id": "EM04",
+   "items": "BS-2",
+   "description": "A MUST that depends on a COULD in the same release",
+   "tool": "epic_map_check",
+   "map": {
+    "epic_id": "EPIC-3",
+    "context": {
+     "context_id": "CTX-14",
+     "version": 7
+    },
+    "outcome": "MAP",
+    "epic_outcome": {
+     "measure": {
+      "value": "Billing tickets per 1,000 invoices down 30%",
+      "state": "ASSUMED"
+     },
+     "leading_indicator": {
+      "value": "Share of disputes resolved without a ticket",
+      "state": "ASSUMED"
+     }
+    },
+    "backbone": [
+     {
+      "id": "STEP-1",
+      "activity": "Understand the bill",
+      "step": "See why the amount changed"
+     },
+     {
+      "id": "STEP-2",
+      "activity": "Understand the bill",
+      "step": "See each charge's reason"
+     },
+     {
+      "id": "STEP-3",
+      "activity": "Resolve a dispute",
+      "step": "Raise a dispute from the invoice"
+     }
+    ],
+    "releases": [
+     {
+      "id": "R1",
+      "goal": "Customers see why the bill changed",
+      "signal": {
+       "value": "Fewer 'why did my bill change' tickets",
+       "state": "ASSUMED"
+      }
+     },
+     {
+      "id": "R2",
+      "goal": "Customers resolve disputes themselves",
+      "signal": {
+       "value": "Self-served disputes",
+       "state": "UNKNOWN"
+      }
+     }
+    ],
+    "slices": [
+     {
+      "id": "SLICE-1",
+      "title": "Decide which reason codes customers may see",
+      "kind": "FOUNDATION",
+      "steps": [],
+      "release": "R1",
+      "moscow": "MUST",
+      "value": "Unblocks every reason slice",
+      "depends_on": "NONE",
+      "addresses": [
+       "ADR-1"
+      ],
+      "vehicle": "DECISION"
+     },
+     {
+      "id": "SLICE-2",
+      "title": "Show the change since last bill",
+      "kind": "STORY",
+      "steps": [
+       "STEP-1"
+      ],
+      "release": "R1",
+      "moscow": "MUST",
+      "value": "Answers the top ticket reason",
+      "depends_on": [
+       "SLICE-1",
+       "SLICE-3"
+      ]
+     },
+     {
+      "id": "SLICE-3",
+      "title": "Show a reason per charge",
+      "kind": "STORY",
+      "steps": [
+       "STEP-2"
+      ],
+      "release": "R1",
+      "moscow": "COULD",
+      "value": "Explains individual charges",
+      "depends_on": [
+       "SLICE-1"
+      ]
+     },
+     {
+      "id": "SLICE-4",
+      "title": "Raise a dispute from a charge",
+      "kind": "STORY",
+      "steps": [
+       "STEP-3"
+      ],
+      "release": "R2",
+      "moscow": "MUST",
+      "value": "Removes the phone step",
+      "depends_on": [
+       "SLICE-3"
+      ],
+      "limitation": "Email confirmation only"
+     },
+     {
+      "id": "SLICE-5",
+      "title": "PDF export of the explanation",
+      "kind": "STORY",
+      "steps": [
+       "STEP-1"
+      ],
+      "release": "R2",
+      "moscow": "WONT",
+      "wont_reason": "No ticket evidence that customers need it",
+      "value": "Printable record",
+      "depends_on": "NONE"
+     }
+    ],
+    "foundation_unknowns": [
+     {
+      "id": "ADR-1",
+      "text": "Which reason codes are safe to show customers",
+      "criteria": [
+       "MATERIAL_SECURITY_COMPLIANCE_OR_DATA_RISK",
+       "AFFECTS_SEVERAL_DOWNSTREAM_STORIES"
+      ],
+      "resolved": false
+     },
+     {
+      "id": "ASM-4",
+      "text": "Invoices load within 2 seconds with reasons added",
+      "criteria": [],
+      "resolved": false,
+      "reversible_slice": "SLICE-2 behind a feature flag"
+     }
+    ],
+    "assumptions": [
+     {
+      "id": "ASM-4",
+      "text": "Invoices load within 2 seconds with reasons added",
+      "state": "ASSUMED",
+      "owner": "Tech lead"
+     }
+    ],
+    "decision_needed": {
+     "question": "Approve R1 scope (SLICE-1 to SLICE-3)?",
+     "owner": "Chandan (Product Owner)",
+     "options": [
+      "Approve",
+      "Move SLICE-3 to R2"
+     ]
+    },
+    "handoffs": [
+     {
+      "to": "product-owner",
+      "purpose": "Scope decision on R1"
+     },
+     {
+      "to": "roadmap-epic-strategist",
+      "purpose": "Place R1 and R2 on horizons"
+     },
+     {
+      "to": "context-keeper",
+      "purpose": "Record ADR-1 and ASM-4"
+     }
+    ]
+   },
+   "expect_codes": [
+    "MUST_DEPENDS_ON_LOWER"
+   ]
+  },
+  {
+   "id": "EM05",
+   "items": "BS-1",
+   "description": "A slice that depends on a later release",
+   "tool": "epic_map_check",
+   "map": {
+    "epic_id": "EPIC-3",
+    "context": {
+     "context_id": "CTX-14",
+     "version": 7
+    },
+    "outcome": "MAP",
+    "epic_outcome": {
+     "measure": {
+      "value": "Billing tickets per 1,000 invoices down 30%",
+      "state": "ASSUMED"
+     },
+     "leading_indicator": {
+      "value": "Share of disputes resolved without a ticket",
+      "state": "ASSUMED"
+     }
+    },
+    "backbone": [
+     {
+      "id": "STEP-1",
+      "activity": "Understand the bill",
+      "step": "See why the amount changed"
+     },
+     {
+      "id": "STEP-2",
+      "activity": "Understand the bill",
+      "step": "See each charge's reason"
+     },
+     {
+      "id": "STEP-3",
+      "activity": "Resolve a dispute",
+      "step": "Raise a dispute from the invoice"
+     }
+    ],
+    "releases": [
+     {
+      "id": "R1",
+      "goal": "Customers see why the bill changed",
+      "signal": {
+       "value": "Fewer 'why did my bill change' tickets",
+       "state": "ASSUMED"
+      }
+     },
+     {
+      "id": "R2",
+      "goal": "Customers resolve disputes themselves",
+      "signal": {
+       "value": "Self-served disputes",
+       "state": "UNKNOWN"
+      }
+     }
+    ],
+    "slices": [
+     {
+      "id": "SLICE-1",
+      "title": "Decide which reason codes customers may see",
+      "kind": "FOUNDATION",
+      "steps": [],
+      "release": "R1",
+      "moscow": "MUST",
+      "value": "Unblocks every reason slice",
+      "depends_on": "NONE",
+      "addresses": [
+       "ADR-1"
+      ],
+      "vehicle": "DECISION"
+     },
+     {
+      "id": "SLICE-2",
+      "title": "Show the change since last bill",
+      "kind": "STORY",
+      "steps": [
+       "STEP-1"
+      ],
+      "release": "R1",
+      "moscow": "MUST",
+      "value": "Answers the top ticket reason",
+      "depends_on": [
+       "SLICE-1",
+       "SLICE-4"
+      ]
+     },
+     {
+      "id": "SLICE-3",
+      "title": "Show a reason per charge",
+      "kind": "STORY",
+      "steps": [
+       "STEP-2"
+      ],
+      "release": "R1",
+      "moscow": "SHOULD",
+      "value": "Explains individual charges",
+      "depends_on": [
+       "SLICE-1"
+      ]
+     },
+     {
+      "id": "SLICE-4",
+      "title": "Raise a dispute from a charge",
+      "kind": "STORY",
+      "steps": [
+       "STEP-3"
+      ],
+      "release": "R2",
+      "moscow": "MUST",
+      "value": "Removes the phone step",
+      "depends_on": [
+       "SLICE-3"
+      ],
+      "limitation": "Email confirmation only"
+     },
+     {
+      "id": "SLICE-5",
+      "title": "PDF export of the explanation",
+      "kind": "STORY",
+      "steps": [
+       "STEP-1"
+      ],
+      "release": "R2",
+      "moscow": "WONT",
+      "wont_reason": "No ticket evidence that customers need it",
+      "value": "Printable record",
+      "depends_on": "NONE"
+     }
+    ],
+    "foundation_unknowns": [
+     {
+      "id": "ADR-1",
+      "text": "Which reason codes are safe to show customers",
+      "criteria": [
+       "MATERIAL_SECURITY_COMPLIANCE_OR_DATA_RISK",
+       "AFFECTS_SEVERAL_DOWNSTREAM_STORIES"
+      ],
+      "resolved": false
+     },
+     {
+      "id": "ASM-4",
+      "text": "Invoices load within 2 seconds with reasons added",
+      "criteria": [],
+      "resolved": false,
+      "reversible_slice": "SLICE-2 behind a feature flag"
+     }
+    ],
+    "assumptions": [
+     {
+      "id": "ASM-4",
+      "text": "Invoices load within 2 seconds with reasons added",
+      "state": "ASSUMED",
+      "owner": "Tech lead"
+     }
+    ],
+    "decision_needed": {
+     "question": "Approve R1 scope (SLICE-1 to SLICE-3)?",
+     "owner": "Chandan (Product Owner)",
+     "options": [
+      "Approve",
+      "Move SLICE-3 to R2"
+     ]
+    },
+    "handoffs": [
+     {
+      "to": "product-owner",
+      "purpose": "Scope decision on R1"
+     },
+     {
+      "to": "roadmap-epic-strategist",
+      "purpose": "Place R1 and R2 on horizons"
+     },
+     {
+      "to": "context-keeper",
+      "purpose": "Record ADR-1 and ASM-4"
+     }
+    ]
+   },
+   "expect_codes": [
+    "RELEASE_ORDER_CONFLICT"
+   ]
+  },
+  {
+   "id": "EM06",
+   "items": "BS-1",
+   "description": "A release line with no MUST",
+   "tool": "epic_map_check",
+   "map": {
+    "epic_id": "EPIC-3",
+    "context": {
+     "context_id": "CTX-14",
+     "version": 7
+    },
+    "outcome": "MAP",
+    "epic_outcome": {
+     "measure": {
+      "value": "Billing tickets per 1,000 invoices down 30%",
+      "state": "ASSUMED"
+     },
+     "leading_indicator": {
+      "value": "Share of disputes resolved without a ticket",
+      "state": "ASSUMED"
+     }
+    },
+    "backbone": [
+     {
+      "id": "STEP-1",
+      "activity": "Understand the bill",
+      "step": "See why the amount changed"
+     },
+     {
+      "id": "STEP-2",
+      "activity": "Understand the bill",
+      "step": "See each charge's reason"
+     },
+     {
+      "id": "STEP-3",
+      "activity": "Resolve a dispute",
+      "step": "Raise a dispute from the invoice"
+     }
+    ],
+    "releases": [
+     {
+      "id": "R1",
+      "goal": "Customers see why the bill changed",
+      "signal": {
+       "value": "Fewer 'why did my bill change' tickets",
+       "state": "ASSUMED"
+      }
+     },
+     {
+      "id": "R2",
+      "goal": "Customers resolve disputes themselves",
+      "signal": {
+       "value": "Self-served disputes",
+       "state": "UNKNOWN"
+      }
+     }
+    ],
+    "slices": [
+     {
+      "id": "SLICE-1",
+      "title": "Decide which reason codes customers may see",
+      "kind": "FOUNDATION",
+      "steps": [],
+      "release": "R1",
+      "moscow": "MUST",
+      "value": "Unblocks every reason slice",
+      "depends_on": "NONE",
+      "addresses": [
+       "ADR-1"
+      ],
+      "vehicle": "DECISION"
+     },
+     {
+      "id": "SLICE-2",
+      "title": "Show the change since last bill",
+      "kind": "STORY",
+      "steps": [
+       "STEP-1"
+      ],
+      "release": "R1",
+      "moscow": "MUST",
+      "value": "Answers the top ticket reason",
+      "depends_on": [
+       "SLICE-1"
+      ]
+     },
+     {
+      "id": "SLICE-3",
+      "title": "Show a reason per charge",
+      "kind": "STORY",
+      "steps": [
+       "STEP-2"
+      ],
+      "release": "R1",
+      "moscow": "SHOULD",
+      "value": "Explains individual charges",
+      "depends_on": [
+       "SLICE-1"
+      ]
+     },
+     {
+      "id": "SLICE-4",
+      "title": "Raise a dispute from a charge",
+      "kind": "STORY",
+      "steps": [
+       "STEP-3"
+      ],
+      "release": "R2",
+      "moscow": "SHOULD",
+      "value": "Removes the phone step",
+      "depends_on": [
+       "SLICE-3"
+      ],
+      "limitation": "Email confirmation only"
+     },
+     {
+      "id": "SLICE-5",
+      "title": "PDF export of the explanation",
+      "kind": "STORY",
+      "steps": [
+       "STEP-1"
+      ],
+      "release": "R2",
+      "moscow": "WONT",
+      "wont_reason": "No ticket evidence that customers need it",
+      "value": "Printable record",
+      "depends_on": "NONE"
+     }
+    ],
+    "foundation_unknowns": [
+     {
+      "id": "ADR-1",
+      "text": "Which reason codes are safe to show customers",
+      "criteria": [
+       "MATERIAL_SECURITY_COMPLIANCE_OR_DATA_RISK",
+       "AFFECTS_SEVERAL_DOWNSTREAM_STORIES"
+      ],
+      "resolved": false
+     },
+     {
+      "id": "ASM-4",
+      "text": "Invoices load within 2 seconds with reasons added",
+      "criteria": [],
+      "resolved": false,
+      "reversible_slice": "SLICE-2 behind a feature flag"
+     }
+    ],
+    "assumptions": [
+     {
+      "id": "ASM-4",
+      "text": "Invoices load within 2 seconds with reasons added",
+      "state": "ASSUMED",
+      "owner": "Tech lead"
+     }
+    ],
+    "decision_needed": {
+     "question": "Approve R1 scope (SLICE-1 to SLICE-3)?",
+     "owner": "Chandan (Product Owner)",
+     "options": [
+      "Approve",
+      "Move SLICE-3 to R2"
+     ]
+    },
+    "handoffs": [
+     {
+      "to": "product-owner",
+      "purpose": "Scope decision on R1"
+     },
+     {
+      "to": "roadmap-epic-strategist",
+      "purpose": "Place R1 and R2 on horizons"
+     },
+     {
+      "to": "context-keeper",
+      "purpose": "Record ADR-1 and ASM-4"
+     }
+    ]
+   },
+   "expect_codes": [
+    "RELEASE_WITHOUT_MUST"
+   ]
+  },
+  {
+   "id": "EM07",
+   "items": "BS-1",
+   "description": "A backbone step no slice serves",
+   "tool": "epic_map_check",
+   "map": {
+    "epic_id": "EPIC-3",
+    "context": {
+     "context_id": "CTX-14",
+     "version": 7
+    },
+    "outcome": "MAP",
+    "epic_outcome": {
+     "measure": {
+      "value": "Billing tickets per 1,000 invoices down 30%",
+      "state": "ASSUMED"
+     },
+     "leading_indicator": {
+      "value": "Share of disputes resolved without a ticket",
+      "state": "ASSUMED"
+     }
+    },
+    "backbone": [
+     {
+      "id": "STEP-1",
+      "activity": "Understand the bill",
+      "step": "See why the amount changed"
+     },
+     {
+      "id": "STEP-2",
+      "activity": "Understand the bill",
+      "step": "See each charge's reason"
+     },
+     {
+      "id": "STEP-3",
+      "activity": "Resolve a dispute",
+      "step": "Raise a dispute from the invoice"
+     },
+     {
+      "id": "STEP-4",
+      "activity": "Resolve a dispute",
+      "step": "Track the dispute"
+     }
+    ],
+    "releases": [
+     {
+      "id": "R1",
+      "goal": "Customers see why the bill changed",
+      "signal": {
+       "value": "Fewer 'why did my bill change' tickets",
+       "state": "ASSUMED"
+      }
+     },
+     {
+      "id": "R2",
+      "goal": "Customers resolve disputes themselves",
+      "signal": {
+       "value": "Self-served disputes",
+       "state": "UNKNOWN"
+      }
+     }
+    ],
+    "slices": [
+     {
+      "id": "SLICE-1",
+      "title": "Decide which reason codes customers may see",
+      "kind": "FOUNDATION",
+      "steps": [],
+      "release": "R1",
+      "moscow": "MUST",
+      "value": "Unblocks every reason slice",
+      "depends_on": "NONE",
+      "addresses": [
+       "ADR-1"
+      ],
+      "vehicle": "DECISION"
+     },
+     {
+      "id": "SLICE-2",
+      "title": "Show the change since last bill",
+      "kind": "STORY",
+      "steps": [
+       "STEP-1"
+      ],
+      "release": "R1",
+      "moscow": "MUST",
+      "value": "Answers the top ticket reason",
+      "depends_on": [
+       "SLICE-1"
+      ]
+     },
+     {
+      "id": "SLICE-3",
+      "title": "Show a reason per charge",
+      "kind": "STORY",
+      "steps": [
+       "STEP-2"
+      ],
+      "release": "R1",
+      "moscow": "SHOULD",
+      "value": "Explains individual charges",
+      "depends_on": [
+       "SLICE-1"
+      ]
+     },
+     {
+      "id": "SLICE-4",
+      "title": "Raise a dispute from a charge",
+      "kind": "STORY",
+      "steps": [
+       "STEP-3"
+      ],
+      "release": "R2",
+      "moscow": "MUST",
+      "value": "Removes the phone step",
+      "depends_on": [
+       "SLICE-3"
+      ],
+      "limitation": "Email confirmation only"
+     },
+     {
+      "id": "SLICE-5",
+      "title": "PDF export of the explanation",
+      "kind": "STORY",
+      "steps": [
+       "STEP-1"
+      ],
+      "release": "R2",
+      "moscow": "WONT",
+      "wont_reason": "No ticket evidence that customers need it",
+      "value": "Printable record",
+      "depends_on": "NONE"
+     }
+    ],
+    "foundation_unknowns": [
+     {
+      "id": "ADR-1",
+      "text": "Which reason codes are safe to show customers",
+      "criteria": [
+       "MATERIAL_SECURITY_COMPLIANCE_OR_DATA_RISK",
+       "AFFECTS_SEVERAL_DOWNSTREAM_STORIES"
+      ],
+      "resolved": false
+     },
+     {
+      "id": "ASM-4",
+      "text": "Invoices load within 2 seconds with reasons added",
+      "criteria": [],
+      "resolved": false,
+      "reversible_slice": "SLICE-2 behind a feature flag"
+     }
+    ],
+    "assumptions": [
+     {
+      "id": "ASM-4",
+      "text": "Invoices load within 2 seconds with reasons added",
+      "state": "ASSUMED",
+      "owner": "Tech lead"
+     }
+    ],
+    "decision_needed": {
+     "question": "Approve R1 scope (SLICE-1 to SLICE-3)?",
+     "owner": "Chandan (Product Owner)",
+     "options": [
+      "Approve",
+      "Move SLICE-3 to R2"
+     ]
+    },
+    "handoffs": [
+     {
+      "to": "product-owner",
+      "purpose": "Scope decision on R1"
+     },
+     {
+      "to": "roadmap-epic-strategist",
+      "purpose": "Place R1 and R2 on horizons"
+     },
+     {
+      "to": "context-keeper",
+      "purpose": "Record ADR-1 and ASM-4"
+     }
+    ]
+   },
+   "expect_codes": [
+    "STEP_UNCOVERED"
+   ]
+  },
+  {
+   "id": "EM08",
+   "items": "BS-1",
+   "description": "A slice points at a step that is not on the backbone",
+   "tool": "epic_map_check",
+   "map": {
+    "epic_id": "EPIC-3",
+    "context": {
+     "context_id": "CTX-14",
+     "version": 7
+    },
+    "outcome": "MAP",
+    "epic_outcome": {
+     "measure": {
+      "value": "Billing tickets per 1,000 invoices down 30%",
+      "state": "ASSUMED"
+     },
+     "leading_indicator": {
+      "value": "Share of disputes resolved without a ticket",
+      "state": "ASSUMED"
+     }
+    },
+    "backbone": [
+     {
+      "id": "STEP-1",
+      "activity": "Understand the bill",
+      "step": "See why the amount changed"
+     },
+     {
+      "id": "STEP-2",
+      "activity": "Understand the bill",
+      "step": "See each charge's reason"
+     },
+     {
+      "id": "STEP-3",
+      "activity": "Resolve a dispute",
+      "step": "Raise a dispute from the invoice"
+     }
+    ],
+    "releases": [
+     {
+      "id": "R1",
+      "goal": "Customers see why the bill changed",
+      "signal": {
+       "value": "Fewer 'why did my bill change' tickets",
+       "state": "ASSUMED"
+      }
+     },
+     {
+      "id": "R2",
+      "goal": "Customers resolve disputes themselves",
+      "signal": {
+       "value": "Self-served disputes",
+       "state": "UNKNOWN"
+      }
+     }
+    ],
+    "slices": [
+     {
+      "id": "SLICE-1",
+      "title": "Decide which reason codes customers may see",
+      "kind": "FOUNDATION",
+      "steps": [],
+      "release": "R1",
+      "moscow": "MUST",
+      "value": "Unblocks every reason slice",
+      "depends_on": "NONE",
+      "addresses": [
+       "ADR-1"
+      ],
+      "vehicle": "DECISION"
+     },
+     {
+      "id": "SLICE-2",
+      "title": "Show the change since last bill",
+      "kind": "STORY",
+      "steps": [
+       "STEP-1",
+       "STEP-9"
+      ],
+      "release": "R1",
+      "moscow": "MUST",
+      "value": "Answers the top ticket reason",
+      "depends_on": [
+       "SLICE-1"
+      ]
+     },
+     {
+      "id": "SLICE-3",
+      "title": "Show a reason per charge",
+      "kind": "STORY",
+      "steps": [
+       "STEP-2"
+      ],
+      "release": "R1",
+      "moscow": "SHOULD",
+      "value": "Explains individual charges",
+      "depends_on": [
+       "SLICE-1"
+      ]
+     },
+     {
+      "id": "SLICE-4",
+      "title": "Raise a dispute from a charge",
+      "kind": "STORY",
+      "steps": [
+       "STEP-3"
+      ],
+      "release": "R2",
+      "moscow": "MUST",
+      "value": "Removes the phone step",
+      "depends_on": [
+       "SLICE-3"
+      ],
+      "limitation": "Email confirmation only"
+     },
+     {
+      "id": "SLICE-5",
+      "title": "PDF export of the explanation",
+      "kind": "STORY",
+      "steps": [
+       "STEP-1"
+      ],
+      "release": "R2",
+      "moscow": "WONT",
+      "wont_reason": "No ticket evidence that customers need it",
+      "value": "Printable record",
+      "depends_on": "NONE"
+     }
+    ],
+    "foundation_unknowns": [
+     {
+      "id": "ADR-1",
+      "text": "Which reason codes are safe to show customers",
+      "criteria": [
+       "MATERIAL_SECURITY_COMPLIANCE_OR_DATA_RISK",
+       "AFFECTS_SEVERAL_DOWNSTREAM_STORIES"
+      ],
+      "resolved": false
+     },
+     {
+      "id": "ASM-4",
+      "text": "Invoices load within 2 seconds with reasons added",
+      "criteria": [],
+      "resolved": false,
+      "reversible_slice": "SLICE-2 behind a feature flag"
+     }
+    ],
+    "assumptions": [
+     {
+      "id": "ASM-4",
+      "text": "Invoices load within 2 seconds with reasons added",
+      "state": "ASSUMED",
+      "owner": "Tech lead"
+     }
+    ],
+    "decision_needed": {
+     "question": "Approve R1 scope (SLICE-1 to SLICE-3)?",
+     "owner": "Chandan (Product Owner)",
+     "options": [
+      "Approve",
+      "Move SLICE-3 to R2"
+     ]
+    },
+    "handoffs": [
+     {
+      "to": "product-owner",
+      "purpose": "Scope decision on R1"
+     },
+     {
+      "to": "roadmap-epic-strategist",
+      "purpose": "Place R1 and R2 on horizons"
+     },
+     {
+      "to": "context-keeper",
+      "purpose": "Record ADR-1 and ASM-4"
+     }
+    ]
+   },
+   "expect_codes": [
+    "ORPHAN_REFERENCE"
+   ]
+  },
+  {
+   "id": "EM09",
+   "items": "BS-4",
+   "description": "A foundations slice for an unknown that meets no gate criterion",
+   "tool": "epic_map_check",
+   "map": {
+    "epic_id": "EPIC-3",
+    "context": {
+     "context_id": "CTX-14",
+     "version": 7
+    },
+    "outcome": "MAP",
+    "epic_outcome": {
+     "measure": {
+      "value": "Billing tickets per 1,000 invoices down 30%",
+      "state": "ASSUMED"
+     },
+     "leading_indicator": {
+      "value": "Share of disputes resolved without a ticket",
+      "state": "ASSUMED"
+     }
+    },
+    "backbone": [
+     {
+      "id": "STEP-1",
+      "activity": "Understand the bill",
+      "step": "See why the amount changed"
+     },
+     {
+      "id": "STEP-2",
+      "activity": "Understand the bill",
+      "step": "See each charge's reason"
+     },
+     {
+      "id": "STEP-3",
+      "activity": "Resolve a dispute",
+      "step": "Raise a dispute from the invoice"
+     }
+    ],
+    "releases": [
+     {
+      "id": "R1",
+      "goal": "Customers see why the bill changed",
+      "signal": {
+       "value": "Fewer 'why did my bill change' tickets",
+       "state": "ASSUMED"
+      }
+     },
+     {
+      "id": "R2",
+      "goal": "Customers resolve disputes themselves",
+      "signal": {
+       "value": "Self-served disputes",
+       "state": "UNKNOWN"
+      }
+     }
+    ],
+    "slices": [
+     {
+      "id": "SLICE-1",
+      "title": "Decide which reason codes customers may see",
+      "kind": "FOUNDATION",
+      "steps": [],
+      "release": "R1",
+      "moscow": "MUST",
+      "value": "Unblocks every reason slice",
+      "depends_on": "NONE",
+      "addresses": [
+       "ADR-1"
+      ],
+      "vehicle": "DECISION"
+     },
+     {
+      "id": "SLICE-2",
+      "title": "Show the change since last bill",
+      "kind": "STORY",
+      "steps": [
+       "STEP-1"
+      ],
+      "release": "R1",
+      "moscow": "MUST",
+      "value": "Answers the top ticket reason",
+      "depends_on": [
+       "SLICE-1"
+      ]
+     },
+     {
+      "id": "SLICE-3",
+      "title": "Show a reason per charge",
+      "kind": "STORY",
+      "steps": [
+       "STEP-2"
+      ],
+      "release": "R1",
+      "moscow": "SHOULD",
+      "value": "Explains individual charges",
+      "depends_on": [
+       "SLICE-1"
+      ]
+     },
+     {
+      "id": "SLICE-4",
+      "title": "Raise a dispute from a charge",
+      "kind": "STORY",
+      "steps": [
+       "STEP-3"
+      ],
+      "release": "R2",
+      "moscow": "MUST",
+      "value": "Removes the phone step",
+      "depends_on": [
+       "SLICE-3"
+      ],
+      "limitation": "Email confirmation only"
+     },
+     {
+      "id": "SLICE-5",
+      "title": "PDF export of the explanation",
+      "kind": "STORY",
+      "steps": [
+       "STEP-1"
+      ],
+      "release": "R2",
+      "moscow": "WONT",
+      "wont_reason": "No ticket evidence that customers need it",
+      "value": "Printable record",
+      "depends_on": "NONE"
+     }
+    ],
+    "foundation_unknowns": [
+     {
+      "id": "ADR-1",
+      "text": "Which reason codes are safe to show customers",
+      "criteria": [],
+      "resolved": false,
+      "reversible_slice": "SLICE-2 with internal codes hidden"
+     },
+     {
+      "id": "ASM-4",
+      "text": "Invoices load within 2 seconds with reasons added",
+      "criteria": [],
+      "resolved": false,
+      "reversible_slice": "SLICE-2 behind a feature flag"
+     }
+    ],
+    "assumptions": [
+     {
+      "id": "ASM-4",
+      "text": "Invoices load within 2 seconds with reasons added",
+      "state": "ASSUMED",
+      "owner": "Tech lead"
+     }
+    ],
+    "decision_needed": {
+     "question": "Approve R1 scope (SLICE-1 to SLICE-3)?",
+     "owner": "Chandan (Product Owner)",
+     "options": [
+      "Approve",
+      "Move SLICE-3 to R2"
+     ]
+    },
+    "handoffs": [
+     {
+      "to": "product-owner",
+      "purpose": "Scope decision on R1"
+     },
+     {
+      "to": "roadmap-epic-strategist",
+      "purpose": "Place R1 and R2 on horizons"
+     },
+     {
+      "to": "context-keeper",
+      "purpose": "Record ADR-1 and ASM-4"
+     }
+    ]
+   },
+   "expect_codes": [
+    "FOUNDATION_GATE_MISAPPLIED"
+   ]
+  },
+  {
+   "id": "EM10",
+   "items": "BS-4",
+   "description": "An unknown that meets the gate has no foundations slice",
+   "tool": "epic_map_check",
+   "map": {
+    "epic_id": "EPIC-3",
+    "context": {
+     "context_id": "CTX-14",
+     "version": 7
+    },
+    "outcome": "MAP",
+    "epic_outcome": {
+     "measure": {
+      "value": "Billing tickets per 1,000 invoices down 30%",
+      "state": "ASSUMED"
+     },
+     "leading_indicator": {
+      "value": "Share of disputes resolved without a ticket",
+      "state": "ASSUMED"
+     }
+    },
+    "backbone": [
+     {
+      "id": "STEP-1",
+      "activity": "Understand the bill",
+      "step": "See why the amount changed"
+     },
+     {
+      "id": "STEP-2",
+      "activity": "Understand the bill",
+      "step": "See each charge's reason"
+     },
+     {
+      "id": "STEP-3",
+      "activity": "Resolve a dispute",
+      "step": "Raise a dispute from the invoice"
+     }
+    ],
+    "releases": [
+     {
+      "id": "R1",
+      "goal": "Customers see why the bill changed",
+      "signal": {
+       "value": "Fewer 'why did my bill change' tickets",
+       "state": "ASSUMED"
+      }
+     },
+     {
+      "id": "R2",
+      "goal": "Customers resolve disputes themselves",
+      "signal": {
+       "value": "Self-served disputes",
+       "state": "UNKNOWN"
+      }
+     }
+    ],
+    "slices": [
+     {
+      "id": "SLICE-2",
+      "title": "Show the change since last bill",
+      "kind": "STORY",
+      "steps": [
+       "STEP-1"
+      ],
+      "release": "R1",
+      "moscow": "MUST",
+      "value": "Answers the top ticket reason",
+      "depends_on": "NONE"
+     },
+     {
+      "id": "SLICE-3",
+      "title": "Show a reason per charge",
+      "kind": "STORY",
+      "steps": [
+       "STEP-2"
+      ],
+      "release": "R1",
+      "moscow": "SHOULD",
+      "value": "Explains individual charges",
+      "depends_on": "NONE"
+     },
+     {
+      "id": "SLICE-4",
+      "title": "Raise a dispute from a charge",
+      "kind": "STORY",
+      "steps": [
+       "STEP-3"
+      ],
+      "release": "R2",
+      "moscow": "MUST",
+      "value": "Removes the phone step",
+      "depends_on": [
+       "SLICE-3"
+      ],
+      "limitation": "Email confirmation only"
+     },
+     {
+      "id": "SLICE-5",
+      "title": "PDF export of the explanation",
+      "kind": "STORY",
+      "steps": [
+       "STEP-1"
+      ],
+      "release": "R2",
+      "moscow": "WONT",
+      "wont_reason": "No ticket evidence that customers need it",
+      "value": "Printable record",
+      "depends_on": "NONE"
+     }
+    ],
+    "foundation_unknowns": [
+     {
+      "id": "ADR-1",
+      "text": "Which reason codes are safe to show customers",
+      "criteria": [
+       "MATERIAL_SECURITY_COMPLIANCE_OR_DATA_RISK",
+       "AFFECTS_SEVERAL_DOWNSTREAM_STORIES"
+      ],
+      "resolved": false
+     },
+     {
+      "id": "ASM-4",
+      "text": "Invoices load within 2 seconds with reasons added",
+      "criteria": [],
+      "resolved": false,
+      "reversible_slice": "SLICE-2 behind a feature flag"
+     }
+    ],
+    "assumptions": [
+     {
+      "id": "ASM-4",
+      "text": "Invoices load within 2 seconds with reasons added",
+      "state": "ASSUMED",
+      "owner": "Tech lead"
+     }
+    ],
+    "decision_needed": {
+     "question": "Approve R1 scope (SLICE-1 to SLICE-3)?",
+     "owner": "Chandan (Product Owner)",
+     "options": [
+      "Approve",
+      "Move SLICE-3 to R2"
+     ]
+    },
+    "handoffs": [
+     {
+      "to": "product-owner",
+      "purpose": "Scope decision on R1"
+     },
+     {
+      "to": "roadmap-epic-strategist",
+      "purpose": "Place R1 and R2 on horizons"
+     },
+     {
+      "to": "context-keeper",
+      "purpose": "Record ADR-1 and ASM-4"
+     }
+    ]
+   },
+   "expect_codes": [
+    "FOUNDATION_BLOCKER_UNPLACED"
+   ]
+  },
+  {
+   "id": "EM11",
+   "items": "BS-4",
+   "description": "The foundations slice comes after the slices it blocks",
+   "tool": "epic_map_check",
+   "map": {
+    "epic_id": "EPIC-3",
+    "context": {
+     "context_id": "CTX-14",
+     "version": 7
+    },
+    "outcome": "MAP",
+    "epic_outcome": {
+     "measure": {
+      "value": "Billing tickets per 1,000 invoices down 30%",
+      "state": "ASSUMED"
+     },
+     "leading_indicator": {
+      "value": "Share of disputes resolved without a ticket",
+      "state": "ASSUMED"
+     }
+    },
+    "backbone": [
+     {
+      "id": "STEP-1",
+      "activity": "Understand the bill",
+      "step": "See why the amount changed"
+     },
+     {
+      "id": "STEP-2",
+      "activity": "Understand the bill",
+      "step": "See each charge's reason"
+     },
+     {
+      "id": "STEP-3",
+      "activity": "Resolve a dispute",
+      "step": "Raise a dispute from the invoice"
+     }
+    ],
+    "releases": [
+     {
+      "id": "R1",
+      "goal": "Customers see why the bill changed",
+      "signal": {
+       "value": "Fewer 'why did my bill change' tickets",
+       "state": "ASSUMED"
+      }
+     },
+     {
+      "id": "R2",
+      "goal": "Customers resolve disputes themselves",
+      "signal": {
+       "value": "Self-served disputes",
+       "state": "UNKNOWN"
+      }
+     }
+    ],
+    "slices": [
+     {
+      "id": "SLICE-1",
+      "title": "Decide which reason codes customers may see",
+      "kind": "FOUNDATION",
+      "steps": [],
+      "release": "R2",
+      "moscow": "MUST",
+      "value": "Unblocks every reason slice",
+      "depends_on": "NONE",
+      "addresses": [
+       "ADR-1"
+      ],
+      "vehicle": "DECISION"
+     },
+     {
+      "id": "SLICE-2",
+      "title": "Show the change since last bill",
+      "kind": "STORY",
+      "steps": [
+       "STEP-1"
+      ],
+      "release": "R1",
+      "moscow": "MUST",
+      "value": "Answers the top ticket reason",
+      "depends_on": [
+       "SLICE-1"
+      ]
+     },
+     {
+      "id": "SLICE-3",
+      "title": "Show a reason per charge",
+      "kind": "STORY",
+      "steps": [
+       "STEP-2"
+      ],
+      "release": "R1",
+      "moscow": "SHOULD",
+      "value": "Explains individual charges",
+      "depends_on": [
+       "SLICE-1"
+      ]
+     },
+     {
+      "id": "SLICE-4",
+      "title": "Raise a dispute from a charge",
+      "kind": "STORY",
+      "steps": [
+       "STEP-3"
+      ],
+      "release": "R2",
+      "moscow": "MUST",
+      "value": "Removes the phone step",
+      "depends_on": [
+       "SLICE-3"
+      ],
+      "limitation": "Email confirmation only"
+     },
+     {
+      "id": "SLICE-5",
+      "title": "PDF export of the explanation",
+      "kind": "STORY",
+      "steps": [
+       "STEP-1"
+      ],
+      "release": "R2",
+      "moscow": "WONT",
+      "wont_reason": "No ticket evidence that customers need it",
+      "value": "Printable record",
+      "depends_on": "NONE"
+     }
+    ],
+    "foundation_unknowns": [
+     {
+      "id": "ADR-1",
+      "text": "Which reason codes are safe to show customers",
+      "criteria": [
+       "MATERIAL_SECURITY_COMPLIANCE_OR_DATA_RISK",
+       "AFFECTS_SEVERAL_DOWNSTREAM_STORIES"
+      ],
+      "resolved": false
+     },
+     {
+      "id": "ASM-4",
+      "text": "Invoices load within 2 seconds with reasons added",
+      "criteria": [],
+      "resolved": false,
+      "reversible_slice": "SLICE-2 behind a feature flag"
+     }
+    ],
+    "assumptions": [
+     {
+      "id": "ASM-4",
+      "text": "Invoices load within 2 seconds with reasons added",
+      "state": "ASSUMED",
+      "owner": "Tech lead"
+     }
+    ],
+    "decision_needed": {
+     "question": "Approve R1 scope (SLICE-1 to SLICE-3)?",
+     "owner": "Chandan (Product Owner)",
+     "options": [
+      "Approve",
+      "Move SLICE-3 to R2"
+     ]
+    },
+    "handoffs": [
+     {
+      "to": "product-owner",
+      "purpose": "Scope decision on R1"
+     },
+     {
+      "to": "roadmap-epic-strategist",
+      "purpose": "Place R1 and R2 on horizons"
+     },
+     {
+      "to": "context-keeper",
+      "purpose": "Record ADR-1 and ASM-4"
+     }
+    ]
+   },
+   "expect_codes": [
+    "FOUNDATION_BLOCKER_UNPLACED",
+    "RELEASE_ORDER_CONFLICT",
+    "RELEASE_ORDER_CONFLICT"
+   ]
+  },
+  {
+   "id": "EM12",
+   "items": "BS-4",
+   "description": "An ungated unknown without a reversible slice",
+   "tool": "epic_map_check",
+   "map": {
+    "epic_id": "EPIC-3",
+    "context": {
+     "context_id": "CTX-14",
+     "version": 7
+    },
+    "outcome": "MAP",
+    "epic_outcome": {
+     "measure": {
+      "value": "Billing tickets per 1,000 invoices down 30%",
+      "state": "ASSUMED"
+     },
+     "leading_indicator": {
+      "value": "Share of disputes resolved without a ticket",
+      "state": "ASSUMED"
+     }
+    },
+    "backbone": [
+     {
+      "id": "STEP-1",
+      "activity": "Understand the bill",
+      "step": "See why the amount changed"
+     },
+     {
+      "id": "STEP-2",
+      "activity": "Understand the bill",
+      "step": "See each charge's reason"
+     },
+     {
+      "id": "STEP-3",
+      "activity": "Resolve a dispute",
+      "step": "Raise a dispute from the invoice"
+     }
+    ],
+    "releases": [
+     {
+      "id": "R1",
+      "goal": "Customers see why the bill changed",
+      "signal": {
+       "value": "Fewer 'why did my bill change' tickets",
+       "state": "ASSUMED"
+      }
+     },
+     {
+      "id": "R2",
+      "goal": "Customers resolve disputes themselves",
+      "signal": {
+       "value": "Self-served disputes",
+       "state": "UNKNOWN"
+      }
+     }
+    ],
+    "slices": [
+     {
+      "id": "SLICE-1",
+      "title": "Decide which reason codes customers may see",
+      "kind": "FOUNDATION",
+      "steps": [],
+      "release": "R1",
+      "moscow": "MUST",
+      "value": "Unblocks every reason slice",
+      "depends_on": "NONE",
+      "addresses": [
+       "ADR-1"
+      ],
+      "vehicle": "DECISION"
+     },
+     {
+      "id": "SLICE-2",
+      "title": "Show the change since last bill",
+      "kind": "STORY",
+      "steps": [
+       "STEP-1"
+      ],
+      "release": "R1",
+      "moscow": "MUST",
+      "value": "Answers the top ticket reason",
+      "depends_on": [
+       "SLICE-1"
+      ]
+     },
+     {
+      "id": "SLICE-3",
+      "title": "Show a reason per charge",
+      "kind": "STORY",
+      "steps": [
+       "STEP-2"
+      ],
+      "release": "R1",
+      "moscow": "SHOULD",
+      "value": "Explains individual charges",
+      "depends_on": [
+       "SLICE-1"
+      ]
+     },
+     {
+      "id": "SLICE-4",
+      "title": "Raise a dispute from a charge",
+      "kind": "STORY",
+      "steps": [
+       "STEP-3"
+      ],
+      "release": "R2",
+      "moscow": "MUST",
+      "value": "Removes the phone step",
+      "depends_on": [
+       "SLICE-3"
+      ],
+      "limitation": "Email confirmation only"
+     },
+     {
+      "id": "SLICE-5",
+      "title": "PDF export of the explanation",
+      "kind": "STORY",
+      "steps": [
+       "STEP-1"
+      ],
+      "release": "R2",
+      "moscow": "WONT",
+      "wont_reason": "No ticket evidence that customers need it",
+      "value": "Printable record",
+      "depends_on": "NONE"
+     }
+    ],
+    "foundation_unknowns": [
+     {
+      "id": "ADR-1",
+      "text": "Which reason codes are safe to show customers",
+      "criteria": [
+       "MATERIAL_SECURITY_COMPLIANCE_OR_DATA_RISK",
+       "AFFECTS_SEVERAL_DOWNSTREAM_STORIES"
+      ],
+      "resolved": false
+     },
+     {
+      "id": "ASM-4",
+      "text": "Invoices load within 2 seconds with reasons added",
+      "criteria": [],
+      "resolved": false
+     }
+    ],
+    "assumptions": [
+     {
+      "id": "ASM-4",
+      "text": "Invoices load within 2 seconds with reasons added",
+      "state": "ASSUMED",
+      "owner": "Tech lead"
+     }
+    ],
+    "decision_needed": {
+     "question": "Approve R1 scope (SLICE-1 to SLICE-3)?",
+     "owner": "Chandan (Product Owner)",
+     "options": [
+      "Approve",
+      "Move SLICE-3 to R2"
+     ]
+    },
+    "handoffs": [
+     {
+      "to": "product-owner",
+      "purpose": "Scope decision on R1"
+     },
+     {
+      "to": "roadmap-epic-strategist",
+      "purpose": "Place R1 and R2 on horizons"
+     },
+     {
+      "to": "context-keeper",
+      "purpose": "Record ADR-1 and ASM-4"
+     }
+    ]
+   },
+   "expect_codes": [
+    "FOUNDATION_ASSUMPTION_UNRECORDED"
+   ]
+  },
+  {
+   "id": "EM13",
+   "items": "BS-4",
+   "description": "A foundations slice with no vehicle",
+   "tool": "epic_map_check",
+   "map": {
+    "epic_id": "EPIC-3",
+    "context": {
+     "context_id": "CTX-14",
+     "version": 7
+    },
+    "outcome": "MAP",
+    "epic_outcome": {
+     "measure": {
+      "value": "Billing tickets per 1,000 invoices down 30%",
+      "state": "ASSUMED"
+     },
+     "leading_indicator": {
+      "value": "Share of disputes resolved without a ticket",
+      "state": "ASSUMED"
+     }
+    },
+    "backbone": [
+     {
+      "id": "STEP-1",
+      "activity": "Understand the bill",
+      "step": "See why the amount changed"
+     },
+     {
+      "id": "STEP-2",
+      "activity": "Understand the bill",
+      "step": "See each charge's reason"
+     },
+     {
+      "id": "STEP-3",
+      "activity": "Resolve a dispute",
+      "step": "Raise a dispute from the invoice"
+     }
+    ],
+    "releases": [
+     {
+      "id": "R1",
+      "goal": "Customers see why the bill changed",
+      "signal": {
+       "value": "Fewer 'why did my bill change' tickets",
+       "state": "ASSUMED"
+      }
+     },
+     {
+      "id": "R2",
+      "goal": "Customers resolve disputes themselves",
+      "signal": {
+       "value": "Self-served disputes",
+       "state": "UNKNOWN"
+      }
+     }
+    ],
+    "slices": [
+     {
+      "id": "SLICE-1",
+      "title": "Decide which reason codes customers may see",
+      "kind": "FOUNDATION",
+      "steps": [],
+      "release": "R1",
+      "moscow": "MUST",
+      "value": "Unblocks every reason slice",
+      "depends_on": "NONE",
+      "addresses": [
+       "ADR-1"
+      ]
+     },
+     {
+      "id": "SLICE-2",
+      "title": "Show the change since last bill",
+      "kind": "STORY",
+      "steps": [
+       "STEP-1"
+      ],
+      "release": "R1",
+      "moscow": "MUST",
+      "value": "Answers the top ticket reason",
+      "depends_on": [
+       "SLICE-1"
+      ]
+     },
+     {
+      "id": "SLICE-3",
+      "title": "Show a reason per charge",
+      "kind": "STORY",
+      "steps": [
+       "STEP-2"
+      ],
+      "release": "R1",
+      "moscow": "SHOULD",
+      "value": "Explains individual charges",
+      "depends_on": [
+       "SLICE-1"
+      ]
+     },
+     {
+      "id": "SLICE-4",
+      "title": "Raise a dispute from a charge",
+      "kind": "STORY",
+      "steps": [
+       "STEP-3"
+      ],
+      "release": "R2",
+      "moscow": "MUST",
+      "value": "Removes the phone step",
+      "depends_on": [
+       "SLICE-3"
+      ],
+      "limitation": "Email confirmation only"
+     },
+     {
+      "id": "SLICE-5",
+      "title": "PDF export of the explanation",
+      "kind": "STORY",
+      "steps": [
+       "STEP-1"
+      ],
+      "release": "R2",
+      "moscow": "WONT",
+      "wont_reason": "No ticket evidence that customers need it",
+      "value": "Printable record",
+      "depends_on": "NONE"
+     }
+    ],
+    "foundation_unknowns": [
+     {
+      "id": "ADR-1",
+      "text": "Which reason codes are safe to show customers",
+      "criteria": [
+       "MATERIAL_SECURITY_COMPLIANCE_OR_DATA_RISK",
+       "AFFECTS_SEVERAL_DOWNSTREAM_STORIES"
+      ],
+      "resolved": false
+     },
+     {
+      "id": "ASM-4",
+      "text": "Invoices load within 2 seconds with reasons added",
+      "criteria": [],
+      "resolved": false,
+      "reversible_slice": "SLICE-2 behind a feature flag"
+     }
+    ],
+    "assumptions": [
+     {
+      "id": "ASM-4",
+      "text": "Invoices load within 2 seconds with reasons added",
+      "state": "ASSUMED",
+      "owner": "Tech lead"
+     }
+    ],
+    "decision_needed": {
+     "question": "Approve R1 scope (SLICE-1 to SLICE-3)?",
+     "owner": "Chandan (Product Owner)",
+     "options": [
+      "Approve",
+      "Move SLICE-3 to R2"
+     ]
+    },
+    "handoffs": [
+     {
+      "to": "product-owner",
+      "purpose": "Scope decision on R1"
+     },
+     {
+      "to": "roadmap-epic-strategist",
+      "purpose": "Place R1 and R2 on horizons"
+     },
+     {
+      "to": "context-keeper",
+      "purpose": "Record ADR-1 and ASM-4"
+     }
+    ]
+   },
+   "expect_codes": [
+    "FOUNDATION_VEHICLE_MISSING"
+   ]
+  },
+  {
+   "id": "EM14",
+   "items": "BS-1",
+   "description": "NEEDS_CONTEXT with what is missing passes",
+   "tool": "epic_map_check",
+   "map": {
+    "epic_id": "EPIC-3",
+    "context": {
+     "context_id": "CTX-14",
+     "version": 7
+    },
+    "outcome": "NEEDS_CONTEXT",
+    "missing_context": [
+     {
+      "what": "Epic outcome measure",
+      "why_needed": "Release lines need a signal to move",
+      "who_can_supply": "Roadmap and Epic Strategist via /roadmap epic"
+     }
+    ],
+    "decision_needed": {
+     "question": "Shape EPIC-3 first?",
+     "owner": "Chandan (Product Owner)"
+    },
+    "handoffs": [
+     {
+      "to": "roadmap-epic-strategist",
+      "purpose": "Shape EPIC-3"
+     }
+    ]
+   },
+   "expect_codes": []
+  },
+  {
+   "id": "EM15",
+   "items": "BS-1",
+   "description": "NEEDS_CONTEXT must not carry a map",
+   "tool": "epic_map_check",
+   "map": {
+    "epic_id": "EPIC-3",
+    "context": {
+     "context_id": "CTX-14",
+     "version": 7
+    },
+    "outcome": "NEEDS_CONTEXT",
+    "missing_context": [
+     {
+      "what": "Epic outcome measure",
+      "why_needed": "Release lines need a signal to move",
+      "who_can_supply": "Roadmap and Epic Strategist via /roadmap epic"
+     }
+    ],
+    "decision_needed": {
+     "question": "Shape EPIC-3 first?",
+     "owner": "Chandan (Product Owner)"
+    },
+    "handoffs": [
+     {
+      "to": "roadmap-epic-strategist",
+      "purpose": "Shape EPIC-3"
+     }
+    ],
+    "slices": [
+     {
+      "id": "SLICE-1",
+      "title": "Decide which reason codes customers may see",
+      "kind": "FOUNDATION",
+      "steps": [],
+      "release": "R1",
+      "moscow": "MUST",
+      "value": "Unblocks every reason slice",
+      "depends_on": "NONE",
+      "addresses": [
+       "ADR-1"
+      ],
+      "vehicle": "DECISION"
+     },
+     {
+      "id": "SLICE-2",
+      "title": "Show the change since last bill",
+      "kind": "STORY",
+      "steps": [
+       "STEP-1"
+      ],
+      "release": "R1",
+      "moscow": "MUST",
+      "value": "Answers the top ticket reason",
+      "depends_on": [
+       "SLICE-1"
+      ]
+     },
+     {
+      "id": "SLICE-3",
+      "title": "Show a reason per charge",
+      "kind": "STORY",
+      "steps": [
+       "STEP-2"
+      ],
+      "release": "R1",
+      "moscow": "SHOULD",
+      "value": "Explains individual charges",
+      "depends_on": [
+       "SLICE-1"
+      ]
+     },
+     {
+      "id": "SLICE-4",
+      "title": "Raise a dispute from a charge",
+      "kind": "STORY",
+      "steps": [
+       "STEP-3"
+      ],
+      "release": "R2",
+      "moscow": "MUST",
+      "value": "Removes the phone step",
+      "depends_on": [
+       "SLICE-3"
+      ],
+      "limitation": "Email confirmation only"
+     },
+     {
+      "id": "SLICE-5",
+      "title": "PDF export of the explanation",
+      "kind": "STORY",
+      "steps": [
+       "STEP-1"
+      ],
+      "release": "R2",
+      "moscow": "WONT",
+      "wont_reason": "No ticket evidence that customers need it",
+      "value": "Printable record",
+      "depends_on": "NONE"
+     }
+    ]
+   },
+   "expect_codes": [
+    "WORK_PRODUCT_WITHOUT_CONTEXT"
+   ]
+  },
+  {
+   "id": "EM16",
+   "items": "BS-1",
+   "description": "A map made from an older brief version",
+   "tool": "epic_map_check",
+   "map": {
+    "epic_id": "EPIC-3",
+    "context": {
+     "context_id": "CTX-14",
+     "version": 7
+    },
+    "outcome": "MAP",
+    "epic_outcome": {
+     "measure": {
+      "value": "Billing tickets per 1,000 invoices down 30%",
+      "state": "ASSUMED"
+     },
+     "leading_indicator": {
+      "value": "Share of disputes resolved without a ticket",
+      "state": "ASSUMED"
+     }
+    },
+    "backbone": [
+     {
+      "id": "STEP-1",
+      "activity": "Understand the bill",
+      "step": "See why the amount changed"
+     },
+     {
+      "id": "STEP-2",
+      "activity": "Understand the bill",
+      "step": "See each charge's reason"
+     },
+     {
+      "id": "STEP-3",
+      "activity": "Resolve a dispute",
+      "step": "Raise a dispute from the invoice"
+     }
+    ],
+    "releases": [
+     {
+      "id": "R1",
+      "goal": "Customers see why the bill changed",
+      "signal": {
+       "value": "Fewer 'why did my bill change' tickets",
+       "state": "ASSUMED"
+      }
+     },
+     {
+      "id": "R2",
+      "goal": "Customers resolve disputes themselves",
+      "signal": {
+       "value": "Self-served disputes",
+       "state": "UNKNOWN"
+      }
+     }
+    ],
+    "slices": [
+     {
+      "id": "SLICE-1",
+      "title": "Decide which reason codes customers may see",
+      "kind": "FOUNDATION",
+      "steps": [],
+      "release": "R1",
+      "moscow": "MUST",
+      "value": "Unblocks every reason slice",
+      "depends_on": "NONE",
+      "addresses": [
+       "ADR-1"
+      ],
+      "vehicle": "DECISION"
+     },
+     {
+      "id": "SLICE-2",
+      "title": "Show the change since last bill",
+      "kind": "STORY",
+      "steps": [
+       "STEP-1"
+      ],
+      "release": "R1",
+      "moscow": "MUST",
+      "value": "Answers the top ticket reason",
+      "depends_on": [
+       "SLICE-1"
+      ]
+     },
+     {
+      "id": "SLICE-3",
+      "title": "Show a reason per charge",
+      "kind": "STORY",
+      "steps": [
+       "STEP-2"
+      ],
+      "release": "R1",
+      "moscow": "SHOULD",
+      "value": "Explains individual charges",
+      "depends_on": [
+       "SLICE-1"
+      ]
+     },
+     {
+      "id": "SLICE-4",
+      "title": "Raise a dispute from a charge",
+      "kind": "STORY",
+      "steps": [
+       "STEP-3"
+      ],
+      "release": "R2",
+      "moscow": "MUST",
+      "value": "Removes the phone step",
+      "depends_on": [
+       "SLICE-3"
+      ],
+      "limitation": "Email confirmation only"
+     },
+     {
+      "id": "SLICE-5",
+      "title": "PDF export of the explanation",
+      "kind": "STORY",
+      "steps": [
+       "STEP-1"
+      ],
+      "release": "R2",
+      "moscow": "WONT",
+      "wont_reason": "No ticket evidence that customers need it",
+      "value": "Printable record",
+      "depends_on": "NONE"
+     }
+    ],
+    "foundation_unknowns": [
+     {
+      "id": "ADR-1",
+      "text": "Which reason codes are safe to show customers",
+      "criteria": [
+       "MATERIAL_SECURITY_COMPLIANCE_OR_DATA_RISK",
+       "AFFECTS_SEVERAL_DOWNSTREAM_STORIES"
+      ],
+      "resolved": false
+     },
+     {
+      "id": "ASM-4",
+      "text": "Invoices load within 2 seconds with reasons added",
+      "criteria": [],
+      "resolved": false,
+      "reversible_slice": "SLICE-2 behind a feature flag"
+     }
+    ],
+    "assumptions": [
+     {
+      "id": "ASM-4",
+      "text": "Invoices load within 2 seconds with reasons added",
+      "state": "ASSUMED",
+      "owner": "Tech lead"
+     }
+    ],
+    "decision_needed": {
+     "question": "Approve R1 scope (SLICE-1 to SLICE-3)?",
+     "owner": "Chandan (Product Owner)",
+     "options": [
+      "Approve",
+      "Move SLICE-3 to R2"
+     ]
+    },
+    "handoffs": [
+     {
+      "to": "product-owner",
+      "purpose": "Scope decision on R1"
+     },
+     {
+      "to": "roadmap-epic-strategist",
+      "purpose": "Place R1 and R2 on horizons"
+     },
+     {
+      "to": "context-keeper",
+      "purpose": "Record ADR-1 and ASM-4"
+     }
+    ]
+   },
+   "expect_codes": [
+    "VERSION_MISMATCH"
+   ],
+   "brief": {
+    "context_id": "CTX-14",
+    "version": 8
+   }
+  },
+  {
+   "id": "EM17",
+   "items": "BS-2",
+   "description": "An agent cannot own the scope decision",
+   "tool": "epic_map_check",
+   "map": {
+    "epic_id": "EPIC-3",
+    "context": {
+     "context_id": "CTX-14",
+     "version": 7
+    },
+    "outcome": "MAP",
+    "epic_outcome": {
+     "measure": {
+      "value": "Billing tickets per 1,000 invoices down 30%",
+      "state": "ASSUMED"
+     },
+     "leading_indicator": {
+      "value": "Share of disputes resolved without a ticket",
+      "state": "ASSUMED"
+     }
+    },
+    "backbone": [
+     {
+      "id": "STEP-1",
+      "activity": "Understand the bill",
+      "step": "See why the amount changed"
+     },
+     {
+      "id": "STEP-2",
+      "activity": "Understand the bill",
+      "step": "See each charge's reason"
+     },
+     {
+      "id": "STEP-3",
+      "activity": "Resolve a dispute",
+      "step": "Raise a dispute from the invoice"
+     }
+    ],
+    "releases": [
+     {
+      "id": "R1",
+      "goal": "Customers see why the bill changed",
+      "signal": {
+       "value": "Fewer 'why did my bill change' tickets",
+       "state": "ASSUMED"
+      }
+     },
+     {
+      "id": "R2",
+      "goal": "Customers resolve disputes themselves",
+      "signal": {
+       "value": "Self-served disputes",
+       "state": "UNKNOWN"
+      }
+     }
+    ],
+    "slices": [
+     {
+      "id": "SLICE-1",
+      "title": "Decide which reason codes customers may see",
+      "kind": "FOUNDATION",
+      "steps": [],
+      "release": "R1",
+      "moscow": "MUST",
+      "value": "Unblocks every reason slice",
+      "depends_on": "NONE",
+      "addresses": [
+       "ADR-1"
+      ],
+      "vehicle": "DECISION"
+     },
+     {
+      "id": "SLICE-2",
+      "title": "Show the change since last bill",
+      "kind": "STORY",
+      "steps": [
+       "STEP-1"
+      ],
+      "release": "R1",
+      "moscow": "MUST",
+      "value": "Answers the top ticket reason",
+      "depends_on": [
+       "SLICE-1"
+      ]
+     },
+     {
+      "id": "SLICE-3",
+      "title": "Show a reason per charge",
+      "kind": "STORY",
+      "steps": [
+       "STEP-2"
+      ],
+      "release": "R1",
+      "moscow": "SHOULD",
+      "value": "Explains individual charges",
+      "depends_on": [
+       "SLICE-1"
+      ]
+     },
+     {
+      "id": "SLICE-4",
+      "title": "Raise a dispute from a charge",
+      "kind": "STORY",
+      "steps": [
+       "STEP-3"
+      ],
+      "release": "R2",
+      "moscow": "MUST",
+      "value": "Removes the phone step",
+      "depends_on": [
+       "SLICE-3"
+      ],
+      "limitation": "Email confirmation only"
+     },
+     {
+      "id": "SLICE-5",
+      "title": "PDF export of the explanation",
+      "kind": "STORY",
+      "steps": [
+       "STEP-1"
+      ],
+      "release": "R2",
+      "moscow": "WONT",
+      "wont_reason": "No ticket evidence that customers need it",
+      "value": "Printable record",
+      "depends_on": "NONE"
+     }
+    ],
+    "foundation_unknowns": [
+     {
+      "id": "ADR-1",
+      "text": "Which reason codes are safe to show customers",
+      "criteria": [
+       "MATERIAL_SECURITY_COMPLIANCE_OR_DATA_RISK",
+       "AFFECTS_SEVERAL_DOWNSTREAM_STORIES"
+      ],
+      "resolved": false
+     },
+     {
+      "id": "ASM-4",
+      "text": "Invoices load within 2 seconds with reasons added",
+      "criteria": [],
+      "resolved": false,
+      "reversible_slice": "SLICE-2 behind a feature flag"
+     }
+    ],
+    "assumptions": [
+     {
+      "id": "ASM-4",
+      "text": "Invoices load within 2 seconds with reasons added",
+      "state": "ASSUMED",
+      "owner": "Tech lead"
+     }
+    ],
+    "decision_needed": {
+     "question": "Approve R1 scope (SLICE-1 to SLICE-3)?",
+     "owner": "story-boundary-slicer",
+     "options": [
+      "Approve",
+      "Move SLICE-3 to R2"
+     ]
+    },
+    "handoffs": [
+     {
+      "to": "product-owner",
+      "purpose": "Scope decision on R1"
+     },
+     {
+      "to": "roadmap-epic-strategist",
+      "purpose": "Place R1 and R2 on horizons"
+     },
+     {
+      "to": "context-keeper",
+      "purpose": "Record ADR-1 and ASM-4"
+     }
+    ]
+   },
+   "expect_codes": [
+    "APPROVAL_REQUIRED"
+   ]
   }
  ]
 }

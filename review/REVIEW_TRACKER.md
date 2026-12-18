@@ -31,10 +31,10 @@ Canonical contracts → deterministic context state → bounded orchestration �
 | --- | ---: | ---: | ---: | ---: | ---: |
 | P0 | 13 | 0 | 6 | 7 | 0 |
 | P1 | 27 | 0 | 8 | 19 | 0 |
-| P2 | 16 | 15 | 0 | 1 | 0 |
+| P2 | 16 | 12 | 1 | 3 | 0 |
 | P3 | 5 | 4 | 1 | 0 | 0 |
 | Deferred | 3 | 0 | 0 | 0 | 3 |
-| **Total** | **64** | **19** | **15** | **27** | **3** |
+| **Total** | **64** | **16** | **16** | **29** | **3** |
 
 ### Items in each phase
 
@@ -59,6 +59,7 @@ Canonical contracts → deterministic context state → bounded orchestration �
 | 2026-12-17 | AC-DR-001 §8 | 15 deterministic system rules apply to all agents, including `NEEDS_CONTEXT` for missing required context. |
 | 2026-12-18 | Step 3 | Strategist v1.0 ships four modes (place, epic, foundation, prioritise). The roadmap view folds into prioritise; backlog health stays with SO-1. Every output is JSON checked by `strategist_check.py`. The Strategist's model-run cases are E24–E32 (the v0.1 review's RS01–RS08 renamed, because RS ids are repo checks). |
 | 2026-12-18 | Step 4 | P1 control plane: the Coordinator routes only and runs the four §7 pipelines; every new request enters intake and placement before any author; handoffs carry the Context Brief envelope plus objective, epic and problem ids; follow-ups go to the Strategist and dependencies to the Context Keeper. Model-run cases E33–E35 cover the behaviour. |
+| 2026-12-18 | P2 part 1 | P2 is delivered in five reviewed parts: slicer epic decomposition; Technical Author foundations; Product Author evidence; Verifier set review; backlog health. Slices are scoped with MoSCoW per release and never scored; a foundations slice exists only where the risk-based gate applies. |
 | 2026-12-17 | Thread | Focus is roadmap, epic and backlog management. Daily coordination, sprint planning and board handling are parked. |
 | 2026-12-17 | P0 | Model-free checks (schemas, Ready rules, Context Keeper, file structure) count as the Eval for contract items. Items that change agent behaviour stay In progress until their model-run case (E19 to E22) passes. |
 | 2026-12-18 | Step 2 | Scrum Operations is retired and replaced by Backlog Operations, which only executes approved changes through the five-step protocol. Its parked modes are kept, unloaded, in `agents/_parked/`. |
@@ -137,10 +138,10 @@ Columns: **Phase** and **Disposition** from AC-DR-001; **Contract**, **Eval** an
 
 | ID | Gap | Settled fix | Phase | Disposition | Status | Contract | Eval | Evidence | Commit |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| BS-1 | No epic decomposition | `/scope epic`: story mapping and release lines | P2 | Accepted | Open | | | |  |
-| BS-2 | Slices not prioritised | MoSCoW for release scope; no per-slice WSJF; "Won't (this increment)" with reason | P2 | Accepted with modification | Open | | | |  |
+| BS-1 | No epic decomposition | `/scope epic`: story mapping and release lines | P2 | Accepted | In progress (model eval E36 not yet run) | Slicer `/scope epic`: backbone, vertical slices, release lines with signals; `epic_map.schema.json`, `epic_map_check.py` | EM01, EM05–EM08, EM14–EM16, RS11 pass; E36 written | Model-run eval pending | 00a2bbf |
+| BS-2 | Slices not prioritised | MoSCoW for release scope; no per-slice WSJF; "Won't (this increment)" with reason | P2 | Accepted with modification | Resolved | MoSCoW per release only; no slice score; WONT (this increment) needs a reason; MUST never waits on a lower or later slice | EM02–EM06, EM17 pass; E36 written | 102/102 contract evals pass (Python 3.9, stdlib) | 00a2bbf |
 | BS-3 | Follow-ups have nowhere to go | Send to the Strategist as recommendations; Context Keeper records the observed delta | P1 | Accepted | In progress (model eval E35 not yet run) | Follow-ups to the Strategist; dependencies to the Context Keeper as observed deltas; creation only via Backlog Operations | RS10 pass; E35 written | Model-run eval pending | 1cbe587 |
-| BS-4 | No foundations slice | Foundations slice only when the risk-based gate triggers | P2 | Accepted with modification | Open | | | |  |
+| BS-4 | No foundations slice | Foundations slice only when the risk-based gate triggers | P2 | Accepted with modification | Resolved | Foundations slice only for an unresolved unknown meeting a gate criterion, placed before what it blocks; ungated unknowns proceed on a reversible slice | EM09–EM13 pass; E37 written | 102/102 contract evals pass (Python 3.9, stdlib) | 00a2bbf |
 | BS-5 | Dependencies one-way | Shared `depends_on` / `unblocks` enums (TS-2) | P0 | Accepted with modification | Resolved | Shared `depends_on`/`unblocks` on every item; set check for unresolved dependencies | CT05–CT07, CT10 pass | 37/37 contract evals pass | c7b01bd |
 | BS-6 | One-sprint rule has no sprint length | Deferred until sprint planning is active | Deferred | Deferred | Deferred | | | |  |
 
@@ -203,6 +204,7 @@ Newest first in each file. One row per commit that touches the file.
 ### project/PROJECT_INSTRUCTIONS.md
 | Date | Version | Change | Items | Commit |
 | --- | --- | --- | --- | --- |
+| 2026-12-18 | 1.5 | `/scope epic` command | BS-1 | 00a2bbf |
 | 2026-12-18 | 1.4 | Prioritisation by level section (method, evidence rule, horizons) | PI-2, WP-4 | 1cbe587 |
 | 2026-12-18 | 1.3 | `/roadmap place`, `epic`, `foundation`, `prioritise` commands | NEW-4 | 95369e1 |
 | 2026-12-18 | 1.2 | `/backlog propose`, `/backlog apply`, `/backlog report` replace `/scrum update` | SO-4 | 4fe1822 |
@@ -249,6 +251,7 @@ Newest first in each file. One row per commit that touches the file.
 ### agents/story-boundary-slicer/STORY_BOUNDARY_SLICING_AGENT.md
 | Date | Version | Change | Items | Commit |
 | --- | --- | --- | --- | --- |
+| 2026-12-18 | 1.2 | `/scope epic` mode: backbone, slices, release lines, MoSCoW per release, gated foundations slice; no slice scores | BS-1, BS-2, BS-4 | 00a2bbf |
 | 2026-12-18 | 1.1 | Brief envelope input; follow-ups to the Strategist; dependencies to the Context Keeper; creation only via Backlog Operations | BS-3 | 1cbe587 |
 | 2026-12-17 | 1.0 | Baseline | | a4f4acc |
 
@@ -268,6 +271,7 @@ Newest first in each file. One row per commit that touches the file.
 ### contracts/ (new)
 | Date | Version | Change | Items | Commit |
 | --- | --- | --- | --- | --- |
+| 2026-12-18 | 1.3 | `epic_map.schema.json`, `tools/epic_map_check.py`; enums slice_kind and epic_map_outcome; README rows | BS-1, BS-2, BS-4 | 00a2bbf |
 | 2026-12-18 | 1.2 | Strategist output schema, rendering template and `strategist_check.py`; new enums; README lists every contract file | R1–R12, NEW-1 | 95369e1 |
 | 2026-12-18 | 1.1 | Backlog Change schema and `backlog_change.py`; Context Keeper `RECORD_CHANGE`; new failure states STALE_STATE and CHANGE_BREAKS_CONTRACT | SO-4 | 4fe1822 |
 | 2026-12-17 | 1.0 | Canonical schemas, enums, story template, Context Keeper spec and tools | NEW-2, PI-1, PI-5, TS-2, BS-5, WP-5 | c7b01bd |
@@ -280,6 +284,7 @@ Newest first in each file. One row per commit that touches the file.
 ### evaluations/contracts/ (new)
 | Date | Version | Change | Items | Commit |
 | --- | --- | --- | --- | --- |
+| 2026-12-18 | 1.4 | EM01–EM17 epic map checks and RS11; runner supports epic_map_check; 102 cases | BS-1, BS-2, BS-4 | 00a2bbf |
 | 2026-12-18 | 1.3 | RS08–RS10 repo checks; 84/84 pass | PI-2, WP-2, WP-3, WP-4, AC-1, AC-4, AC-6, PS-1, PS-2, TS-6, BS-3 | 1cbe587 |
 | 2026-12-18 | 1.2 | ST01–ST29, RS06, RS07 added; RS05 covers the Strategist; 81 cases | R1–R12, NEW-1, NEW-4, SO-3 | 95369e1 |
 | 2026-12-18 | 1.1 | BO01–BO12 and RS05 added; 50 cases | SO-2, SO-4 | 4fe1822 |
@@ -307,6 +312,7 @@ Newest first in each file. One row per commit that touches the file.
 ### evaluations/EVALUATION_SET.md
 | Date | Version | Change | Items | Commit |
 | --- | --- | --- | --- | --- |
+| 2026-12-18 | 1.5 | E36–E37 epic decomposition cases | BS-1, BS-2, BS-4 | 00a2bbf |
 | 2026-12-18 | 1.4 | E33–E35 control-plane cases | AC-2, AC-3, AC-6, BS-3 | 1cbe587 |
 | 2026-12-18 | 1.3 | E24–E32 Strategist cases; ST checks described | R7, NEW-1 | 95369e1 |
 | 2026-12-18 | 1.2 | E23 stale state; BO cases described | SO-4 | 4fe1822 |
@@ -316,6 +322,7 @@ Newest first in each file. One row per commit that touches the file.
 ### evaluations/cases.jsonl
 | Date | Version | Change | Items | Commit |
 | --- | --- | --- | --- | --- |
+| 2026-12-18 | 1.5 | E36–E37 model-run cases | BS-1, BS-2, BS-4 | 00a2bbf |
 | 2026-12-18 | 1.4 | E33–E35 model-run cases | AC-2, AC-3, AC-4, AC-6, BS-3 | 1cbe587 |
 | 2026-12-18 | 1.3 | E24–E32 added (Strategist) | R2, R4, R5, R7, R8, R10, R11, R12 | 95369e1 |
 | 2026-12-18 | 1.2 | E21 moved to Backlog Operations; E14 parked; E23 added | SO-4, WP-6 | 4fe1822 |
@@ -330,6 +337,7 @@ Newest first in each file. One row per commit that touches the file.
 ### review/REVIEW_TRACKER.md
 | Date | Version | Change | Items | Commit |
 | --- | --- | --- | --- | --- |
+| 2026-12-18 | 2.5 | P2 part 1: BS-2, BS-4 Resolved; BS-1 In progress until E36 runs | BS-1, BS-2, BS-4 | 00a2bbf |
 | 2026-12-18 | 2.4 | Step 4 (P1 control plane): 9 items Resolved (PI-2, WP-2, WP-3, WP-4, AC-1, AC-4, PS-1, PS-2, TS-6); AC-2, AC-3, AC-6, BS-3 In progress until E33–E35 run | P1 | 1cbe587 |
 | 2026-12-18 | 2.3 | Step 3 applied: 10 items Resolved (R1, R3, R6, R8–R12, NEW-4, SO-3); NEW-1, R2, R4, R5, R7 In progress until E24–E32 run | NEW-1, NEW-4, SO-3, R1–R12 | 95369e1 |
 | 2026-12-18 | 2.2 | Step 2 applied: SO-2 and SO-4 Resolved; SO-3 and NEW-4 In progress | SO-2, SO-3, SO-4, NEW-4 | 4fe1822 |

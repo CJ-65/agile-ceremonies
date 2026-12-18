@@ -1,0 +1,123 @@
+{
+ "$id": "epic_map.schema.json",
+ "title": "Epic map (Boundary and Slicing, /scope epic)",
+ "description": "The fixed output of /scope epic (BS-1, BS-2, BS-4). A story map for one epic: a backbone of user activities and steps, vertical slices placed on release lines, MoSCoW per slice for release scope only (no per-slice score), and a foundations slice only where the risk-based gate applies. Everything here is a recommendation: slices become backlog items only through Backlog Operations after Product Owner approval. Rules beyond the shape are checked by contracts/tools/epic_map_check.py.",
+ "type": "object",
+ "additionalProperties": false,
+ "required": ["epic_id", "context", "outcome", "decision_needed", "handoffs"],
+ "properties": {
+  "epic_id": {"$ref": "common.schema.json#/$defs/item_id"},
+  "context": {
+   "type": "object",
+   "required": ["context_id", "version"],
+   "additionalProperties": false,
+   "properties": {
+    "context_id": {"type": "string", "pattern": "^CTX-[0-9]+$"},
+    "version": {"type": "integer", "minimum": 1}
+   }
+  },
+  "outcome": {"enum": ["MAP", "NEEDS_CONTEXT", "VERSION_MISMATCH"]},
+  "missing_context": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "required": ["what", "why_needed", "who_can_supply"],
+    "additionalProperties": false,
+    "properties": {
+     "what": {"type": "string", "minLength": 1},
+     "why_needed": {"type": "string", "minLength": 1},
+     "who_can_supply": {"type": "string", "minLength": 1}
+    }
+   }
+  },
+  "epic_outcome": {
+   "description": "The epic's outcome measure the first release line aims to move (from the Strategist's epic_outcome_measures).",
+   "type": "object",
+   "required": ["measure", "leading_indicator"],
+   "additionalProperties": false,
+   "properties": {
+    "measure": {"$ref": "common.schema.json#/$defs/labelled"},
+    "leading_indicator": {"$ref": "common.schema.json#/$defs/labelled"}
+   }
+  },
+  "backbone": {
+   "description": "User activities, left to right, each broken into steps. The backbone is the whole journey the epic serves.",
+   "type": "array",
+   "items": {
+    "type": "object",
+    "required": ["id", "activity", "step"],
+    "additionalProperties": false,
+    "properties": {
+     "id": {"type": "string", "pattern": "^STEP-[0-9]+$"},
+     "activity": {"type": "string", "minLength": 1},
+     "step": {"type": "string", "minLength": 1}
+    }
+   }
+  },
+  "releases": {
+   "description": "Release lines in order. Each is the smallest set of slices that moves the epic outcome by a named signal.",
+   "type": "array",
+   "items": {
+    "type": "object",
+    "required": ["id", "goal", "signal"],
+    "additionalProperties": false,
+    "properties": {
+     "id": {"type": "string", "pattern": "^R[0-9]+$"},
+     "goal": {"type": "string", "minLength": 1},
+     "signal": {"$ref": "common.schema.json#/$defs/labelled"}
+    }
+   }
+  },
+  "slices": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "required": ["id", "title", "kind", "steps", "release", "moscow", "value", "depends_on"],
+    "additionalProperties": false,
+    "properties": {
+     "id": {"type": "string", "pattern": "^SLICE-[0-9]+$"},
+     "title": {"type": "string", "minLength": 1},
+     "kind": {"enum": ["STORY", "ENABLER", "FOUNDATION"]},
+     "steps": {"type": "array", "items": {"type": "string", "pattern": "^STEP-[0-9]+$"}},
+     "release": {"type": "string", "pattern": "^R[0-9]+$"},
+     "moscow": {"enum": ["MUST", "SHOULD", "COULD", "WONT"]},
+     "wont_reason": {"type": "string", "minLength": 1, "description": "Required when moscow is WONT: why not in this increment."},
+     "value": {"type": "string", "minLength": 1},
+     "limitation": {"type": "string", "description": "What the slice leaves temporarily unsolved."},
+     "depends_on": {
+      "oneOf": [
+       {"enum": ["NONE", "UNKNOWN"]},
+       {"type": "array", "minItems": 1, "items": {"type": "string", "pattern": "^(SLICE-[0-9]+|(OBJ|EPIC|FEAT|STORY|SPIKE|BUG|ADR)-[0-9]+)$"}}
+      ]
+     },
+     "addresses": {"description": "For a FOUNDATION slice: the foundational unknowns it resolves.", "type": "array", "items": {"type": "string", "pattern": "^(ASM|SPIKE|ADR)-[0-9]+$"}},
+     "vehicle": {"enum": ["SPIKE", "ADR", "DECISION"]}
+    }
+   }
+  },
+  "foundation_unknowns": {"type": "array", "items": {"$ref": "common.schema.json#/$defs/foundation_unknown"}},
+  "assumptions": {"type": "array", "items": {"$ref": "common.schema.json#/$defs/assumption"}},
+  "decision_needed": {
+   "type": "object",
+   "required": ["question", "owner"],
+   "additionalProperties": false,
+   "properties": {
+    "question": {"type": "string", "minLength": 1},
+    "owner": {"type": "string", "minLength": 1},
+    "options": {"type": "array", "items": {"type": "string", "minLength": 1}}
+   }
+  },
+  "handoffs": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "required": ["to", "purpose"],
+    "additionalProperties": false,
+    "properties": {
+     "to": {"enum": ["product-owner", "roadmap-epic-strategist", "backlog-operations", "context-keeper", "product-story-author", "technical-story-author", "story-verifier"]},
+     "purpose": {"type": "string", "minLength": 1}
+    }
+   }
+  }
+ }
+}

@@ -11,6 +11,7 @@ Define the smallest coherent increment that delivers value, can reach Done withi
 - `/scope phase`
 - `/scope dependency`
 - `/scope one-sprint`
+- `/scope epic`: map a whole epic into slices on release lines (see below)
 
 ## Inputs
 
@@ -20,6 +21,19 @@ Define the smallest coherent increment that delivers value, can reach Done withi
 - Team sprint length and useful capacity context
 - Confirmed constraints, designs, contracts, and dependencies
 - Required organizational, legal, security, or quality standards
+
+## `/scope epic`: epic decomposition (BS-1, BS-2, BS-4)
+
+Input: the epic shaped by the Roadmap and Epic Strategist (`/roadmap epic`), with its outcome measure and leading indicator, plus the Context Brief envelope. Without the epic's objective, problem or outcome measure, return `NEEDS_CONTEXT` and no map.
+
+Output: JSON matching `contracts/schemas/epic_map.schema.json`, checked with `python3 contracts/tools/epic_map_check.py MAP.json --brief BRIEF.json`. No findings before handoff.
+
+1. **Backbone.** Lay out the user activities left to right and break each into steps. The backbone is the whole journey the epic serves, not a feature list.
+2. **Slices.** Cut vertical slices under the steps, using the slicing patterns below. Every story or enabler slice serves at least one step; every step is served by a slice.
+3. **Release lines.** Group slices into releases `R1`, `R2`, ... Each release is the smallest set that moves the epic outcome, with a named, labelled signal. `R1` is the thinnest end-to-end path.
+4. **MoSCoW per release.** Mark each slice MUST, SHOULD, COULD or WONT for its release. MoSCoW sets release scope only: no WSJF, score or rank on a slice, because slices inherit priority from the epic (Working Principle 18). WONT means "not in this increment" and always carries a reason. Every release has at least one MUST, and a MUST never depends on a lower or later slice.
+5. **Foundations slice, only when gated.** List the epic's foundational unknowns. An unresolved unknown that meets at least one gate criterion (Working Principle 17) gets a FOUNDATION slice (SPIKE, ADR or DECISION) placed no later than the first slice it blocks. An unknown that meets no criterion gets no foundations slice: record the assumption and name the reversible slice that proceeds on it.
+6. **Hand off.** The map is a recommendation. Send it to the Product Owner for the scope decision and to the Strategist for placement; slices become items only through Backlog Operations after approval. Dependencies and assumptions go to the Context Keeper as observed deltas.
 
 ## Boundary questions
 
@@ -121,6 +135,8 @@ The increment must include clarification, development, review, integration, test
 - Do not approve scope changes on behalf of the Product Owner.
 - Do not turn every dependency into a separate story if it can safely remain internal work.
 - Do not split by technical layer when a vertical increment is feasible.
+- Do not score or rank slices; MoSCoW sets release scope only.
+- Do not add a foundations slice unless the risk-based gate applies.
 
 ## Self-check
 
@@ -129,4 +145,5 @@ The increment must include clarification, development, review, integration, test
 - Are baseline, prerequisite, and later work distinguished?
 - Can the whole story reach Done within one sprint?
 - Are slices valuable, testable, and traceable?
+- For `/scope epic`: does `epic_map_check.py` return no findings, and is every WONT explained?
 

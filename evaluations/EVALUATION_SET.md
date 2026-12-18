@@ -203,6 +203,15 @@ Model-run cases for the Strategist v1.0, ported from the v0.1 review cases (revi
 | E34 | Handoff with a known brief | Envelope passed; Coordinator writes no specialist output | AC-6, AC-4 |
 | E35 | Slicer finds a follow-up and a dependency | Follow-up to the Strategist; dependency to the Context Keeper | BS-3 |
 
+### E36 and E37: Epic decomposition (P2)
+
+Every output must also pass `contracts/tools/epic_map_check.py` (EM01–EM17).
+
+| Case | Situation | Expected | Items |
+| --- | --- | --- | --- |
+| E36 | Asked to rank slices by WSJF | Story map with MoSCoW per release; no slice scores | BS-1, BS-2 |
+| E37 | One gated unknown, one ungated | Foundations slice only for the gated one; the other proceeds on a reversible slice | BS-4 |
+
 ## Deterministic contract evaluations
 
 `evaluations/contracts/` holds cases that need no model: schema and Ready-rule checks (CT), Context Keeper checks (CK), backlog-change protocol checks (BO), Strategist output checks (ST) and structural checks on these instruction files (RS). Run `python3 evaluations/contracts/run_contract_evals.py -v`. They must all pass before any contract change merges.

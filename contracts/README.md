@@ -10,6 +10,7 @@ The canonical contracts every agent and tool uses (AC-DR-001 P0). Agents must pr
 | `schemas/context_brief.schema.json`, `context_delta.schema.json` | The versioned Context Brief and the deltas that change it |
 | `schemas/backlog_change.schema.json` | An approved backlog change and its operations (Backlog Operations) |
 | `schemas/strategist_output.schema.json` | The Roadmap and Epic Strategist's output: one mode, a challenge, the decision needed, no decisions taken |
+| `schemas/epic_map.schema.json` | The slicer's `/scope epic` output: backbone, slices on release lines, MoSCoW per release, gated foundations slices |
 | `templates/story.md` | The one human-readable story layout, mapped field by field to the story schema |
 | `templates/strategist.md` | How a Strategist output is rendered for the Product Owner |
 | `CONTEXT_KEEPER.md` | Rules of the deterministic Context Keeper |
@@ -17,6 +18,7 @@ The canonical contracts every agent and tool uses (AC-DR-001 P0). Agents must pr
 | `tools/context_keeper.py` | Reference Context Keeper: apply, envelope, compare |
 | `tools/backlog_change.py` | Preview, check and apply an approved Backlog Change |
 | `tools/strategist_check.py` | Strategist output check: mode, context version, recorded decisions, WSJF gate, foundation gate, dates, consistency |
+| `tools/epic_map_check.py` | Epic map check: backbone coverage, references, no slice scores, WONT reasons, MoSCoW and release dependencies, foundation gate |
 
 ## Labelled values
 

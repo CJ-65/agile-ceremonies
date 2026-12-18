@@ -163,5 +163,15 @@
     "MUST_DEPENDS_ON_LOWER",
     "NOW_DEPENDS_ON_LATER",
     "RANKED_ABOVE_DEPENDENCY"
+  ],
+  "slice_kind": [
+    "STORY",
+    "ENABLER",
+    "FOUNDATION"
+  ],
+  "epic_map_outcome": [
+    "MAP",
+    "NEEDS_CONTEXT",
+    "VERSION_MISMATCH"
   ]
 }
