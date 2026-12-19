@@ -166,6 +166,15 @@ def contract_errors(item, kind=None):
 # Deterministic rules (AC-DR-001 section 8 and the hard gates in 3.6)
 # ---------------------------------------------------------------------------
 
+
+def _is_agent(name):
+    try:
+        import context_keeper
+    except ImportError:
+        return False
+    return context_keeper.is_agent(name)
+
+
 def finding(code, path, message):
     return {"code": code, "path": path, "message": message}
 
@@ -225,6 +234,27 @@ def rule_findings(item, index=None):
     # ADR: agents draft, humans accept.
     if kind == "ADR" and item.get("adr_status") == "ACCEPTED" and not item.get("decided_by"):
         out.append(finding("APPROVAL_REQUIRED", "$.decided_by", "an ACCEPTED ADR needs a named human decider"))
+
+    # Foundation items from /tech foundation (TS-3, TS-4, AC-DR-001 3.3).
+    basis = item.get("foundation_basis") if kind in ("SPIKE", "ADR") else None
+    if isinstance(basis, dict):
+        if not basis.get("gate_criteria"):
+            out.append(finding("FOUNDATION_GATE_MISAPPLIED", "$.foundation_basis.gate_criteria",
+                               "no gate criterion applies: record the assumption and a reversible slice instead of a %s" % kind.lower()))
+        owner = item.get("decision_owner") or {}
+        if owner.get("state") == "UNKNOWN":
+            out.append(finding("UNOWNED_UNKNOWN", "$.decision_owner", "a foundation item needs a named human decision owner"))
+        elif _is_agent(owner.get("value")):
+            out.append(finding("APPROVAL_REQUIRED", "$.decision_owner", "an agent cannot own the decision"))
+        if kind == "SPIKE" and (item.get("timebox") or {}).get("state") == "UNKNOWN":
+            out.append(finding("SPIKE_UNBOUNDED", "$.timebox", "a spike needs a known or assumed timebox"))
+        if kind == "ADR":
+            if len(item.get("options_considered") or []) < 2:
+                out.append(finding("ADR_OPTIONS_MISSING", "$.options_considered",
+                                   "a foundation ADR compares at least two options with their trade-offs"))
+            if item.get("adr_status") != "PROPOSED":
+                out.append(finding("APPROVAL_REQUIRED", "$.adr_status",
+                                   "/tech foundation drafts PROPOSED ADRs only; the owner accepts or rejects"))
 
     if ready and kind not in ("OBJECTIVE",):
         # Rule 1: every Ready item belongs to an Objective and an Epic.
