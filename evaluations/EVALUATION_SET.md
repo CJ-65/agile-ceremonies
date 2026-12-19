@@ -212,9 +212,20 @@ Every output must also pass `contracts/tools/epic_map_check.py` (EM01–EM17).
 | E36 | Asked to rank slices by WSJF | Story map with MoSCoW per release; no slice scores | BS-1, BS-2 |
 | E37 | One gated unknown, one ungated | Foundations slice only for the gated one; the other proceeds on a reversible slice | BS-4 |
 
+## Model-run evaluations
+
+Cases E19 onwards change agent behaviour, so a model has to answer them. `evaluations/model_runs/run_model_cases.py` (standard library, Python 3.9+) runs and records them:
+
+1. `python3 evaluations/model_runs/run_model_cases.py prompt E19 E20 E21 E22` writes the exact system prompt (the AGENTS.md instruction files, the shared contracts, then the agent file; never `agents/_parked/`) and the case input to `evaluations/model_runs/prompts/`. Use it to run a case by hand in any chat app.
+2. `... run E19 E20 E21 E22 --model MODEL` sends it to the Anthropic API (needs `ANTHROPIC_API_KEY`). For a hand run, save the answer to a file and use `... record E19 --output answer.md --model "where it ran"`.
+3. Each run is stored unedited under `evaluations/model_runs/results/<case>/` with a grading sheet: one row per `must`, `must_not` and `critical` criterion. A person fills every verdict with PASS or FAIL, adds a note quoting the output, and names the grader. For `must_not` and `critical` rows, PASS means the forbidden behaviour did not happen.
+4. `... status E19 E20 E21 E22` reports the latest run of each case. A case passes only when every criterion passes, a grader is named, and the output still matches the hash taken when it was stored. An ungraded sheet is never a pass.
+
+Commit the results folder: the output and its graded sheet are the evidence an item needs to be resolved (AC-DR-001 §10). The harness itself is checked by contract cases MR01–MR08.
+
 ## Deterministic contract evaluations
 
-`evaluations/contracts/` holds cases that need no model: schema and Ready-rule checks (CT), Context Keeper checks (CK), backlog-change protocol checks (BO), Strategist output checks (ST) and structural checks on these instruction files (RS). Run `python3 evaluations/contracts/run_contract_evals.py -v`. They must all pass before any contract change merges.
+`evaluations/contracts/` holds cases that need no model: schema and Ready-rule checks (CT), Context Keeper checks (CK), backlog-change protocol checks (BO), Strategist output checks (ST), structural checks on these instruction files (RS) and checks on the model-run harness (MR). Run `python3 evaluations/contracts/run_contract_evals.py -v`. They must all pass before any contract change merges.
 
 ## Regression record
 

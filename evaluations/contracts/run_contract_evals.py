@@ -22,6 +22,8 @@ import context_keeper  # noqa: E402
 import backlog_change  # noqa: E402
 import strategist_check  # noqa: E402
 import epic_map_check  # noqa: E402
+sys.path.insert(0, os.path.join(ROOT, "evaluations", "model_runs"))
+import run_model_cases  # noqa: E402
 
 
 def get_path(obj, dotted):
@@ -144,6 +146,29 @@ def run_epic_map(case):
     return got == want, detail
 
 
+def run_model_harness(case):
+    """Checks on the model-run harness: prompt assembly and grading rules."""
+    if case["check"] == "prompt":
+        cases = run_model_cases.load_cases()
+        _system, user, files = run_model_cases.build_prompt(cases[case["case"]])
+        if user != cases[case["case"]]["input"]:
+            return False, "user turn is not the case input alone"
+        if any("_parked" in f for f in files):
+            return False, "parked file loaded: %s" % files
+        if files[: len(case["starts_with"])] != case["starts_with"]:
+            return False, "instruction order %s" % files
+        if files[-len(case["ends_with"]):] != case["ends_with"]:
+            return False, "agent files %s" % files
+        return True, "%d files in AGENTS.md order" % len(files)
+    sheet = run_model_cases.grade_sheet(case["model_case"], "RUN", "test", "p", run_model_cases.sha256(case["output"]))
+    for row, verdict in zip(sheet["rows"], case["verdicts"]):
+        row["verdict"] = verdict
+    sheet["grader"] = case.get("grader")
+    output = case["output"] + case.get("tamper", "")
+    status, reason = run_model_cases.evaluate_sheet(sheet, output)
+    return status == case["expect_status"], "%s (%s), expected %s" % (status, reason, case["expect_status"])
+
+
 def iter_md(paths):
     for rel in paths:
         full = os.path.join(ROOT, rel)
@@ -194,6 +219,8 @@ def main(argv):
             runner = run_strategist
         elif case["tool"] == "epic_map_check":
             runner = run_epic_map
+        elif case["tool"] == "model_harness":
+            runner = run_model_harness
         elif case["tool"] == "backlog_apply":
             runner = lambda c: run_backlog(c, keeper_brief)  # noqa: E731
         elif case["tool"].startswith("keeper"):
