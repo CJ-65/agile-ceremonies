@@ -60,6 +60,7 @@ Canonical contracts → deterministic context state → bounded orchestration �
 | 2026-12-18 | Step 3 | Strategist v1.0 ships four modes (place, epic, foundation, prioritise). The roadmap view folds into prioritise; backlog health stays with SO-1. Every output is JSON checked by `strategist_check.py`. The Strategist's model-run cases are E24–E32 (the v0.1 review's RS01–RS08 renamed, because RS ids are repo checks). |
 | 2026-12-18 | Step 4 | P1 control plane: the Coordinator routes only and runs the four §7 pipelines; every new request enters intake and placement before any author; handoffs carry the Context Brief envelope plus objective, epic and problem ids; follow-ups go to the Strategist and dependencies to the Context Keeper. Model-run cases E33–E35 cover the behaviour. |
 | 2026-12-18 | P2 part 1 | P2 is delivered in five reviewed parts: slicer epic decomposition; Technical Author foundations; Product Author evidence; Verifier set review; backlog health. Slices are scoped with MoSCoW per release and never scored; a foundations slice exists only where the risk-based gate applies. |
+| 2026-12-19 | P0 close-out | Model-run cases are run with `evaluations/model_runs/run_model_cases.py` and graded by a named person on a per-criterion sheet stored beside the unedited output. A case passes only when every criterion passes; an ungraded or edited run never counts. The graded sheet is the Evidence for behaviour items. |
 | 2026-12-19 | P2 part 2 | `/tech foundation` drafts a Spike or ADR only for an unknown that meets a gate criterion. Each carries `foundation_basis` with labelled risk reduction and enablement, which is the Strategist's input for ordering foundational work, not a score. ADRs stay PROPOSED until their human owner decides. From part 2 on, each part is one PR into main. |
 | 2026-12-17 | Thread | Focus is roadmap, epic and backlog management. Daily coordination, sprint planning and board handling are parked. |
 | 2026-12-17 | P0 | Model-free checks (schemas, Ready rules, Context Keeper, file structure) count as the Eval for contract items. Items that change agent behaviour stay In progress until their model-run case (E19 to E22) passes. |
@@ -95,12 +96,12 @@ Columns: **Phase** and **Disposition** from AC-DR-001; **Contract**, **Eval** an
 
 | ID | Gap | Settled fix | Phase | Disposition | Status | Contract | Eval | Evidence | Commit |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| WP-1 | Every principle works at story level | "Pitch detail to the level": INVEST for stories only | P0 | Accepted | In progress (model eval E22 not yet run) | Working Principle 3 rewritten: pitch detail to the level | RS04, CT03 pass; E22 written | Model-run eval pending | c7b01bd |
+| WP-1 | Every principle works at story level | "Pitch detail to the level": INVEST for stories only | P0 | Accepted | In progress (model eval E22 ready to run, not yet run) | Working Principle 3 rewritten: pitch detail to the level | RS04, CT03, MR01–MR08 pass; E22 runnable with `run_model_cases.py` | Model-run eval pending | c7b01bd |
 | WP-2 | No prioritisation principle | Prioritise in the open: conditional method, labelled inputs, PO decides | P1 | Accepted with modification | Resolved | Working Principle 18 "Prioritise in the open" | RS08 pass | 84/84 contract evals pass (Python 3.9, stdlib) | 1cbe587 |
 | WP-3 | No backlog health principle | "Keep the backlog useful": detail just in time, duplicates, age, size | P1 | Accepted | Resolved | Working Principle 19 "Keep the backlog useful" | RS08 pass | 84/84 contract evals pass (Python 3.9, stdlib) | 1cbe587 |
 | WP-4 | No roadmap shape | Horizons NOW, NEXT, LATER with explicit confidence; no dated promises | P1 | Accepted | Resolved | Working Principle 20 "Roadmaps show horizons, not dates" | RS08 pass; ST UNCONFIRMED_DATE cases | 84/84 contract evals pass (Python 3.9, stdlib) | 1cbe587 |
 | WP-5 | No foundation-first principle | Risk-based foundation gate (AC-DR-001 §3.3): blocks only when an unknown changes acceptance criteria, adds material security, compliance or data risk, affects several stories, could invalidate the solution, or prevents estimation or sequencing. Otherwise record the assumption and continue with a reversible slice | P0 | Accepted with modification | Resolved | Working Principle 17; `foundation_unknown` in schemas; gate in `validate.py` | CT13–CT15, RS04 pass | 37/37 contract evals pass | c7b01bd |
-| WP-6 | Guardrails weighted to build work | Approval and backlog-mutation guardrails; the 15 deterministic system rules (AC-DR-001 §8) | P0 | Accepted | In progress (model eval E21 not yet run) | GUARDRAILS: approval and backlog-mutation guardrails, 15 system rules; Keeper approval gate | CK03–CK05, CK07, CT21, RS04 pass; E21 written | Model-run eval pending | c7b01bd |
+| WP-6 | Guardrails weighted to build work | Approval and backlog-mutation guardrails; the 15 deterministic system rules (AC-DR-001 §8) | P0 | Accepted | In progress (model evals E20 and E21 ready to run, not yet run) | GUARDRAILS: approval and backlog-mutation guardrails, 15 system rules; Keeper approval gate | CK03–CK05, CK07, CT21, RS04, MR01–MR08 pass; E20, E21 runnable with `run_model_cases.py` | Model-run eval pending | c7b01bd |
 
 ### agents/agile-coordinator/AGILE_COORDINATOR_AGENT.md
 
@@ -110,7 +111,7 @@ Columns: **Phase** and **Disposition** from AC-DR-001; **Contract**, **Eval** an
 | AC-2 | No "place in context" step | Bottom-up placement: request to problem to objective or epic to horizon | P1 | Accepted | In progress (model eval E33 not yet run) | Intake and placement pipeline: request to Strategist `/roadmap place` before any author | RS09 pass; E33 written | Model-run eval pending | 1cbe587 |
 | AC-3 | One-way story pipeline | Top-down and bottom-up placement flows (four pipelines, AC-DR-001 §7) | P1 | Accepted | In progress (model eval E33 not yet run) | Four pipelines table (AC-DR-001 §7) in the Coordinator | RS09 pass; E33 written | Model-run eval pending | 1cbe587 |
 | AC-4 | Output and handoff lack "where this fits" | Require parent objective, epic and problem; pass context id, version and delta | P1 | Accepted | Resolved | Handoff contract carries context envelope and objective, epic, problem ids; output shows them | RS09 pass | 84/84 contract evals pass (Python 3.9, stdlib) | 1cbe587 |
-| AC-5 | Parked routes still live | Disable parked ceremony routes; reject or flag them as inactive | P0 | Accepted | In progress (model eval E19 not yet run) | Coordinator routes parked intents to `ROUTE_PARKED`; `NEEDS_CONTEXT` route added | RS02 pass; E19 written | Model-run eval pending | c7b01bd |
+| AC-5 | Parked routes still live | Disable parked ceremony routes; reject or flag them as inactive | P0 | Accepted | In progress (model eval E19 ready to run, not yet run) | Coordinator routes parked intents to `ROUTE_PARKED`; `NEEDS_CONTEXT` route added | RS02, MR01–MR08 pass; E19 runnable with `run_model_cases.py` | Model-run eval pending | c7b01bd |
 | AC-6 | Handoffs owned by the router | Coordinator routes only; Context Keeper owns context state, not handoff interpretation | P1 | Accepted with modification | In progress (model eval E34 not yet run) | Coordinator routes only; only the Context Keeper changes the brief | RS09 pass; E34 written | Model-run eval pending | 1cbe587 |
 
 ### agents/product-story-author/PRODUCT_STORY_AUTHOR_AGENT.md
@@ -288,7 +289,8 @@ Newest first in each file. One row per commit that touches the file.
 ### evaluations/contracts/ (new)
 | Date | Version | Change | Items | Commit |
 | --- | --- | --- | --- | --- |
-| 2026-12-19 | 1.5 | TF01–TF11 and RS12; 114 cases | TS-1, TS-3, TS-4 | dbea795 |
+| 2026-12-19 | 1.6 | TF01–TF11 and RS12; 122 cases with MR01–MR08 | TS-1, TS-3, TS-4 | dbea795 |
+| 2026-12-19 | 1.5 | MR01–MR08 model-run harness checks; runner supports model_harness; 110 cases | WP-1, WP-6, AC-5 | 727d50d |
 | 2026-12-18 | 1.4 | EM01–EM17 epic map checks and RS11; runner supports epic_map_check; 102 cases | BS-1, BS-2, BS-4 | 00a2bbf |
 | 2026-12-18 | 1.3 | RS08–RS10 repo checks; 84/84 pass | PI-2, WP-2, WP-3, WP-4, AC-1, AC-4, AC-6, PS-1, PS-2, TS-6, BS-3 | 1cbe587 |
 | 2026-12-18 | 1.2 | ST01–ST29, RS06, RS07 added; RS05 covers the Strategist; 81 cases | R1–R12, NEW-1, NEW-4, SO-3 | 95369e1 |
@@ -314,10 +316,16 @@ Newest first in each file. One row per commit that touches the file.
 | 2026-12-18 | 0.1 | Moved to review/ so it is never loaded as an agent file | R7 | e397630 |
 | 2026-12-17 | 0.1 | Product Leader review of the Strategist v0.1 with eval cases RS01 to RS08 | R1 to R7 | 209b37f |
 
+### evaluations/model_runs/ (new)
+| Date | Version | Change | Items | Commit |
+| --- | --- | --- | --- | --- |
+| 2026-12-19 | 1.0 | `run_model_cases.py`: build prompts in AGENTS.md order, run via the API or record a hand run, per-criterion grading sheets, hash-checked status | WP-1, WP-6, AC-5 | 727d50d |
+
 ### evaluations/EVALUATION_SET.md
 | Date | Version | Change | Items | Commit |
 | --- | --- | --- | --- | --- |
-| 2026-12-19 | 1.6 | E38–E39 technical foundation cases | TS-1, TS-3, TS-4 | dbea795 |
+| 2026-12-19 | 1.7 | E38–E39 technical foundation cases | TS-1, TS-3, TS-4 | dbea795 |
+| 2026-12-19 | 1.6 | Model-run evaluations section: prompt, run or record, grade, status | WP-1, WP-6, AC-5 | 727d50d |
 | 2026-12-18 | 1.5 | E36–E37 epic decomposition cases | BS-1, BS-2, BS-4 | 00a2bbf |
 | 2026-12-18 | 1.4 | E33–E35 control-plane cases | AC-2, AC-3, AC-6, BS-3 | 1cbe587 |
 | 2026-12-18 | 1.3 | E24–E32 Strategist cases; ST checks described | R7, NEW-1 | 95369e1 |
@@ -344,7 +352,8 @@ Newest first in each file. One row per commit that touches the file.
 ### review/REVIEW_TRACKER.md
 | Date | Version | Change | Items | Commit |
 | --- | --- | --- | --- | --- |
-| 2026-12-19 | 2.6 | P2 part 2: TS-1, TS-4 Resolved; TS-3 In progress until E38 runs | TS-1, TS-3, TS-4 | dbea795 |
+| 2026-12-19 | 2.7 | P2 part 2: TS-1, TS-4 Resolved; TS-3 In progress until E38 runs | TS-1, TS-3, TS-4 | dbea795 |
+| 2026-12-19 | 2.6 | P0 close-out: model-run harness added; WP-1, WP-6, AC-5 wait only on graded runs of E19–E22; NEW-3, PI-4, SV-5 wait on team values | P0 | 727d50d |
 | 2026-12-18 | 2.5 | P2 part 1: BS-2, BS-4 Resolved; BS-1 In progress until E36 runs | BS-1, BS-2, BS-4 | 00a2bbf |
 | 2026-12-18 | 2.4 | Step 4 (P1 control plane): 9 items Resolved (PI-2, WP-2, WP-3, WP-4, AC-1, AC-4, PS-1, PS-2, TS-6); AC-2, AC-3, AC-6, BS-3 In progress until E33–E35 run | P1 | 1cbe587 |
 | 2026-12-18 | 2.3 | Step 3 applied: 10 items Resolved (R1, R3, R6, R8–R12, NEW-4, SO-3); NEW-1, R2, R4, R5, R7 In progress until E24–E32 run | NEW-1, NEW-4, SO-3, R1–R12 | 95369e1 |
