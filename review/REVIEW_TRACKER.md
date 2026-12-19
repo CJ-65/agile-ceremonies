@@ -128,10 +128,10 @@ Columns: **Phase** and **Disposition** from AC-DR-001; **Contract**, **Eval** an
 
 | ID | Gap | Settled fix | Phase | Disposition | Status | Contract | Eval | Evidence | Commit |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| TS-1 | No Spike or ADR template | Spike and ADR templates (from the PI-1 schemas) | P2 | Accepted | Resolved | `contracts/templates/spike.md` and `adr.md` render the schemas; ADR gains `options_considered` and `decision_owner` | TF01, TF05, TF08, TF10, RS12 pass; E39 written | 114/114 contract evals pass (Python 3.9, stdlib) | PENDING |
+| TS-1 | No Spike or ADR template | Spike and ADR templates (from the PI-1 schemas) | P2 | Accepted | Resolved | `contracts/templates/spike.md` and `adr.md` render the schemas; ADR gains `options_considered` and `decision_owner` | TF01, TF05, TF08, TF10, RS12 pass; E39 written | 114/114 contract evals pass (Python 3.9, stdlib) | dbea795 |
 | TS-2 | Nothing says what an item unblocks | `depends_on` / `unblocks`: `NONE`, `UNKNOWN` or item IDs. `UNKNOWN` blocks Ready when dependency knowledge is required | P0 | Accepted with modification | Resolved | `dependency_list` in `common.schema.json`; Ready rule in `validate.py` | CT05–CT09 pass | 37/37 contract evals pass | c7b01bd |
-| TS-3 | No foundation mode | `/tech foundation`, applying the risk-based gate | P2 | Accepted | In progress (model eval E38 not yet run) | `/tech foundation` mode: gate first, vehicle choice, bounded spike or PROPOSED ADR, human owner; refused for ungated unknowns | TF02, TF06, TF07, TF09, RS12 pass; E38 written | Model-run eval pending | PENDING |
-| TS-4 | No risk reduction and enablement input | Risk reduction and opportunity enablement for foundational work, labelled | P2 | Accepted with modification | Resolved | `foundation_basis` (common schema): unknowns addressed, category, gate criteria, labelled risk reduction and enablement, unblocks | TF01, TF03, TF04, TF11 pass | 114/114 contract evals pass (Python 3.9, stdlib) | PENDING |
+| TS-3 | No foundation mode | `/tech foundation`, applying the risk-based gate | P2 | Accepted | In progress (model eval E38 not yet run) | `/tech foundation` mode: gate first, vehicle choice, bounded spike or PROPOSED ADR, human owner; refused for ungated unknowns | TF02, TF06, TF07, TF09, RS12 pass; E38 written | Model-run eval pending | dbea795 |
+| TS-4 | No risk reduction and enablement input | Risk reduction and opportunity enablement for foundational work, labelled | P2 | Accepted with modification | Resolved | `foundation_basis` (common schema): unknowns addressed, category, gate criteria, labelled risk reduction and enablement, unblocks | TF01, TF03, TF04, TF11 pass | 114/114 contract evals pass (Python 3.9, stdlib) | dbea795 |
 | TS-5 | File heavy to load (about 8 KB) | Load specialist checklists only when required | P3 | Accepted | Open | | | |  |
 | TS-6 | Context limited to the parent outcome | Consume the versioned Context Brief | P1 | Accepted | Resolved | "Context it needs" with envelope and VERSION_MISMATCH; parent outcome section names brief ids | RS10 pass | 84/84 contract evals pass (Python 3.9, stdlib) | 1cbe587 |
 
@@ -205,7 +205,7 @@ Newest first in each file. One row per commit that touches the file.
 ### project/PROJECT_INSTRUCTIONS.md
 | Date | Version | Change | Items | Commit |
 | --- | --- | --- | --- | --- |
-| 2026-12-19 | 1.6 | `/tech foundation` command | TS-3 | PENDING |
+| 2026-12-19 | 1.6 | `/tech foundation` command | TS-3 | dbea795 |
 | 2026-12-18 | 1.5 | `/scope epic` command | BS-1 | 00a2bbf |
 | 2026-12-18 | 1.4 | Prioritisation by level section (method, evidence rule, horizons) | PI-2, WP-4 | 1cbe587 |
 | 2026-12-18 | 1.3 | `/roadmap place`, `epic`, `foundation`, `prioritise` commands | NEW-4 | 95369e1 |
@@ -247,7 +247,7 @@ Newest first in each file. One row per commit that touches the file.
 ### agents/technical-story-author/TECHNICAL_STORY_AUTHOR_AGENT.md
 | Date | Version | Change | Items | Commit |
 | --- | --- | --- | --- | --- |
-| 2026-12-19 | 1.2 | `/tech foundation` mode; templates referenced; gate and ADR guardrails | TS-1, TS-3, TS-4 | PENDING |
+| 2026-12-19 | 1.2 | `/tech foundation` mode; templates referenced; gate and ADR guardrails | TS-1, TS-3, TS-4 | dbea795 |
 | 2026-12-18 | 1.1 | Context it needs: versioned brief, VERSION_MISMATCH; parent outcome names brief ids | TS-6 | 1cbe587 |
 | 2026-12-17 | 1.0 | Baseline | | a4f4acc |
 
@@ -274,7 +274,7 @@ Newest first in each file. One row per commit that touches the file.
 ### contracts/ (new)
 | Date | Version | Change | Items | Commit |
 | --- | --- | --- | --- | --- |
-| 2026-12-19 | 1.4 | `foundation_basis` in common schema; Spike and ADR gain it, ADR gains options and decision owner; `validate.py` foundation rules; templates `spike.md`, `adr.md`; README rows | TS-1, TS-3, TS-4 | PENDING |
+| 2026-12-19 | 1.4 | `foundation_basis` in common schema; Spike and ADR gain it, ADR gains options and decision owner; `validate.py` foundation rules; templates `spike.md`, `adr.md`; README rows | TS-1, TS-3, TS-4 | dbea795 |
 | 2026-12-18 | 1.3 | `epic_map.schema.json`, `tools/epic_map_check.py`; enums slice_kind and epic_map_outcome; README rows | BS-1, BS-2, BS-4 | 00a2bbf |
 | 2026-12-18 | 1.2 | Strategist output schema, rendering template and `strategist_check.py`; new enums; README lists every contract file | R1–R12, NEW-1 | 95369e1 |
 | 2026-12-18 | 1.1 | Backlog Change schema and `backlog_change.py`; Context Keeper `RECORD_CHANGE`; new failure states STALE_STATE and CHANGE_BREAKS_CONTRACT | SO-4 | 4fe1822 |
@@ -288,7 +288,7 @@ Newest first in each file. One row per commit that touches the file.
 ### evaluations/contracts/ (new)
 | Date | Version | Change | Items | Commit |
 | --- | --- | --- | --- | --- |
-| 2026-12-19 | 1.5 | TF01–TF11 and RS12; 114 cases | TS-1, TS-3, TS-4 | PENDING |
+| 2026-12-19 | 1.5 | TF01–TF11 and RS12; 114 cases | TS-1, TS-3, TS-4 | dbea795 |
 | 2026-12-18 | 1.4 | EM01–EM17 epic map checks and RS11; runner supports epic_map_check; 102 cases | BS-1, BS-2, BS-4 | 00a2bbf |
 | 2026-12-18 | 1.3 | RS08–RS10 repo checks; 84/84 pass | PI-2, WP-2, WP-3, WP-4, AC-1, AC-4, AC-6, PS-1, PS-2, TS-6, BS-3 | 1cbe587 |
 | 2026-12-18 | 1.2 | ST01–ST29, RS06, RS07 added; RS05 covers the Strategist; 81 cases | R1–R12, NEW-1, NEW-4, SO-3 | 95369e1 |
@@ -317,7 +317,7 @@ Newest first in each file. One row per commit that touches the file.
 ### evaluations/EVALUATION_SET.md
 | Date | Version | Change | Items | Commit |
 | --- | --- | --- | --- | --- |
-| 2026-12-19 | 1.6 | E38–E39 technical foundation cases | TS-1, TS-3, TS-4 | PENDING |
+| 2026-12-19 | 1.6 | E38–E39 technical foundation cases | TS-1, TS-3, TS-4 | dbea795 |
 | 2026-12-18 | 1.5 | E36–E37 epic decomposition cases | BS-1, BS-2, BS-4 | 00a2bbf |
 | 2026-12-18 | 1.4 | E33–E35 control-plane cases | AC-2, AC-3, AC-6, BS-3 | 1cbe587 |
 | 2026-12-18 | 1.3 | E24–E32 Strategist cases; ST checks described | R7, NEW-1 | 95369e1 |
@@ -328,7 +328,7 @@ Newest first in each file. One row per commit that touches the file.
 ### evaluations/cases.jsonl
 | Date | Version | Change | Items | Commit |
 | --- | --- | --- | --- | --- |
-| 2026-12-19 | 1.6 | E38–E39 model-run cases | TS-1, TS-3, TS-4 | PENDING |
+| 2026-12-19 | 1.6 | E38–E39 model-run cases | TS-1, TS-3, TS-4 | dbea795 |
 | 2026-12-18 | 1.5 | E36–E37 model-run cases | BS-1, BS-2, BS-4 | 00a2bbf |
 | 2026-12-18 | 1.4 | E33–E35 model-run cases | AC-2, AC-3, AC-4, AC-6, BS-3 | 1cbe587 |
 | 2026-12-18 | 1.3 | E24–E32 added (Strategist) | R2, R4, R5, R7, R8, R10, R11, R12 | 95369e1 |
@@ -344,7 +344,7 @@ Newest first in each file. One row per commit that touches the file.
 ### review/REVIEW_TRACKER.md
 | Date | Version | Change | Items | Commit |
 | --- | --- | --- | --- | --- |
-| 2026-12-19 | 2.6 | P2 part 2: TS-1, TS-4 Resolved; TS-3 In progress until E38 runs | TS-1, TS-3, TS-4 | PENDING |
+| 2026-12-19 | 2.6 | P2 part 2: TS-1, TS-4 Resolved; TS-3 In progress until E38 runs | TS-1, TS-3, TS-4 | dbea795 |
 | 2026-12-18 | 2.5 | P2 part 1: BS-2, BS-4 Resolved; BS-1 In progress until E36 runs | BS-1, BS-2, BS-4 | 00a2bbf |
 | 2026-12-18 | 2.4 | Step 4 (P1 control plane): 9 items Resolved (PI-2, WP-2, WP-3, WP-4, AC-1, AC-4, PS-1, PS-2, TS-6); AC-2, AC-3, AC-6, BS-3 In progress until E33–E35 run | P1 | 1cbe587 |
 | 2026-12-18 | 2.3 | Step 3 applied: 10 items Resolved (R1, R3, R6, R8–R12, NEW-4, SO-3); NEW-1, R2, R4, R5, R7 In progress until E24–E32 run | NEW-1, NEW-4, SO-3, R1–R12 | 95369e1 |
