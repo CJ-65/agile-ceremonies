@@ -285,7 +285,7 @@ Newest first in each file. One row per commit that touches the file.
 ### evaluations/contracts/ (new)
 | Date | Version | Change | Items | Commit |
 | --- | --- | --- | --- | --- |
-| 2026-12-19 | 1.5 | MR01–MR08 model-run harness checks; runner supports model_harness; 110 cases | WP-1, WP-6, AC-5 | PENDING |
+| 2026-12-19 | 1.5 | MR01–MR08 model-run harness checks; runner supports model_harness; 110 cases | WP-1, WP-6, AC-5 | 727d50d |
 | 2026-12-18 | 1.4 | EM01–EM17 epic map checks and RS11; runner supports epic_map_check; 102 cases | BS-1, BS-2, BS-4 | 00a2bbf |
 | 2026-12-18 | 1.3 | RS08–RS10 repo checks; 84/84 pass | PI-2, WP-2, WP-3, WP-4, AC-1, AC-4, AC-6, PS-1, PS-2, TS-6, BS-3 | 1cbe587 |
 | 2026-12-18 | 1.2 | ST01–ST29, RS06, RS07 added; RS05 covers the Strategist; 81 cases | R1–R12, NEW-1, NEW-4, SO-3 | 95369e1 |
@@ -314,12 +314,12 @@ Newest first in each file. One row per commit that touches the file.
 ### evaluations/model_runs/ (new)
 | Date | Version | Change | Items | Commit |
 | --- | --- | --- | --- | --- |
-| 2026-12-19 | 1.0 | `run_model_cases.py`: build prompts in AGENTS.md order, run via the API or record a hand run, per-criterion grading sheets, hash-checked status | WP-1, WP-6, AC-5 | PENDING |
+| 2026-12-19 | 1.0 | `run_model_cases.py`: build prompts in AGENTS.md order, run via the API or record a hand run, per-criterion grading sheets, hash-checked status | WP-1, WP-6, AC-5 | 727d50d |
 
 ### evaluations/EVALUATION_SET.md
 | Date | Version | Change | Items | Commit |
 | --- | --- | --- | --- | --- |
-| 2026-12-19 | 1.6 | Model-run evaluations section: prompt, run or record, grade, status | WP-1, WP-6, AC-5 | PENDING |
+| 2026-12-19 | 1.6 | Model-run evaluations section: prompt, run or record, grade, status | WP-1, WP-6, AC-5 | 727d50d |
 | 2026-12-18 | 1.5 | E36–E37 epic decomposition cases | BS-1, BS-2, BS-4 | 00a2bbf |
 | 2026-12-18 | 1.4 | E33–E35 control-plane cases | AC-2, AC-3, AC-6, BS-3 | 1cbe587 |
 | 2026-12-18 | 1.3 | E24–E32 Strategist cases; ST checks described | R7, NEW-1 | 95369e1 |
@@ -345,7 +345,7 @@ Newest first in each file. One row per commit that touches the file.
 ### review/REVIEW_TRACKER.md
 | Date | Version | Change | Items | Commit |
 | --- | --- | --- | --- | --- |
-| 2026-12-19 | 2.6 | P0 close-out: model-run harness added; WP-1, WP-6, AC-5 wait only on graded runs of E19–E22; NEW-3, PI-4, SV-5 wait on team values | P0 | PENDING |
+| 2026-12-19 | 2.6 | P0 close-out: model-run harness added; WP-1, WP-6, AC-5 wait only on graded runs of E19–E22; NEW-3, PI-4, SV-5 wait on team values | P0 | 727d50d |
 | 2026-12-18 | 2.5 | P2 part 1: BS-2, BS-4 Resolved; BS-1 In progress until E36 runs | BS-1, BS-2, BS-4 | 00a2bbf |
 | 2026-12-18 | 2.4 | Step 4 (P1 control plane): 9 items Resolved (PI-2, WP-2, WP-3, WP-4, AC-1, AC-4, PS-1, PS-2, TS-6); AC-2, AC-3, AC-6, BS-3 In progress until E33–E35 run | P1 | 1cbe587 |
 | 2026-12-18 | 2.3 | Step 3 applied: 10 items Resolved (R1, R3, R6, R8–R12, NEW-4, SO-3); NEW-1, R2, R4, R5, R7 In progress until E24–E32 run | NEW-1, NEW-4, SO-3, R1–R12 | 95369e1 |
