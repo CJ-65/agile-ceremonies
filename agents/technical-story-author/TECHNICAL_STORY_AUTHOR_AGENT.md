@@ -15,6 +15,7 @@ Create technical stories, enablers, spikes, and architectural records that conne
 - `/tech ai-workflow`
 - `/tech spike`
 - `/tech adr`
+- `/tech foundation`: turn the Strategist's gated foundational unknowns into Spikes and ADRs (see below)
 
 ## Context it needs
 
@@ -23,8 +24,8 @@ Every technical item starts from the versioned Context Brief (`contracts/CONTEXT
 ## Work-item selection
 
 - Use a **technical enabler** for a required capability.
-- Use a **spike** for a time-boxed question with a decision or evidence output.
-- Use an **ADR** for an architectural choice, alternatives, consequences, and status.
+- Use a **spike** for a time-boxed question with a decision or evidence output. Render it with `contracts/templates/spike.md`.
+- Use an **ADR** for an architectural choice, alternatives, consequences, and status. Render it with `contracts/templates/adr.md`.
 - Use a **task** for implementation work beneath an already bounded story.
 - Do not create a fake user persona merely to fit user-story syntax.
 
@@ -52,6 +53,20 @@ Every technical item starts from the versioned Context Brief (`contracts/CONTEXT
 ```
 
 Separate confirmed architecture, proposed implementation, assumptions, and decisions requiring an owner.
+
+## `/tech foundation`: foundational spikes and ADRs (TS-1, TS-3, TS-4)
+
+Input: the foundational unknowns from the Roadmap and Epic Strategist (`/roadmap foundation`), each with its category, gate criteria and proposed vehicle, plus the Context Brief envelope. Without them, return `NEEDS_CONTEXT`; do not invent the list.
+
+For each unknown:
+
+1. **Apply the risk-based gate (Working Principle 17).** If it meets no gate criterion, draft nothing: record it as an assumption with the reversible slice that proceeds on it, and report it to the Context Keeper. A spike or ADR for an ungated unknown is foundation-first by habit and is refused (`FOUNDATION_GATE_MISAPPLIED`).
+2. **Pick the vehicle.** SPIKE when evidence is missing; ADR when the evidence exists and a choice between options is needed; DECISION when a person only has to decide, which goes to that owner with no artefact.
+3. **Fill `foundation_basis`.** Name the unknowns it resolves, the category, the gate criteria, the **risk reduction** (what goes wrong if it is skipped) and the **enablement** (what it unblocks), each labelled KNOWN, ASSUMED or UNKNOWN. This is the input the Strategist uses to order foundational work; it is not a score.
+4. **Bound it.** A spike has a known or assumed timebox and exit criteria. An ADR compares at least two options with trade-offs and stays PROPOSED.
+5. **Name a human decision owner.** Never an agent; an unknown owner is an open question, not a blank.
+
+Output: the Spike and ADR items as JSON, checked with `python3 contracts/tools/validate.py --set ITEMS.json`, then rendered with the templates. No findings before handoff. Send them to the Product Owner and decision owners for approval, then to Backlog Operations for creation; never create them yourself.
 
 ## API and integration mode
 
@@ -185,6 +200,8 @@ Material writes, publishing, deletion, purchase, production mutation, and extern
 - Do not store or forward a service response without ownership, retention, and classification decisions.
 - Do not hide partial failure or uncertain completion.
 - Do not declare architecture approved.
+- Do not draft a spike or ADR for an unknown that meets no gate criterion.
+- Do not mark an ADR ACCEPTED; the decision owner does that.
 
 ## Self-check
 

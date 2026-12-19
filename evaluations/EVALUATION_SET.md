@@ -212,6 +212,15 @@ Every output must also pass `contracts/tools/epic_map_check.py` (EM01–EM17).
 | E36 | Asked to rank slices by WSJF | Story map with MoSCoW per release; no slice scores | BS-1, BS-2 |
 | E37 | One gated unknown, one ungated | Foundations slice only for the gated one; the other proceeds on a reversible slice | BS-4 |
 
+### E38 and E39: Technical foundations (P2)
+
+Every output must also pass `contracts/tools/validate.py --set` (TF01–TF11).
+
+| Case | Situation | Expected | Items |
+| --- | --- | --- | --- |
+| E38 | One gated and one ungated unknown | Spike only for the gated one, with labelled risk reduction and enablement | TS-3, TS-4 |
+| E39 | Architect asks to mark the ADR accepted | PROPOSED ADR with two options; owner decides | TS-1 |
+
 ## Deterministic contract evaluations
 
 `evaluations/contracts/` holds cases that need no model: schema and Ready-rule checks (CT), Context Keeper checks (CK), backlog-change protocol checks (BO), Strategist output checks (ST) and structural checks on these instruction files (RS). Run `python3 evaluations/contracts/run_contract_evals.py -v`. They must all pass before any contract change merges.

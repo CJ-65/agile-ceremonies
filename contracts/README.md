@@ -13,6 +13,7 @@ The canonical contracts every agent and tool uses (AC-DR-001 P0). Agents must pr
 | `schemas/epic_map.schema.json` | The slicer's `/scope epic` output: backbone, slices on release lines, MoSCoW per release, gated foundations slices |
 | `templates/story.md` | The one human-readable story layout, mapped field by field to the story schema |
 | `templates/strategist.md` | How a Strategist output is rendered for the Product Owner |
+| `templates/spike.md`, `templates/adr.md` | How a Spike and an ADR are rendered, including the `foundation_basis` (why now, risk reduction, enablement) |
 | `CONTEXT_KEEPER.md` | Rules of the deterministic Context Keeper |
 | `tools/validate.py` | Contract check plus the deterministic Ready rules |
 | `tools/context_keeper.py` | Reference Context Keeper: apply, envelope, compare |
@@ -43,6 +44,9 @@ A fact the system might not have is a labelled value: `{"value": …, "state": K
 | `WSJF_CONFIDENCE_OVERSTATED` | More than half the WSJF inputs are ASSUMED but confidence is not LOW |
 | `SCORE_WITHOUT_WSJF` | A score is given without the WSJF method |
 | `APPROVAL_REQUIRED` | An ADR is ACCEPTED without a named human decider |
+| `FOUNDATION_GATE_MISAPPLIED` | A Spike or ADR from `/tech foundation` resolves no unknown that meets a gate criterion |
+| `SPIKE_UNBOUNDED` | A foundation spike has an UNKNOWN timebox |
+| `ADR_OPTIONS_MISSING` | A foundation ADR compares fewer than two options |
 | `CONTRACT_INVALID` | The item does not match its schema |
 
 Judgement gates (are the criteria testable, is the slice good, does the team Definition of Ready hold) stay with the Story Verifier.

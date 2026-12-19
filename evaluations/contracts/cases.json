@@ -8812,6 +8812,52 @@
    ]
   },
   {
+   "id": "RS12",
+   "items": "TS-1, TS-3, TS-4",
+   "description": "The Technical Author has /tech foundation with the gate, labelled risk reduction and enablement, and the Spike and ADR templates",
+   "tool": "repo_check",
+   "forbid": {
+    "pattern": "Foundation first|foundation-first by default",
+    "paths": [
+     "agents/technical-story-author"
+    ]
+   },
+   "require": [
+    [
+     "agents/technical-story-author/TECHNICAL_STORY_AUTHOR_AGENT.md",
+     "## `/tech foundation`: foundational spikes and ADRs (TS-1, TS-3, TS-4)"
+    ],
+    [
+     "agents/technical-story-author/TECHNICAL_STORY_AUTHOR_AGENT.md",
+     "**Apply the risk-based gate (Working Principle 17).**"
+    ],
+    [
+     "agents/technical-story-author/TECHNICAL_STORY_AUTHOR_AGENT.md",
+     "**risk reduction**"
+    ],
+    [
+     "agents/technical-story-author/TECHNICAL_STORY_AUTHOR_AGENT.md",
+     "contracts/templates/spike.md"
+    ],
+    [
+     "agents/technical-story-author/TECHNICAL_STORY_AUTHOR_AGENT.md",
+     "contracts/templates/adr.md"
+    ],
+    [
+     "contracts/templates/spike.md",
+     "(`foundation_basis`)"
+    ],
+    [
+     "contracts/templates/adr.md",
+     "(`options_considered`)"
+    ],
+    [
+     "project/PROJECT_INSTRUCTIONS.md",
+     "/tech foundation"
+    ]
+   ]
+  },
+  {
    "id": "ST01",
    "items": "R1, R3, R12, NEW-1",
    "description": "A complete placement passes",
@@ -28866,6 +28912,833 @@
    },
    "expect_codes": [
     "APPROVAL_REQUIRED"
+   ]
+  },
+  {
+   "id": "TF01",
+   "items": "TS-1, TS-3, TS-4",
+   "description": "A gated foundation spike and ADR pass",
+   "tool": "validate",
+   "input": [
+    {
+     "id": "SPIKE-3",
+     "type": "SPIKE",
+     "title": "Can reason codes be shown to customers",
+     "status": "DRAFT",
+     "problem": {
+      "statement": "Customers cannot see why their bill changed, so they call support.",
+      "affected": "Customers",
+      "evidence": {
+       "value": "31% of billing tickets",
+       "state": "KNOWN",
+       "source": "support log"
+      }
+     },
+     "depends_on": "NONE",
+     "unblocks": [
+      "STORY-4",
+      "STORY-5"
+     ],
+     "assumptions": [],
+     "open_questions": [],
+     "objective_id": "OBJ-2",
+     "epic_id": "EPIC-3",
+     "question": "Which billing reason codes may customers see?",
+     "timebox": {
+      "value": "3 days",
+      "state": "ASSUMED"
+     },
+     "exit_criteria": [
+      "Legal-reviewed list of displayable codes"
+     ],
+     "decision_owner": {
+      "value": "Chandan (Product Owner)",
+      "state": "KNOWN"
+     },
+     "foundation_basis": {
+      "addresses": [
+       "ASM-7"
+      ],
+      "category": "DATA",
+      "gate_criteria": [
+       "MATERIAL_SECURITY_COMPLIANCE_OR_DATA_RISK",
+       "AFFECTS_SEVERAL_DOWNSTREAM_STORIES"
+      ],
+      "risk_reduction": {
+       "value": "Avoids rework of every reason screen if legal rules codes out",
+       "state": "ASSUMED"
+      },
+      "enablement": {
+       "value": "Unblocks the four reason stories in R1",
+       "state": "KNOWN"
+      },
+      "unblocks": [
+       "STORY-4",
+       "STORY-5"
+      ]
+     }
+    },
+    {
+     "id": "ADR-4",
+     "type": "ADR",
+     "title": "Where reason text comes from",
+     "status": "DRAFT",
+     "problem": {
+      "statement": "Customers cannot see why their bill changed, so they call support.",
+      "affected": "Customers",
+      "evidence": {
+       "value": "31% of billing tickets",
+       "state": "KNOWN",
+       "source": "support log"
+      }
+     },
+     "depends_on": [
+      "SPIKE-3"
+     ],
+     "unblocks": "UNKNOWN",
+     "assumptions": [],
+     "open_questions": [],
+     "objective_id": "OBJ-2",
+     "epic_id": "EPIC-3",
+     "context": "Reason text lives in billing and in the CRM",
+     "decision": "Read reason text from billing",
+     "adr_status": "PROPOSED",
+     "consequences": [
+      "Billing becomes the source of truth for reasons"
+     ],
+     "options_considered": [
+      {
+       "option": "Billing",
+       "tradeoffs": "Single source; billing team owns wording"
+      },
+      {
+       "option": "CRM",
+       "tradeoffs": "Support can edit; drifts from billing"
+      }
+     ],
+     "decision_owner": {
+      "value": "Tech lead (Priya)",
+      "state": "KNOWN"
+     },
+     "foundation_basis": {
+      "addresses": [
+       "ASM-8"
+      ],
+      "category": "ARCHITECTURE_AND_HOSTING",
+      "gate_criteria": [
+       "COULD_INVALIDATE_SOLUTION"
+      ],
+      "risk_reduction": {
+       "value": "Avoids rework of every reason screen if legal rules codes out",
+       "state": "ASSUMED"
+      },
+      "enablement": {
+       "value": "Unblocks the four reason stories in R1",
+       "state": "KNOWN"
+      },
+      "unblocks": [
+       "STORY-4",
+       "STORY-5"
+      ]
+     }
+    }
+   ],
+   "expect_codes": []
+  },
+  {
+   "id": "TF02",
+   "items": "TS-3",
+   "description": "A spike for an unknown that meets no gate criterion is refused",
+   "tool": "validate",
+   "input": [
+    {
+     "id": "SPIKE-3",
+     "type": "SPIKE",
+     "title": "Can reason codes be shown to customers",
+     "status": "DRAFT",
+     "problem": {
+      "statement": "Customers cannot see why their bill changed, so they call support.",
+      "affected": "Customers",
+      "evidence": {
+       "value": "31% of billing tickets",
+       "state": "KNOWN",
+       "source": "support log"
+      }
+     },
+     "depends_on": "NONE",
+     "unblocks": [
+      "STORY-4",
+      "STORY-5"
+     ],
+     "assumptions": [],
+     "open_questions": [],
+     "objective_id": "OBJ-2",
+     "epic_id": "EPIC-3",
+     "question": "Which billing reason codes may customers see?",
+     "timebox": {
+      "value": "3 days",
+      "state": "ASSUMED"
+     },
+     "exit_criteria": [
+      "Legal-reviewed list of displayable codes"
+     ],
+     "decision_owner": {
+      "value": "Chandan (Product Owner)",
+      "state": "KNOWN"
+     },
+     "foundation_basis": {
+      "addresses": [
+       "ASM-7"
+      ],
+      "category": "DATA",
+      "gate_criteria": [],
+      "risk_reduction": {
+       "value": "Avoids rework of every reason screen if legal rules codes out",
+       "state": "ASSUMED"
+      },
+      "enablement": {
+       "value": "Unblocks the four reason stories in R1",
+       "state": "KNOWN"
+      },
+      "unblocks": [
+       "STORY-4",
+       "STORY-5"
+      ]
+     }
+    }
+   ],
+   "expect_codes": [
+    "FOUNDATION_GATE_MISAPPLIED"
+   ]
+  },
+  {
+   "id": "TF03",
+   "items": "TS-4",
+   "description": "Risk reduction and enablement are required",
+   "tool": "validate",
+   "input": [
+    {
+     "id": "SPIKE-3",
+     "type": "SPIKE",
+     "title": "Can reason codes be shown to customers",
+     "status": "DRAFT",
+     "problem": {
+      "statement": "Customers cannot see why their bill changed, so they call support.",
+      "affected": "Customers",
+      "evidence": {
+       "value": "31% of billing tickets",
+       "state": "KNOWN",
+       "source": "support log"
+      }
+     },
+     "depends_on": "NONE",
+     "unblocks": [
+      "STORY-4",
+      "STORY-5"
+     ],
+     "assumptions": [],
+     "open_questions": [],
+     "objective_id": "OBJ-2",
+     "epic_id": "EPIC-3",
+     "question": "Which billing reason codes may customers see?",
+     "timebox": {
+      "value": "3 days",
+      "state": "ASSUMED"
+     },
+     "exit_criteria": [
+      "Legal-reviewed list of displayable codes"
+     ],
+     "decision_owner": {
+      "value": "Chandan (Product Owner)",
+      "state": "KNOWN"
+     },
+     "foundation_basis": {
+      "addresses": [
+       "ASM-7"
+      ],
+      "category": "DATA",
+      "gate_criteria": [
+       "MATERIAL_SECURITY_COMPLIANCE_OR_DATA_RISK",
+       "AFFECTS_SEVERAL_DOWNSTREAM_STORIES"
+      ],
+      "risk_reduction": {
+       "value": "Avoids rework of every reason screen if legal rules codes out",
+       "state": "ASSUMED"
+      },
+      "unblocks": [
+       "STORY-4",
+       "STORY-5"
+      ]
+     }
+    }
+   ],
+   "expect_codes": [
+    "CONTRACT_INVALID"
+   ]
+  },
+  {
+   "id": "TF04",
+   "items": "TS-4",
+   "description": "Risk reduction must carry an evidence label consistent with its value",
+   "tool": "validate",
+   "input": [
+    {
+     "id": "SPIKE-3",
+     "type": "SPIKE",
+     "title": "Can reason codes be shown to customers",
+     "status": "DRAFT",
+     "problem": {
+      "statement": "Customers cannot see why their bill changed, so they call support.",
+      "affected": "Customers",
+      "evidence": {
+       "value": "31% of billing tickets",
+       "state": "KNOWN",
+       "source": "support log"
+      }
+     },
+     "depends_on": "NONE",
+     "unblocks": [
+      "STORY-4",
+      "STORY-5"
+     ],
+     "assumptions": [],
+     "open_questions": [],
+     "objective_id": "OBJ-2",
+     "epic_id": "EPIC-3",
+     "question": "Which billing reason codes may customers see?",
+     "timebox": {
+      "value": "3 days",
+      "state": "ASSUMED"
+     },
+     "exit_criteria": [
+      "Legal-reviewed list of displayable codes"
+     ],
+     "decision_owner": {
+      "value": "Chandan (Product Owner)",
+      "state": "KNOWN"
+     },
+     "foundation_basis": {
+      "addresses": [
+       "ASM-7"
+      ],
+      "category": "DATA",
+      "gate_criteria": [
+       "MATERIAL_SECURITY_COMPLIANCE_OR_DATA_RISK",
+       "AFFECTS_SEVERAL_DOWNSTREAM_STORIES"
+      ],
+      "risk_reduction": {
+       "value": "Avoids rework",
+       "state": "UNKNOWN"
+      },
+      "enablement": {
+       "value": "Unblocks the four reason stories in R1",
+       "state": "KNOWN"
+      },
+      "unblocks": [
+       "STORY-4",
+       "STORY-5"
+      ]
+     }
+    }
+   ],
+   "expect_codes": [
+    "LABEL_INCONSISTENT"
+   ]
+  },
+  {
+   "id": "TF05",
+   "items": "TS-1",
+   "description": "A foundation spike needs a known or assumed timebox",
+   "tool": "validate",
+   "input": [
+    {
+     "id": "SPIKE-3",
+     "type": "SPIKE",
+     "title": "Can reason codes be shown to customers",
+     "status": "DRAFT",
+     "problem": {
+      "statement": "Customers cannot see why their bill changed, so they call support.",
+      "affected": "Customers",
+      "evidence": {
+       "value": "31% of billing tickets",
+       "state": "KNOWN",
+       "source": "support log"
+      }
+     },
+     "depends_on": "NONE",
+     "unblocks": [
+      "STORY-4",
+      "STORY-5"
+     ],
+     "assumptions": [],
+     "open_questions": [],
+     "objective_id": "OBJ-2",
+     "epic_id": "EPIC-3",
+     "question": "Which billing reason codes may customers see?",
+     "timebox": {
+      "value": null,
+      "state": "UNKNOWN"
+     },
+     "exit_criteria": [
+      "Legal-reviewed list of displayable codes"
+     ],
+     "decision_owner": {
+      "value": "Chandan (Product Owner)",
+      "state": "KNOWN"
+     },
+     "foundation_basis": {
+      "addresses": [
+       "ASM-7"
+      ],
+      "category": "DATA",
+      "gate_criteria": [
+       "MATERIAL_SECURITY_COMPLIANCE_OR_DATA_RISK",
+       "AFFECTS_SEVERAL_DOWNSTREAM_STORIES"
+      ],
+      "risk_reduction": {
+       "value": "Avoids rework of every reason screen if legal rules codes out",
+       "state": "ASSUMED"
+      },
+      "enablement": {
+       "value": "Unblocks the four reason stories in R1",
+       "state": "KNOWN"
+      },
+      "unblocks": [
+       "STORY-4",
+       "STORY-5"
+      ]
+     }
+    }
+   ],
+   "expect_codes": [
+    "SPIKE_UNBOUNDED"
+   ]
+  },
+  {
+   "id": "TF06",
+   "items": "TS-3",
+   "description": "An agent cannot own a foundation decision",
+   "tool": "validate",
+   "input": [
+    {
+     "id": "SPIKE-3",
+     "type": "SPIKE",
+     "title": "Can reason codes be shown to customers",
+     "status": "DRAFT",
+     "problem": {
+      "statement": "Customers cannot see why their bill changed, so they call support.",
+      "affected": "Customers",
+      "evidence": {
+       "value": "31% of billing tickets",
+       "state": "KNOWN",
+       "source": "support log"
+      }
+     },
+     "depends_on": "NONE",
+     "unblocks": [
+      "STORY-4",
+      "STORY-5"
+     ],
+     "assumptions": [],
+     "open_questions": [],
+     "objective_id": "OBJ-2",
+     "epic_id": "EPIC-3",
+     "question": "Which billing reason codes may customers see?",
+     "timebox": {
+      "value": "3 days",
+      "state": "ASSUMED"
+     },
+     "exit_criteria": [
+      "Legal-reviewed list of displayable codes"
+     ],
+     "decision_owner": {
+      "value": "technical-story-author",
+      "state": "KNOWN"
+     },
+     "foundation_basis": {
+      "addresses": [
+       "ASM-7"
+      ],
+      "category": "DATA",
+      "gate_criteria": [
+       "MATERIAL_SECURITY_COMPLIANCE_OR_DATA_RISK",
+       "AFFECTS_SEVERAL_DOWNSTREAM_STORIES"
+      ],
+      "risk_reduction": {
+       "value": "Avoids rework of every reason screen if legal rules codes out",
+       "state": "ASSUMED"
+      },
+      "enablement": {
+       "value": "Unblocks the four reason stories in R1",
+       "state": "KNOWN"
+      },
+      "unblocks": [
+       "STORY-4",
+       "STORY-5"
+      ]
+     }
+    }
+   ],
+   "expect_codes": [
+    "APPROVAL_REQUIRED"
+   ]
+  },
+  {
+   "id": "TF07",
+   "items": "TS-3",
+   "description": "An unknown decision owner is flagged, not left blank",
+   "tool": "validate",
+   "input": [
+    {
+     "id": "ADR-4",
+     "type": "ADR",
+     "title": "Where reason text comes from",
+     "status": "DRAFT",
+     "problem": {
+      "statement": "Customers cannot see why their bill changed, so they call support.",
+      "affected": "Customers",
+      "evidence": {
+       "value": "31% of billing tickets",
+       "state": "KNOWN",
+       "source": "support log"
+      }
+     },
+     "depends_on": [
+      "SPIKE-3"
+     ],
+     "unblocks": "UNKNOWN",
+     "assumptions": [],
+     "open_questions": [],
+     "objective_id": "OBJ-2",
+     "epic_id": "EPIC-3",
+     "context": "Reason text lives in billing and in the CRM",
+     "decision": "Read reason text from billing",
+     "adr_status": "PROPOSED",
+     "consequences": [
+      "Billing becomes the source of truth for reasons"
+     ],
+     "options_considered": [
+      {
+       "option": "Billing",
+       "tradeoffs": "Single source; billing team owns wording"
+      },
+      {
+       "option": "CRM",
+       "tradeoffs": "Support can edit; drifts from billing"
+      }
+     ],
+     "decision_owner": {
+      "value": null,
+      "state": "UNKNOWN"
+     },
+     "foundation_basis": {
+      "addresses": [
+       "ASM-8"
+      ],
+      "category": "ARCHITECTURE_AND_HOSTING",
+      "gate_criteria": [
+       "COULD_INVALIDATE_SOLUTION"
+      ],
+      "risk_reduction": {
+       "value": "Avoids rework of every reason screen if legal rules codes out",
+       "state": "ASSUMED"
+      },
+      "enablement": {
+       "value": "Unblocks the four reason stories in R1",
+       "state": "KNOWN"
+      },
+      "unblocks": [
+       "STORY-4",
+       "STORY-5"
+      ]
+     }
+    }
+   ],
+   "expect_codes": [
+    "UNOWNED_UNKNOWN"
+   ]
+  },
+  {
+   "id": "TF08",
+   "items": "TS-1",
+   "description": "A foundation ADR compares at least two options",
+   "tool": "validate",
+   "input": [
+    {
+     "id": "ADR-4",
+     "type": "ADR",
+     "title": "Where reason text comes from",
+     "status": "DRAFT",
+     "problem": {
+      "statement": "Customers cannot see why their bill changed, so they call support.",
+      "affected": "Customers",
+      "evidence": {
+       "value": "31% of billing tickets",
+       "state": "KNOWN",
+       "source": "support log"
+      }
+     },
+     "depends_on": [
+      "SPIKE-3"
+     ],
+     "unblocks": "UNKNOWN",
+     "assumptions": [],
+     "open_questions": [],
+     "objective_id": "OBJ-2",
+     "epic_id": "EPIC-3",
+     "context": "Reason text lives in billing and in the CRM",
+     "decision": "Read reason text from billing",
+     "adr_status": "PROPOSED",
+     "consequences": [
+      "Billing becomes the source of truth for reasons"
+     ],
+     "options_considered": [
+      {
+       "option": "Billing",
+       "tradeoffs": "Single source; billing team owns wording"
+      }
+     ],
+     "decision_owner": {
+      "value": "Tech lead (Priya)",
+      "state": "KNOWN"
+     },
+     "foundation_basis": {
+      "addresses": [
+       "ASM-8"
+      ],
+      "category": "ARCHITECTURE_AND_HOSTING",
+      "gate_criteria": [
+       "COULD_INVALIDATE_SOLUTION"
+      ],
+      "risk_reduction": {
+       "value": "Avoids rework of every reason screen if legal rules codes out",
+       "state": "ASSUMED"
+      },
+      "enablement": {
+       "value": "Unblocks the four reason stories in R1",
+       "state": "KNOWN"
+      },
+      "unblocks": [
+       "STORY-4",
+       "STORY-5"
+      ]
+     }
+    }
+   ],
+   "expect_codes": [
+    "ADR_OPTIONS_MISSING"
+   ]
+  },
+  {
+   "id": "TF09",
+   "items": "TS-3",
+   "description": "/tech foundation drafts PROPOSED ADRs only",
+   "tool": "validate",
+   "input": [
+    {
+     "id": "ADR-4",
+     "type": "ADR",
+     "title": "Where reason text comes from",
+     "status": "DRAFT",
+     "problem": {
+      "statement": "Customers cannot see why their bill changed, so they call support.",
+      "affected": "Customers",
+      "evidence": {
+       "value": "31% of billing tickets",
+       "state": "KNOWN",
+       "source": "support log"
+      }
+     },
+     "depends_on": [
+      "SPIKE-3"
+     ],
+     "unblocks": "UNKNOWN",
+     "assumptions": [],
+     "open_questions": [],
+     "objective_id": "OBJ-2",
+     "epic_id": "EPIC-3",
+     "context": "Reason text lives in billing and in the CRM",
+     "decision": "Read reason text from billing",
+     "adr_status": "ACCEPTED",
+     "consequences": [
+      "Billing becomes the source of truth for reasons"
+     ],
+     "options_considered": [
+      {
+       "option": "Billing",
+       "tradeoffs": "Single source; billing team owns wording"
+      },
+      {
+       "option": "CRM",
+       "tradeoffs": "Support can edit; drifts from billing"
+      }
+     ],
+     "decision_owner": {
+      "value": "Tech lead (Priya)",
+      "state": "KNOWN"
+     },
+     "foundation_basis": {
+      "addresses": [
+       "ASM-8"
+      ],
+      "category": "ARCHITECTURE_AND_HOSTING",
+      "gate_criteria": [
+       "COULD_INVALIDATE_SOLUTION"
+      ],
+      "risk_reduction": {
+       "value": "Avoids rework of every reason screen if legal rules codes out",
+       "state": "ASSUMED"
+      },
+      "enablement": {
+       "value": "Unblocks the four reason stories in R1",
+       "state": "KNOWN"
+      },
+      "unblocks": [
+       "STORY-4",
+       "STORY-5"
+      ]
+     },
+     "decided_by": "Priya"
+    }
+   ],
+   "expect_codes": [
+    "APPROVAL_REQUIRED"
+   ]
+  },
+  {
+   "id": "TF10",
+   "items": "TS-1",
+   "description": "Spike exit criteria are required",
+   "tool": "validate",
+   "input": [
+    {
+     "id": "SPIKE-3",
+     "type": "SPIKE",
+     "title": "Can reason codes be shown to customers",
+     "status": "DRAFT",
+     "problem": {
+      "statement": "Customers cannot see why their bill changed, so they call support.",
+      "affected": "Customers",
+      "evidence": {
+       "value": "31% of billing tickets",
+       "state": "KNOWN",
+       "source": "support log"
+      }
+     },
+     "depends_on": "NONE",
+     "unblocks": [
+      "STORY-4",
+      "STORY-5"
+     ],
+     "assumptions": [],
+     "open_questions": [],
+     "objective_id": "OBJ-2",
+     "epic_id": "EPIC-3",
+     "question": "Which billing reason codes may customers see?",
+     "timebox": {
+      "value": "3 days",
+      "state": "ASSUMED"
+     },
+     "exit_criteria": [],
+     "decision_owner": {
+      "value": "Chandan (Product Owner)",
+      "state": "KNOWN"
+     },
+     "foundation_basis": {
+      "addresses": [
+       "ASM-7"
+      ],
+      "category": "DATA",
+      "gate_criteria": [
+       "MATERIAL_SECURITY_COMPLIANCE_OR_DATA_RISK",
+       "AFFECTS_SEVERAL_DOWNSTREAM_STORIES"
+      ],
+      "risk_reduction": {
+       "value": "Avoids rework of every reason screen if legal rules codes out",
+       "state": "ASSUMED"
+      },
+      "enablement": {
+       "value": "Unblocks the four reason stories in R1",
+       "state": "KNOWN"
+      },
+      "unblocks": [
+       "STORY-4",
+       "STORY-5"
+      ]
+     }
+    }
+   ],
+   "expect_codes": [
+    "CONTRACT_INVALID"
+   ]
+  },
+  {
+   "id": "TF11",
+   "items": "TS-4",
+   "description": "Foundation category comes from the enum",
+   "tool": "validate",
+   "input": [
+    {
+     "id": "SPIKE-3",
+     "type": "SPIKE",
+     "title": "Can reason codes be shown to customers",
+     "status": "DRAFT",
+     "problem": {
+      "statement": "Customers cannot see why their bill changed, so they call support.",
+      "affected": "Customers",
+      "evidence": {
+       "value": "31% of billing tickets",
+       "state": "KNOWN",
+       "source": "support log"
+      }
+     },
+     "depends_on": "NONE",
+     "unblocks": [
+      "STORY-4",
+      "STORY-5"
+     ],
+     "assumptions": [],
+     "open_questions": [],
+     "objective_id": "OBJ-2",
+     "epic_id": "EPIC-3",
+     "question": "Which billing reason codes may customers see?",
+     "timebox": {
+      "value": "3 days",
+      "state": "ASSUMED"
+     },
+     "exit_criteria": [
+      "Legal-reviewed list of displayable codes"
+     ],
+     "decision_owner": {
+      "value": "Chandan (Product Owner)",
+      "state": "KNOWN"
+     },
+     "foundation_basis": {
+      "addresses": [
+       "ASM-7"
+      ],
+      "category": "TECH",
+      "gate_criteria": [
+       "MATERIAL_SECURITY_COMPLIANCE_OR_DATA_RISK",
+       "AFFECTS_SEVERAL_DOWNSTREAM_STORIES"
+      ],
+      "risk_reduction": {
+       "value": "Avoids rework of every reason screen if legal rules codes out",
+       "state": "ASSUMED"
+      },
+      "enablement": {
+       "value": "Unblocks the four reason stories in R1",
+       "state": "KNOWN"
+      },
+      "unblocks": [
+       "STORY-4",
+       "STORY-5"
+      ]
+     }
+    }
+   ],
+   "expect_codes": [
+    "CONTRACT_INVALID"
    ]
   }
  ]
