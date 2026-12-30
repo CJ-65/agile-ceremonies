@@ -2,104 +2,341 @@
   "$id": "common.schema.json",
   "title": "Shared definitions",
   "$defs": {
-    "evidence_state": {"enum": ["KNOWN", "ASSUMED", "UNKNOWN", "NOT_APPLICABLE"]},
+    "evidence_state": {
+      "enum": [
+        "KNOWN",
+        "ASSUMED",
+        "UNKNOWN",
+        "NOT_APPLICABLE"
+      ]
+    },
     "labelled": {
       "description": "A value with its evidence label. A missing fact is state UNKNOWN with value null, never an invented value.",
       "type": "object",
-      "required": ["value", "state"],
+      "required": [
+        "value",
+        "state"
+      ],
       "additionalProperties": false,
       "properties": {
-        "value": {"type": ["string", "number", "boolean", "null"]},
-        "state": {"$ref": "#/$defs/evidence_state"},
-        "source": {"type": "string"}
+        "value": {
+          "type": [
+            "string",
+            "number",
+            "boolean",
+            "null"
+          ]
+        },
+        "state": {
+          "$ref": "#/$defs/evidence_state"
+        },
+        "source": {
+          "type": "string"
+        }
       }
     },
-    "item_id": {"type": "string", "pattern": "^(OBJ|EPIC|FEAT|STORY|SPIKE|BUG|ADR)-[0-9]+$"},
+    "item_id": {
+      "type": "string",
+      "pattern": "^(OBJ|EPIC|FEAT|STORY|SPIKE|BUG|ADR)-[0-9]+$"
+    },
     "dependency_list": {
       "description": "NONE = known to have none. UNKNOWN = not yet known. Otherwise a non-empty list of item ids. A missing field is not NONE.",
       "oneOf": [
-        {"enum": ["NONE", "UNKNOWN"]},
-        {"type": "array", "minItems": 1, "items": {"$ref": "#/$defs/item_id"}}
+        {
+          "enum": [
+            "NONE",
+            "UNKNOWN"
+          ]
+        },
+        {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/item_id"
+          }
+        }
       ]
     },
-    "item_status": {"enum": ["DRAFT", "NEEDS_CONTEXT", "READY", "IN_PROGRESS", "DONE", "CANCELLED"]},
+    "item_status": {
+      "enum": [
+        "DRAFT",
+        "NEEDS_CONTEXT",
+        "READY",
+        "IN_PROGRESS",
+        "DONE",
+        "CANCELLED"
+      ]
+    },
     "horizon": {
       "type": "object",
-      "required": ["value", "confidence"],
+      "required": [
+        "value",
+        "confidence"
+      ],
       "additionalProperties": false,
       "properties": {
-        "value": {"enum": ["NOW", "NEXT", "LATER"]},
-        "confidence": {"enum": ["HIGH", "MEDIUM", "LOW"]},
-        "decided_by": {"type": "string"}
+        "value": {
+          "enum": [
+            "NOW",
+            "NEXT",
+            "LATER"
+          ]
+        },
+        "confidence": {
+          "enum": [
+            "HIGH",
+            "MEDIUM",
+            "LOW"
+          ]
+        },
+        "decided_by": {
+          "type": "string"
+        }
       }
     },
     "problem": {
       "description": "The customer or business problem the item addresses (system rule 2).",
       "type": "object",
-      "required": ["statement", "evidence"],
+      "required": [
+        "statement",
+        "evidence"
+      ],
       "additionalProperties": false,
       "properties": {
-        "statement": {"type": "string", "minLength": 1},
-        "affected": {"type": "string"},
-        "evidence": {"$ref": "#/$defs/labelled"}
+        "statement": {
+          "type": "string",
+          "minLength": 1
+        },
+        "affected": {
+          "type": "string"
+        },
+        "evidence": {
+          "$ref": "#/$defs/labelled"
+        }
       }
     },
     "assumption": {
       "type": "object",
-      "required": ["id", "text", "state"],
+      "required": [
+        "id",
+        "text",
+        "state"
+      ],
       "additionalProperties": false,
       "properties": {
-        "id": {"type": "string", "pattern": "^ASM-[0-9]+$"},
-        "text": {"type": "string", "minLength": 1},
-        "state": {"enum": ["ASSUMED", "UNKNOWN", "RESOLVED"]},
-        "owner": {"type": "string"},
-        "resolution": {"type": "string"}
+        "id": {
+          "type": "string",
+          "pattern": "^ASM-[0-9]+$"
+        },
+        "text": {
+          "type": "string",
+          "minLength": 1
+        },
+        "state": {
+          "enum": [
+            "ASSUMED",
+            "UNKNOWN",
+            "RESOLVED"
+          ]
+        },
+        "owner": {
+          "type": "string"
+        },
+        "resolution": {
+          "type": "string"
+        }
       }
     },
     "decision": {
       "type": "object",
-      "required": ["id", "text", "decided_by", "date"],
+      "required": [
+        "id",
+        "text",
+        "decided_by",
+        "date"
+      ],
       "additionalProperties": false,
       "properties": {
-        "id": {"type": "string", "pattern": "^DEC-[0-9]+$"},
-        "text": {"type": "string", "minLength": 1},
-        "decided_by": {"type": "string", "minLength": 1},
-        "date": {"type": "string", "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"},
-        "source": {"type": "string"},
-        "superseded_by": {"type": "string", "pattern": "^DEC-[0-9]+$"}
+        "id": {
+          "type": "string",
+          "pattern": "^DEC-[0-9]+$"
+        },
+        "text": {
+          "type": "string",
+          "minLength": 1
+        },
+        "decided_by": {
+          "type": "string",
+          "minLength": 1
+        },
+        "date": {
+          "type": "string",
+          "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
+        },
+        "source": {
+          "type": "string"
+        },
+        "superseded_by": {
+          "type": "string",
+          "pattern": "^DEC-[0-9]+$"
+        }
       }
     },
     "foundation_unknown": {
       "description": "A foundational unknown. It blocks Ready only when at least one gate criterion applies and it is unresolved (AC-DR-001 3.3).",
       "type": "object",
-      "required": ["id", "text", "criteria", "resolved"],
+      "required": [
+        "id",
+        "text",
+        "criteria",
+        "resolved"
+      ],
       "additionalProperties": false,
       "properties": {
-        "id": {"type": "string", "pattern": "^(ASM|SPIKE|ADR)-[0-9]+$"},
-        "text": {"type": "string", "minLength": 1},
+        "id": {
+          "type": "string",
+          "pattern": "^(ASM|SPIKE|ADR)-[0-9]+$"
+        },
+        "text": {
+          "type": "string",
+          "minLength": 1
+        },
         "criteria": {
           "type": "array",
-          "items": {"enum": ["CHANGES_ACCEPTANCE_CRITERIA", "MATERIAL_SECURITY_COMPLIANCE_OR_DATA_RISK", "AFFECTS_SEVERAL_DOWNSTREAM_STORIES", "COULD_INVALIDATE_SOLUTION", "PREVENTS_ESTIMATION_OR_SEQUENCING"]}
+          "items": {
+            "enum": [
+              "CHANGES_ACCEPTANCE_CRITERIA",
+              "MATERIAL_SECURITY_COMPLIANCE_OR_DATA_RISK",
+              "AFFECTS_SEVERAL_DOWNSTREAM_STORIES",
+              "COULD_INVALIDATE_SOLUTION",
+              "PREVENTS_ESTIMATION_OR_SEQUENCING"
+            ]
+          }
         },
-        "resolved": {"type": "boolean"},
-        "resolved_by": {"type": "string"},
-        "reversible_slice": {"type": "string", "description": "When no criterion applies: the reversible slice that proceeds on the recorded assumption."}
+        "resolved": {
+          "type": "boolean"
+        },
+        "resolved_by": {
+          "type": "string"
+        },
+        "reversible_slice": {
+          "type": "string",
+          "description": "When no criterion applies: the reversible slice that proceeds on the recorded assumption."
+        }
       }
     },
     "base_item": {
       "description": "Fields every work item carries.",
-      "required": ["id", "type", "title", "status", "problem", "depends_on", "unblocks", "assumptions", "open_questions"],
+      "required": [
+        "id",
+        "type",
+        "title",
+        "status",
+        "problem",
+        "depends_on",
+        "unblocks",
+        "assumptions",
+        "open_questions"
+      ],
       "properties": {
-        "title": {"type": "string", "minLength": 1},
-        "status": {"$ref": "#/$defs/item_status"},
-        "problem": {"$ref": "#/$defs/problem"},
-        "depends_on": {"$ref": "#/$defs/dependency_list"},
-        "unblocks": {"$ref": "#/$defs/dependency_list"},
-        "assumptions": {"type": "array", "items": {"$ref": "#/$defs/assumption"}},
-        "decisions": {"type": "array", "items": {"$ref": "#/$defs/decision"}},
-        "open_questions": {"type": "array", "items": {"type": "string"}},
-        "source": {"type": "string"},
-        "context_id": {"type": "string", "pattern": "^CTX-[0-9]+$"}
+        "title": {
+          "type": "string",
+          "minLength": 1
+        },
+        "status": {
+          "$ref": "#/$defs/item_status"
+        },
+        "problem": {
+          "$ref": "#/$defs/problem"
+        },
+        "depends_on": {
+          "$ref": "#/$defs/dependency_list"
+        },
+        "unblocks": {
+          "$ref": "#/$defs/dependency_list"
+        },
+        "assumptions": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/assumption"
+          }
+        },
+        "decisions": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/decision"
+          }
+        },
+        "open_questions": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "source": {
+          "type": "string"
+        },
+        "context_id": {
+          "type": "string",
+          "pattern": "^CTX-[0-9]+$"
+        }
+      }
+    },
+    "foundation_basis": {
+      "description": "Why a Spike or ADR exists (TS-3, TS-4): the foundational unknowns it resolves, the gate criteria they meet, and the labelled risk reduction and enablement it buys. Present on every item drafted by /tech foundation.",
+      "type": "object",
+      "required": [
+        "addresses",
+        "category",
+        "gate_criteria",
+        "risk_reduction",
+        "enablement"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "addresses": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "string",
+            "pattern": "^(ASM|SPIKE|ADR)-[0-9]+$"
+          }
+        },
+        "category": {
+          "enum": [
+            "PROBLEM_AND_USERS",
+            "PRODUCT_SCOPE",
+            "ARCHITECTURE_AND_HOSTING",
+            "DATA",
+            "IDENTITY_AND_SECURITY",
+            "INTEGRATIONS",
+            "COMPLIANCE",
+            "DELIVERY"
+          ]
+        },
+        "gate_criteria": {
+          "type": "array",
+          "items": {
+            "enum": [
+              "CHANGES_ACCEPTANCE_CRITERIA",
+              "MATERIAL_SECURITY_COMPLIANCE_OR_DATA_RISK",
+              "AFFECTS_SEVERAL_DOWNSTREAM_STORIES",
+              "COULD_INVALIDATE_SOLUTION",
+              "PREVENTS_ESTIMATION_OR_SEQUENCING"
+            ]
+          }
+        },
+        "risk_reduction": {
+          "$ref": "#/$defs/labelled",
+          "description": "The risk this removes, for example 'avoids rework of the reason-code UI if legal says no'."
+        },
+        "enablement": {
+          "$ref": "#/$defs/labelled",
+          "description": "What becomes possible once it is done, for example 'unblocks STORY-4 to STORY-7'."
+        },
+        "unblocks": {
+          "$ref": "#/$defs/dependency_list"
+        }
       }
     }
   }

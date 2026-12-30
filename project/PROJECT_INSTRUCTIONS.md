@@ -161,6 +161,7 @@ Use the design system for standard colors, typography, spacing, focus treatment,
 - `/tech ai-workflow`
 - `/tech spike`
 - `/tech adr`
+- `/tech foundation` (Spikes and ADRs for gated foundational unknowns only; templates in `contracts/templates/`)
 
 ### Scope and quality
 

@@ -3,19 +3,90 @@
   "title": "Architecture Decision Record",
   "description": "A recorded architecture decision. Agents may draft PROPOSED ADRs only; ACCEPTED needs a named human decider.",
   "type": "object",
-  "allOf": [{"$ref": "common.schema.json#/$defs/base_item"}],
+  "allOf": [
+    {
+      "$ref": "common.schema.json#/$defs/base_item"
+    }
+  ],
   "unevaluatedProperties": false,
-  "required": ["context", "decision", "adr_status", "consequences"],
+  "required": [
+    "context",
+    "decision",
+    "adr_status",
+    "consequences"
+  ],
   "properties": {
-    "id": {"type": "string", "pattern": "^ADR-[0-9]+$"},
-    "type": {"const": "ADR"},
-    "objective_id": {"type": "string", "pattern": "^OBJ-[0-9]+$"},
-    "epic_id": {"type": "string", "pattern": "^EPIC-[0-9]+$"},
-    "context": {"type": "string", "minLength": 1},
-    "decision": {"type": "string", "minLength": 1},
-    "adr_status": {"enum": ["PROPOSED", "ACCEPTED", "REJECTED", "SUPERSEDED"]},
-    "decided_by": {"type": "string"},
-    "consequences": {"type": "array", "items": {"type": "string"}},
-    "supersedes": {"type": "string", "pattern": "^ADR-[0-9]+$"}
+    "id": {
+      "type": "string",
+      "pattern": "^ADR-[0-9]+$"
+    },
+    "type": {
+      "const": "ADR"
+    },
+    "objective_id": {
+      "type": "string",
+      "pattern": "^OBJ-[0-9]+$"
+    },
+    "epic_id": {
+      "type": "string",
+      "pattern": "^EPIC-[0-9]+$"
+    },
+    "context": {
+      "type": "string",
+      "minLength": 1
+    },
+    "decision": {
+      "type": "string",
+      "minLength": 1
+    },
+    "adr_status": {
+      "enum": [
+        "PROPOSED",
+        "ACCEPTED",
+        "REJECTED",
+        "SUPERSEDED"
+      ]
+    },
+    "decided_by": {
+      "type": "string"
+    },
+    "consequences": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "supersedes": {
+      "type": "string",
+      "pattern": "^ADR-[0-9]+$"
+    },
+    "foundation_basis": {
+      "$ref": "common.schema.json#/$defs/foundation_basis"
+    },
+    "options_considered": {
+      "description": "At least two options, each with its trade-offs; required on a foundation ADR.",
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "option",
+          "tradeoffs"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "option": {
+            "type": "string",
+            "minLength": 1
+          },
+          "tradeoffs": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      }
+    },
+    "decision_owner": {
+      "$ref": "common.schema.json#/$defs/labelled"
+    }
   }
 }
